@@ -326,8 +326,9 @@ Miscellaneous tools
 Source code of the Digraph3 modules
 -----------------------------------
 
-.. toctree::
-   :maxdepth: 1
+.. contents:: 
+	:depth: 1
+	:local:
 
 .. _digraphs-label:
 
@@ -346,7 +347,7 @@ A tutorial with coding examples is available here: :ref:`Digraphs-Tutorial-label
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -365,7 +366,7 @@ randomDigraphs module
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -384,7 +385,7 @@ perfTabs module
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -405,7 +406,7 @@ A tutorial with coding examples is available here: :ref:`RandomPerformanceTablea
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -427,7 +428,7 @@ A tutorial with coding examples is available here: :ref:`OutrankingDigraphs-Tuto
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -447,6 +448,8 @@ mpOutrankingDigraphs module
    :no-inherited-members:
    :members:
 
+Back to the :ref:`Table of Contents <modules-label>`
+
 -------------
 
 .. _ratingDigraphs-label:
@@ -465,7 +468,7 @@ ratingDigraphs module
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -487,7 +490,7 @@ A tutorial with coding examples for solving multi-criteria rating problems is av
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -507,7 +510,7 @@ sparseOutrankingDigraphs module
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -526,7 +529,7 @@ performanceQuantiles module
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -548,7 +551,7 @@ A tutorial with coding examples is available here: :ref:`LinearVoting-Tutorial-l
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -570,7 +573,7 @@ A tutorial with coding examples is available here: :ref:`Ranking-Tutorial-label`
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -590,7 +593,7 @@ dynamicProgramming module
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -610,7 +613,7 @@ transitiveDigraphs module
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -631,7 +634,7 @@ A tutorial with coding examples is available here: :ref:`Graphs-Tutorial-label`
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -652,7 +655,7 @@ Two tutorials with coding examples are provided: :ref:`Fair-InterGroup-Pairings-
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -671,7 +674,7 @@ randomNumbers module
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -689,6 +692,8 @@ bachetNumbers module
    :no-inherited-members:
    :members:
 
+Back to the :ref:`Table of Contents <modules-label>`
+
 -------------
 
 .. _digraphsTools-label:
@@ -701,7 +706,7 @@ digraphsTools module
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 .. _arithmetics-label:
 
@@ -713,7 +718,7 @@ arithmetics module
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -730,7 +735,7 @@ bipolarValuedSets module
    :no-inherited-members:
    :members:
 
-Back to the :ref:`Table of Contents <Contents-Table-label>`
+Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
@@ -744,7 +749,7 @@ Back to the :ref:`Table of Contents <Contents-Table-label>`
       :no-inherited-members:
       :members:
 
-   Back to the :ref:`Table of Contents <Contents-Table-label>`
+   Back to the :ref:`Table of Contents <modules-label>`
 
 -------------
 
