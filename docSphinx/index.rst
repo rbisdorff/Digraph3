@@ -18,7 +18,7 @@ Python resources for fair and justifiable Algorithmic Decision Theory
 =====================================================================
 
 .. epigraph::
-  "*A decision algorithm is fair and justifiable if delivering decision recommendations free from self-interest, discrimination, or favouritism and based on good reason easily explained and defended*"
+  "*A decision algorithm is fair and justifiable if delivering decisions free from self-interest, discrimination, or favouritism and based on good reason easily explained and defended*"
 
 Wecome! This is the documentation for the **Digraph3** *Python* programming resources.
 
