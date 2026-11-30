@@ -11,35 +11,24 @@ Technical Reference of the Digraph3 modules
 :Version: |version| (release: |release|)
 :Copyright: `R. Bisdorff <_static/digraph3_copyright.html>`_ 2013-2026
 
-	    
-
 .. only:: html
 
    :New:
+       - A :py:mod:`bipolarValuedSets` module for computational bipolar-valued set theory
+       - A :py:mod:`bachetNumbers` module for computing with bipolar-valued base 3 encoded Bachet numbers	  
+       - A :py:class:`~transitiveDigraphs.PartialBachetRanking` class for generating highly correlated **partial rankings** from a given outranking digraph instance.	
+       - A :py:mod:`pairings` module for solving **fair intergroup** and **intragroup pairing** problems
 
-        - A :py:mod:`bipolarValuedSets` module for computational bipolar-valued set theory
-	  
-        - A :py:mod:`bachetNumbers` module for computing with bipolar-valued base 3 encoded Bachet numbers
-	  
-        - A :py:class:`~transitiveDigraphs.PartialBachetRanking` class for generating highly correlated **partial rankings** from a given outranking digraph instance.	
-
-        - A :py:mod:`pairings` module for solving **fair intergroup** and **intragroup pairing** problems
-
-        - A :py:mod:`dynamicProgramming` module for solving **dynamic programming** problems
-
-**Preface**
-
-It is necessary to mention that the Digraph3 Python resources do not provide a professional Python software library. The collection of Python modules was not built following any professional software development methodology. The design of classes and methods was kept as simple and elementary as was opportune for the author. Sophisticated and cryptic overloading of classes, methods and variables is more or less avoided all over. A simple copy, paste and ad hoc customisation development strategy was generally preferred. As a consequence, the Digraph3 modules keep a large part of independence.
-
-Furthermore, the development of the Digraph3 modules being spread over two decades, the programming style did evolve with growing experience and the changes and enhancement coming up with the ongoing new releases first, of the standard Python2,  and later of the standard Python3 libraries. The backward compatibility requirements necessarily introduced so with time different notation and programming techniques.
-
-.. note:: Two deviating features from the usually recommended Python source coding style must be mentioned. We do not use only lowercase function names and avoid all underscore separators because of *Latex* editing problems. Same rule is applied to variable names, except Boolean method parameters --like *Debug* or *Comments*-- where we prefer using semiotic names starting with an uppercase letter.
-	  
 .. _Contents-Table-label:
 
 .. contents:: Table of Contents
 	:depth: 1
 	:local:
+
+.. note::
+   It is necessary to mention that the Digraph3 Python resources do not provide a professional Python software library. The collection of Python modules was not built following any professional software development methodology. The design of classes and methods was kept as simple and elementary as was opportune for the author. Sophisticated and cryptic overloading of classes, methods and variables is more or less avoided all over. A simple copy, paste and ad hoc customisation development strategy was generally preferred. As a consequence, the Digraph3 modules keep a large part of independence. Furthermore, the development of the Digraph3 modules being spread over two decades, the programming style did evolve with growing experience and the changes and enhancement coming up with the ongoing new releases first, of the standard Python2,  and later of the standard Python3 libraries. The backward compatibility requirements necessarily introduced so with time different notation and programming techniques.
+   Two deviating features from the usually recommended Python source coding style must be furthermore mentioned. We do not use only lowercase function names and avoid all underscore separators because of *Latex* editing problems. Same rule is applied to variable names, except Boolean method parameters --like *Debug* or *Comments*-- where we prefer using semiotic names starting with an uppercase letter.
+	  
 
 .. _Technical-label:
 
@@ -332,8 +321,8 @@ Source code of the Digraph3 modules
 
 .. _digraphs-label:
 
-digraphs module
-...............
+digraphs
+........
 
 A tutorial with coding examples is available here: :ref:`Digraphs-Tutorial-label`
 
