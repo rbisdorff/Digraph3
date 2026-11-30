@@ -353,8 +353,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _randomDigraphs-label:
 
-randomDigraphs module
-.....................
+randomDigraphs
+..............
 
 **Inheritance Diagram**
 
@@ -372,8 +372,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _perfTabs-label:
 
-perfTabs module
-...............
+perfTabs
+........
 
 **Inheritance Diagram**
 
@@ -391,8 +391,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _randomPerfTabs-label:
       
-randomPerfTabs module
-.....................
+randomPerfTabs
+..............
 
 A tutorial with coding examples is available here: :ref:`RandomPerformanceTableau-Tutorial-label`
 
@@ -412,8 +412,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _outrankingDigraphs-label:
 
-outrankingDigraphs module
-.........................
+outrankingDigraphs
+..................
 
 A tutorial with coding examples is available here: :ref:`OutrankingDigraphs-Tutorial-label`
 
@@ -434,8 +434,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _mpOutrankingDigraphs-label:
 
-mpOutrankingDigraphs module
-...........................
+mpOutrankingDigraphs
+....................
 
 **Inheritance Diagram**
 
@@ -454,8 +454,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _ratingDigraphs-label:
 
-ratingDigraphs module
-.....................
+ratingDigraphs
+..............
 
 **Inheritance Diagram**
 
@@ -474,8 +474,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _sortingDigraphs-label:
 
-sortingDigraphs module
-......................
+sortingDigraphs
+...............
 
 A tutorial with coding examples for solving multi-criteria rating problems is available here: :ref:`QuantilesRating-Tutorial-label`
 
@@ -496,8 +496,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _sparseOutrankingDigraphs-label:
 
-sparseOutrankingDigraphs module
-...............................
+sparseOutrankingDigraphs
+........................
 
 **Inheritance Diagram**
 
@@ -516,8 +516,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _performanceQuantiles-label:
 
-performanceQuantiles module
-...........................
+performanceQuantiles
+....................
 
 **Inheritance Diagram**
 
@@ -535,8 +535,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _votingProfiles-label:
 
-votingProfiles module
-.....................
+votingProfiles
+..............
 
 **Inheritance Diagram**
 
@@ -557,8 +557,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _linearOrders-label:
 
-linearOrders module
-...................
+linearOrders
+............
 
 A tutorial with coding examples is available here: :ref:`Ranking-Tutorial-label`
 
@@ -579,8 +579,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _dynamicProgramming-label:
 
-dynamicProgramming module
-.........................
+dynamicProgramming
+..................
 
 **Inheritance Diagram**
 
@@ -599,8 +599,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _transitiveDigraphs-label:
 
-transitiveDigraphs module
-.........................
+transitiveDigraphs
+..................
 
 **Inheritance Diagram**
 
@@ -619,8 +619,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _graphs-label:
 
-graphs module
-.............
+graphs
+......
 
 A tutorial with coding examples is available here: :ref:`Graphs-Tutorial-label`
 
@@ -640,8 +640,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _pairings-label:
 
-pairings module
-...............
+pairings
+........
 
 **Inheritance Diagram**
 
@@ -661,8 +661,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _randomNumbers-label:
 
-randomNumbers module
-....................
+randomNumbers
+.............
 
 **Inheritance Diagram**
 
@@ -680,8 +680,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _bachetNumbers-label:
 
-bachetNumbers module
-....................
+bachetNumbers
+.............
 
 .. inheritance-diagram:: bachetNumbers
    :top-classes: bachetNumbers.BachetNumber
@@ -698,8 +698,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _digraphsTools-label:
 
-digraphsTools module
-....................
+digraphsTools
+.............
 
 .. automodule:: digraphsTools
    :member-order: alphabetical
@@ -710,8 +710,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _arithmetics-label:
 
-arithmetics module
-..................
+arithmetics
+...........
 
 .. automodule:: arithmetics
    :member-order: alphabetical
@@ -724,8 +724,8 @@ Back to the :ref:`Table of Contents <modules-label>`
 
 .. _bipolarValuedSets-label:
 
-bipolarValuedSets module
-........................
+bipolarValuedSets
+.................
 
 .. inheritance-diagram:: bipolarValuedSets
    :parts: 1
