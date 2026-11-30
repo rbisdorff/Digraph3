@@ -1394,7 +1394,7 @@ Except the *Costs* criterion, all other criteria admit for grading a qualitative
 
 In :numref:`offPerfTab` we may also see that the *Costs* criterion admits the highest significance (45.0), followed by the *Future turnover* criteria (32.0 + 26.0 + 23.0 = 81.0), The *Working conditions* criteria are the less significant (10.0 + 6.0, + 3.0 = 19.0). It follows that the CEO considers *maximizing the future turnover* the most important objective (81.0), followed by the *minizing yearly Costs* objective (45.0), and less important, the *maximizing working conditions* objective (19.0). 
 
-Concerning yearly costs, we suppose that the CEO is indifferent up to a performance difference of 1000€, and he actually prefers a location if there is at least a positive difference of 2500€. The grades observed on the six qualitative criteria (measured in percentages of satisfaction) are very subjective and rather imprecise. The CEO is hence indifferent up to a satisfaction difference of 10%, and he claims a significant preference when the satisfaction difference is at least of 20%.  Furthermore, a satisfaction difference of 80% represents for him a *considerably large* performance difference, triggering an outranking *polarisation* the case given (see [BIS-2013]_). 
+Concerning yearly costs, we suppose that the CEO is indifferent up to a performance difference of 1000€, and actually prefers a location if there is at least a positive difference of 2500€. The grades observed on the six qualitative criteria (measured in percentages of satisfaction) are very subjective and rather imprecise. The CEO is hence indifferent up to a satisfaction difference of 10%, and claims a significant preference when the satisfaction difference is at least of 20%.  Furthermore, a satisfaction difference of 80% represents for the CEO a *considerably large* performance difference, triggering an outranking *polarisation* the case given (see [BIS-2013]_). 
 
 The performance tableau
 ```````````````````````
@@ -1564,7 +1564,7 @@ Let *X* be the set of potential decision alternatives. Let *Y* be a non empty su
 
     - In order to satisfy principle **P4**, we eliminate from a potential initial prekernel all those actions that are also member of a terminal prekernel. They give in fact **ambiguous** *first* as well as *last* choice recommendations. 
       
-    - To finally verify principle **P5**, we recommend among all potential initial prekernels, a \*most determined* one, i.e. a strictly *outranking* and *weakly independent* choice supported by the highest criteria significance. And in this most determined initial prekernel we eventually retain the alternative(s) that are included with highest criteria significance support (see the tutorial on :ref:`Computing bipolar-valued kernel membership characteristic vectors <Bipolar-Valued-Kernels-Tutorial-label>`).
+    - To finally verify principle **P5**, we recommend among all potential initial prekernels, a **most determined** one, i.e. a strictly *outranking* and *weakly independent* choice supported by the highest criteria significance. And in this most determined initial prekernel we eventually retain the alternative(s) that are included with highest criteria significance support (see the tutorial on :ref:`Computing bipolar-valued kernel membership characteristic vectors <Bipolar-Valued-Kernels-Tutorial-label>`).
 
 Mind that a given strict outranking digraph may not always admit prekernels. This is the case when the digraph contains chordless circuits of odd length. Luckily, our strict outranking digraph *gcd* here does not show any chordless outranking circuits; a fact we can check with the :py:meth:`~digraphs.Digraph.showChordlessCircuits` method.
 
@@ -1612,9 +1612,9 @@ Following the previously stated pragmatic principles, potential first choice rec
       determinateness (%) : 50.00
       - most credible action(s) = { }
 				  
-It is interesting to notice in :numref:`strictBestChoice` (Line 6) that the **Rubis first and last choice recommendation** consists actually in the set of weak Condorcet winners: 'A', 'C' and 'D' and the set of weak Condorcet losers: 'A' and 'F'. In the corresponding characteristic vector (see Lines 6 and 12-14) are listed the bipolar credibility degrees with which each alternative may indeed be considered a first choice candidate (see [BIS-2006a]_, [BIS-2006b]_). Location 'D' is the most credible first choice. It is worthwhile noticing that location 'G', even if not among the weak Condorcet winners is nevertheless neither included nor excluded from the potential first choice candidates.
+It is interesting to notice in :numref:`strictBestChoice` (Line 6) that the **Rubis first and last choice recommendation** consists actually in the set of weak Condorcet winners: 'A', 'C' and 'D' and the set of weak Condorcet losers: 'A' and 'F'. In the corresponding characteristic vector (see Lines 6 and 12-14) are listed the bipolar credibility degrees with which each alternative may indeed be considered a first choice candidate (see [BIS-2006a]_, [BIS-2006b]_). Location 'D' is the most credible first choice. 
 
-Location *Gar* (G) is actually a most determined **quasi Condorcet Winner**, i.e. positively outranking all not weak Condorcet winners, namely locations *B* (*Bon*), *E* (*Bel*) and *F* (*Fen*) (see :numref:`quasiBestChoice` Line 3 and :ref:`a new efficient first choice recommender algorithm <Bipolar-Valued-Condorcet-Winners>`). 
+It is worthwhile noticing that location 'G', even if not among the weak Condorcet winners is nevertheless neither included nor excluded from the potential first choice candidates. Location *G* (*Gare*) is actually a most determined **quasi Condorcet Winner**, i.e. positively outranking all not weak Condorcet winners, namely locations *B* (*Bon*), *E* (*Bel*) and *F* (*Fen*) (see :numref:`quasiBestChoice` Line 3 and :ref:`a new efficient first choice recommender algorithm <Bipolar-Valued-Condorcet-Winners>`). 
 
 .. code-block:: pycon
    :name: quasiBestChoice
@@ -1903,7 +1903,7 @@ The :py:meth:`~digraphs.Digraph.showChoiceRecommendation` method now readily acc
 
 Due to the **Condorcet consistency** of the polarised *Bachet* ranking rule, the partial ranking digraph *g.pbr* represents here faithfully an actual transitive and asymmetrical part of the given outranking digraph *g* (see Lines 9, 13 and :ref:`Bachet-Tutorial-label`).  
 
-Our first choice recommendations eventually appear essentially depending on the very importance the CEO is attaching to each one of his three decision objectives. In the setting here, where he considers that *maximizing the future turnover* is the most important objective (81/145 = 0.56) followed by *minimizing the Costs* (45/145 = 0.31) and, less important, *maximizing the working conditions* (19/145 = 0.13), compromise locations *G* as well as *D* become the potential first choices candidates. However, if minimizing the *Costs* does not play much a role, it would perhaps be better to recommend the most advantageous location *A*; or if, on the contrary, the *Costs* objective does matter a lot, recommending the cheapest alternative *C* could perhaps become the more convincing first choice recommendation. 
+Our first choice recommendations eventually appear essentially depending on the very importance the CEO is attaching to each one of his three decision objectives. In the setting here, where the CEO considers that *maximizing the future turnover* is the most important objective (81/145 = 0.56) followed by *minimizing the Costs* (45/145 = 0.31) and, less important, *maximizing the working conditions* (19/145 = 0.13), compromise locations *G* as well as *D* become the potential first choices candidates. However, if minimizing the *Costs* does not play much a role, it would perhaps be better to recommend the most advantageous location *A*; or if, on the contrary, the *Costs* objective does matter a lot, recommending the cheapest alternative *C* could perhaps become the more convincing first choice recommendation. 
 
 It might be worth, as an **exercise**, to modify the criteria significance weights in the 'officeChoice.py' data file [64]_ in such a way that
 
@@ -3516,7 +3516,7 @@ We visualize the partial order defined by the :ref:`epistemic fusion <Epistemic-
 
 It is interesting to notice in :numref:`tutorialKemeny` and :numref:`optimalKemeny`, that both *Kemeny* rankings only differ in their respective positioning of alternative *a8*; either before or after alternatives *a9*, *a4* and *a1*.
 
-To choose now a specific representative among all the potential rankings with maximal ordinal correlation index, we will choose, with the help of the :py:func:`~perfTabs.PerformanceTableau.showRankingConsensusQuality` method, the *most consensual* one.
+To choose now a specific representative among all the potential rankings with maximal ordinal correlation index, we will choose, with the help of the :py:func:`~perfTabs.PerformanceTableau.showRankingConsensusQuality` method, the **most consensual** one.
 
 .. code-block:: pycon
    :caption: Computing Consensus Quality of Rankings
@@ -3571,7 +3571,7 @@ To choose now a specific representative among all the potential rankings with ma
 
 Both Kemeny rankings show the same *weighted mean marginal correlation* (+0.099, see :numref:`consensualKemeny` Lines 19-22, 42-44) with all thirteen performance criteria. However, the second ranking shows a slightly lower *standard deviation* (+0.132 vs +0.177), resulting in a slightly **fairer** ranking result (-0.033 vs -0.079).
 
-When several rankings with maximal correlation index are given, the :py:class:`~linearOrders.KemenyRanking` class constructor instantiates a *most consensual* one, i.e. a ranking with *highest* mean marginal correlation and, in case of ties, with *lowest* weighted standard deviation. Here we obtain ranking: ['a5', 'a6', 'a7', 'a3', 'a9', 'a4', 'a1', 'a8', 'a2'] (see :numref:`KemenyRanking` Line 4).
+When several rankings with maximal correlation index are given, the :py:class:`~linearOrders.KemenyRanking` class constructor instantiates a **most consensual** one, i.e. a ranking with *highest* mean marginal correlation and, in case of ties, with *lowest* weighted standard deviation. Here we obtain ranking: ['a5', 'a6', 'a7', 'a3', 'a9', 'a4', 'a1', 'a8', 'a2'] (see :numref:`KemenyRanking` Line 4).
 
 Let us now present the non-valued cousin of the optimal *Kemeny* rule.  
 
