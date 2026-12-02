@@ -29,5 +29,5 @@ version: 2
 #     - method: pip
 #       path: .
 docs:
-  runs-on ubuntu-latest 
+  runs-on ubuntu-24.04
   readthedocs/upload-action@v1
