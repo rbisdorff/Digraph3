@@ -31,7 +31,3 @@ version: 2
 docs:
   runs-on ubuntu-latest 
   readthedocs/upload-action@v1
-     with:
-        token: ${{ secrets.READTHEDOCS_TOKEN }}
-        project-slug: digraph3
-        html: docSphinx/_build/html  
