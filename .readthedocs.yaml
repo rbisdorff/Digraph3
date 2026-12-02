@@ -30,7 +30,7 @@ version: 2
 #       path: .
 docs:
   runs-on ubuntu-latest 
-  uses: readthedocs/upload-action@v1
+  readthedocs/upload-action@v1
      with:
         token: ${{ secrets.READTHEDOCS_TOKEN }}
         project-slug: digraph3
