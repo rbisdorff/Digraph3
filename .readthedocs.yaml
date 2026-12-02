@@ -30,11 +30,8 @@ version: 2
 #       path: .
 docs:
   runs-on ubuntu-latest 
-  if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-      - uses: readthedocs/upload-action@v1
-        with:
-          token: ${{ secrets.READTHEDOCS_TOKEN }}
-          project-slug: digraph3
-          html: docSphinx/_build/html  
+  uses: readthedocs/upload-action@v1
+     with:
+        token: ${{ secrets.READTHEDOCS_TOKEN }}
+        project-slug: digraph3
+        html: docSphinx/_build/html  
