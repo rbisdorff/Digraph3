@@ -6,28 +6,25 @@
 # Required
 version: 2
 
-## Set the version of Python and other tools you might need
-#build:
-#  os: ubuntu-24.04
-#  tools:
-#    python: "3.14"
-#  apt_packages:
-#    - graphviz
-#   
-## Build documentation in the docs/ directory with Sphinx
-#sphinx:
-#   configuration: docSphinx/conf.py
-#
-## Optionally build your docs in additional formats such as PDF
+# Set the version of Python and other tools you might need
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.14"
+  apt_packages:
+    - graphviz
+    
+# Build documentation in the docs/ directory with Sphinx
+sphinx:
+   configuration: docSphinx/conf.py
+
+# Optionally build your docs in additional formats such as PDF
 #formats:
 #   - epub
-#
-## Optionally set the version of Python and requirements required to build your docs
-#python:
-#   install:
-#     - requirements: requirements.txt 
-#     - method: pip
-#       path: .
-docs:
-  runs-on ubuntu-24.04
-  readthedocs/upload-action@v1
+
+# Optionally set the version of Python and requirements required to build your docs
+python:
+   install:
+     - requirements: requirements.txt 
+     - method: pip
+       path: .
