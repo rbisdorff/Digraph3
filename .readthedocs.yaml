@@ -6,25 +6,35 @@
 # Required
 version: 2
 
-# Set the version of Python and other tools you might need
-build:
-  os: ubuntu-24.04
-  tools:
-    python: "3.14"
-  apt_packages:
-    - graphviz
-    
-# Build documentation in the docs/ directory with Sphinx
-sphinx:
-   configuration: docSphinx/conf.py
-
-# Optionally build your docs in additional formats such as PDF
+## Set the version of Python and other tools you might need
+#build:
+#  os: ubuntu-24.04
+#  tools:
+#    python: "3.14"
+#  apt_packages:
+#    - graphviz
+#   
+## Build documentation in the docs/ directory with Sphinx
+#sphinx:
+#   configuration: docSphinx/conf.py
+#
+## Optionally build your docs in additional formats such as PDF
 #formats:
 #   - epub
-
-# Optionally set the version of Python and requirements required to build your docs
-python:
-   install:
-     - requirements: requirements.txt 
-     - method: pip
-       path: .
+#
+## Optionally set the version of Python and requirements required to build your docs
+#python:
+#   install:
+#     - requirements: requirements.txt 
+#     - method: pip
+#       path: .
+docs:
+  runs-on ubuntu-latest 
+  if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: readthedocs/upload-action@v1
+        with:
+          token: ${{ secrets.READTHEDOCS_TOKEN }}
+          project-slug: digraph3
+          html: docSphinx/_build/html  
