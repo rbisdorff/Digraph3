@@ -1,0 +1,29 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="189pt" height="29pt" viewBox="0.00 0.00 189.00 29.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 24.75)">
+<ns0:title>inheritanceadd1a8c550</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>BpvSet</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#bipolarValuedSets.BpvSet" ns1:title="Root class. See the final scratch part" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="54,-20.75 0,-20.75 0,0 54,0 54,-20.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="27" y="-7.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BpvSet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>RandomBpvSet</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#bipolarValuedSets.RandomBpvSet" ns1:title="*indeterminateness* parameter (in float % [0.0,1.0], default=0.1)" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="181,-20.75 90,-20.75 90,0 181,0 181,-20.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="135.5" y="-7.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomBpvSet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>BpvSet-&gt;RandomBpvSet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M54.33,-10.38C63.2,-10.38 73.43,-10.38 83.55,-10.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="84.07,-12.13 89.07,-10.38 84.07,-8.63 84.07,-12.13" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

@@ -1,0 +1,434 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="890pt" height="730pt" viewBox="0.00 0.00 890.00 730.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 726)">
+<ns0:title>inheritanceaf1106a2e3</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>BestDeterminedSpanningForest</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#graphs.BestDeterminedSpanningForest" ns1:title="Constructing the most determined spanning tree (or forest if not connected)" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="882,-112 711,-112 711,-93 882,-93 882,-112" />
+<ns0:text text-anchor="middle" x="796.5" y="-100" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BestDeterminedSpanningForest</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>RandomSpanningForest</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#graphs.RandomSpanningForest" ns1:title="Random instance of a spanning forest (one or more trees)" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="675,-112 543,-112 543,-93 675,-93 675,-112" />
+<ns0:text text-anchor="middle" x="609" y="-100" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomSpanningForest</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>RandomSpanningForest-&gt;BestDeterminedSpanningForest</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M675.14,-102.5C685.1,-102.5 695.52,-102.5 705.9,-102.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="705.98,-104.25 710.98,-102.5 705.98,-100.75 705.98,-104.25" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>BipartiteGraph</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#graphs.BipartiteGraph" ns1:title="Abstract root class for bipartite graph instances" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="231,-722 143,-722 143,-703 231,-703 231,-722" />
+<ns0:text text-anchor="middle" x="187" y="-710" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BipartiteGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>CompleteBipartiteGraph</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../techDoc.html#graphs.CompleteBipartiteGraph" ns1:title="Instances of complete bipartite graphs bipolarly valuated in {-1,0,+1}." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="481,-722 346,-722 346,-703 481,-703 481,-722" />
+<ns0:text text-anchor="middle" x="413.5" y="-710" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CompleteBipartiteGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>BipartiteGraph-&gt;CompleteBipartiteGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M231.02,-712.5C261.96,-712.5 304.43,-712.5 340.5,-712.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="340.77,-714.25 345.77,-712.5 340.77,-710.75 340.77,-714.25" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>Graph</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#graphs.Graph" ns1:title="In the `graphs` module, the root :py:class:`graphs.Graph` class provides a generic graph model. A given object consists in:" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="54,-370 0,-370 0,-351 54,-351 54,-370" />
+<ns0:text text-anchor="middle" x="27" y="-358" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Graph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>Graph-&gt;BipartiteGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.37,-370.23C30.48,-420.16 42.61,-647.02 90,-694.5 102.38,-706.9 120.4,-712.22 137.49,-714.16" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="137.62,-715.93 142.76,-714.66 137.95,-712.45 137.62,-715.93" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>CompleteGraph</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../techDoc.html#graphs.CompleteGraph" ns1:title="Instances of complete graphs bipolarly valuated in {-1,0,+1}." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="233.5,-685 140.5,-685 140.5,-666 233.5,-666 233.5,-685" />
+<ns0:text text-anchor="middle" x="187" y="-673" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CompleteGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>Graph-&gt;CompleteGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.6,-370.06C31.72,-416.27 47.48,-615.84 90,-657.5 101.96,-669.22 118.99,-674.58 135.39,-676.74" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="135.29,-678.49 140.45,-677.31 135.68,-675.01 135.29,-678.49" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>CycleGraph</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../techDoc.html#graphs.CycleGraph" ns1:title="Instances of cycle graph characterized in [-1,1]." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="223.5,-648 150.5,-648 150.5,-629 223.5,-629 223.5,-648" />
+<ns0:text text-anchor="middle" x="187" y="-636" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CycleGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>Graph-&gt;CycleGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.93,-370.28C33.21,-413.24 52.45,-584.74 90,-620.5 104.48,-634.29 125.99,-639.2 144.98,-640.47" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="145.18,-642.24 150.26,-640.74 145.35,-638.74 145.18,-642.24" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>DualGraph</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../techDoc.html#graphs.DualGraph" ns1:title="Instantiates the dual Graph object of a given other Graph instance." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="221,-611 153,-611 153,-592 221,-592 221,-611" />
+<ns0:text text-anchor="middle" x="187" y="-599" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">DualGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>Graph-&gt;DualGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M27.41,-370.34C25.88,-405.31 25.75,-524.54 90,-583.5 105.3,-597.54 127.94,-602.27 147.39,-603.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="147.71,-605.14 152.78,-603.6 147.86,-601.65 147.71,-605.14" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>EmptyGraph</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../techDoc.html#graphs.EmptyGraph" ns1:title="Intantiates graph of given order without any positively valued edge." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="225.5,-574 148.5,-574 148.5,-555 225.5,-555 225.5,-574" />
+<ns0:text text-anchor="middle" x="187" y="-562" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">EmptyGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>Graph-&gt;EmptyGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.03,-370.01C28.66,-400.82 35.1,-498.62 90,-546.5 104.49,-559.13 124.96,-564.11 143.29,-565.73" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="143.28,-567.48 148.39,-566.1 143.53,-563.99 143.28,-567.48" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>GridGraph</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../techDoc.html#graphs.GridGraph" ns1:title="Specialization of the general Graph class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="220,-537 154,-537 154,-518 220,-518 220,-537" />
+<ns0:text text-anchor="middle" x="187" y="-525" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">GridGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>Graph-&gt;GridGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.95,-370.38C32.09,-397.38 44.72,-472.81 90,-509.5 106.26,-522.67 129.15,-527.33 148.5,-528.62" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="148.77,-530.38 153.85,-528.9 148.95,-526.89 148.77,-530.38" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>IntervalIntersectionsGraph</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../techDoc.html#graphs.IntervalIntersectionsGraph" ns1:title="Inveral graph constructed from a list of *n*" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="260,-500 114,-500 114,-481 260,-481 260,-500" />
+<ns0:text text-anchor="middle" x="187" y="-488" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IntervalIntersectionsGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>Graph-&gt;IntervalIntersectionsGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M30.34,-370.17C36.22,-392.22 53.78,-446.35 90,-472.5 95.81,-476.69 102.32,-479.99 109.13,-482.58" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="108.6,-484.25 113.89,-484.26 109.76,-480.95 108.6,-484.25" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>IsingModel</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="../techDoc.html#graphs.IsingModel" ns1:title="Specialisation of a Gibbs Sampler for the Ising model" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="222,-463 152,-463 152,-444 222,-444 222,-463" />
+<ns0:text text-anchor="middle" x="187" y="-451" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IsingModel</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>Graph-&gt;IsingModel</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M33.01,-370.15C42.03,-386.48 62.64,-419.37 90,-435.5 106.96,-445.5 128.28,-450.13 146.51,-452.21" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="146.42,-453.95 151.57,-452.73 146.78,-450.47 146.42,-453.95" />
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>LineGraph</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="../techDoc.html#graphs.LineGraph" ns1:title="Line graphs represent the **adjacencies between edges** of a graph instance." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="220,-426 154,-426 154,-407 220,-407 220,-426" />
+<ns0:text text-anchor="middle" x="187" y="-414" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">LineGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>Graph-&gt;LineGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M40.58,-370.13C52.62,-378.86 71.62,-391.42 90,-398.5 108.66,-405.69 130.5,-410.07 148.62,-412.71" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="148.44,-414.45 153.63,-413.41 148.92,-410.99 148.44,-414.45" />
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>MISModel</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="../techDoc.html#graphs.MISModel" ns1:title="Specialisation of a Gibbs Sampler for the hard code model," target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="219.5,-389 154.5,-389 154.5,-370 219.5,-370 219.5,-389" />
+<ns0:text text-anchor="middle" x="187" y="-377" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">MISModel</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge12" class="edge">
+<ns0:title>Graph-&gt;MISModel</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M54.09,-363.64C80,-366.75 119.96,-371.56 149.11,-375.06" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="149.25,-376.84 154.42,-375.7 149.67,-373.37 149.25,-376.84" />
+</ns0:g>
+
+<ns0:g id="node15" class="node">
+<ns0:title>MetropolisChain</ns0:title>
+<ns0:g id="a_node15"><ns0:a ns1:href="../techDoc.html#graphs.MetropolisChain" ns1:title="Specialisation of the graph class for implementing a generic" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="235,-352 139,-352 139,-333 235,-333 235,-352" />
+<ns0:text text-anchor="middle" x="187" y="-340" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">MetropolisChain</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge13" class="edge">
+<ns0:title>Graph-&gt;MetropolisChain</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M54.09,-357.53C75.62,-355.08 106.85,-351.52 133.52,-348.48" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="134.02,-350.18 138.79,-347.88 133.62,-346.71 134.02,-350.18" />
+</ns0:g>
+
+<ns0:g id="node16" class="node">
+<ns0:title>PermutationGraph</ns0:title>
+<ns0:g id="a_node16"><ns0:a ns1:href="../techDoc.html#graphs.PermutationGraph" ns1:title="Martin Ch. Gulombic, Agorithmic Graph Theory and Perfect Graphs 2nd Ed.," target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="240,-315 134,-315 134,-296 240,-296 240,-315" />
+<ns0:text text-anchor="middle" x="187" y="-303" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PermutationGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge14" class="edge">
+<ns0:title>Graph-&gt;PermutationGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M41.62,-350.81C53.76,-342.62 72.3,-331.18 90,-324.5 102.21,-319.89 115.73,-316.34 128.68,-313.63" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="129.25,-315.3 133.81,-312.59 128.56,-311.87 129.25,-315.3" />
+</ns0:g>
+
+<ns0:g id="node17" class="node">
+<ns0:title>Q_Coloring</ns0:title>
+<ns0:g id="a_node17"><ns0:a ns1:href="../techDoc.html#graphs.Q_Coloring" ns1:title="Generate a q-coloring of a Graph instance via a Gibbs MCMC sampler in" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="222,-278 152,-278 152,-259 222,-259 222,-278" />
+<ns0:text text-anchor="middle" x="187" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Q_Coloring</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge15" class="edge">
+<ns0:title>Graph-&gt;Q_Coloring</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M33.24,-350.88C42.46,-334.94 63.19,-303.25 90,-287.5 107.01,-277.51 128.33,-272.67 146.56,-270.37" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="146.84,-272.1 151.61,-269.79 146.44,-268.62 146.84,-272.1" />
+</ns0:g>
+
+<ns0:g id="node18" class="node">
+<ns0:title>RandomFixedDegreeSequenceGraph</ns0:title>
+<ns0:g id="a_node18"><ns0:a ns1:href="../techDoc.html#graphs.RandomFixedDegreeSequenceGraph" ns1:title="Specialization of the general Graph class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="284,-241 90,-241 90,-222 284,-222 284,-241" />
+<ns0:text text-anchor="middle" x="187" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomFixedDegreeSequenceGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge16" class="edge">
+<ns0:title>Graph-&gt;RandomFixedDegreeSequenceGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M30.5,-350.7C36.62,-328.88 54.48,-276.2 90,-250.5 93.84,-247.72 97.99,-245.32 102.32,-243.25" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="103.23,-244.76 107.1,-241.13 101.82,-241.56 103.23,-244.76" />
+</ns0:g>
+
+<ns0:g id="node19" class="node">
+<ns0:title>RandomFixedSizeGraph</ns0:title>
+<ns0:g id="a_node19"><ns0:a ns1:href="../techDoc.html#graphs.RandomFixedSizeGraph" ns1:title="Generates a random graph with a fixed size (number of edges), by instantiating a fixed numbers of arcs" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="253,-204 121,-204 121,-185 253,-185 253,-204" />
+<ns0:text text-anchor="middle" x="187" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomFixedSizeGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge17" class="edge">
+<ns0:title>Graph-&gt;RandomFixedSizeGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M29.01,-350.77C32.32,-324.19 45.33,-249.88 90,-213.5 97.52,-207.38 106.45,-203.04 115.8,-200" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="116.43,-201.63 120.72,-198.52 115.43,-198.28 116.43,-201.63" />
+</ns0:g>
+
+<ns0:g id="node20" class="node">
+<ns0:title>RandomGraph</ns0:title>
+<ns0:g id="a_node20"><ns0:a ns1:href="../techDoc.html#graphs.RandomGraph" ns1:title="Random instances of the Graph class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="230,-167 144,-167 144,-148 230,-148 230,-167" />
+<ns0:text text-anchor="middle" x="187" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge18" class="edge">
+<ns0:title>Graph-&gt;RandomGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.05,-350.61C28.8,-319.49 35.58,-222.88 90,-175.5 103.21,-164 121.4,-158.85 138.39,-156.79" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="138.82,-158.51 143.61,-156.25 138.46,-155.03 138.82,-158.51" />
+</ns0:g>
+
+<ns0:g id="node23" class="node">
+<ns0:title>RandomRegularGraph</ns0:title>
+<ns0:g id="a_node23"><ns0:a ns1:href="../techDoc.html#graphs.RandomRegularGraph" ns1:title="Specialization of the general Graph class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="249,-130 125,-130 125,-111 249,-111 249,-130" />
+<ns0:text text-anchor="middle" x="187" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomRegularGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge21" class="edge">
+<ns0:title>Graph-&gt;RandomRegularGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M27.42,-350.7C25.95,-315.89 25.99,-197.17 90,-138.5 98.35,-130.85 108.87,-125.97 119.87,-122.92" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="120.52,-124.57 124.95,-121.65 119.67,-121.17 120.52,-124.57" />
+</ns0:g>
+
+<ns0:g id="node26" class="node">
+<ns0:title>TreeGraph</ns0:title>
+<ns0:g id="a_node26"><ns0:a ns1:href="../techDoc.html#graphs.TreeGraph" ns1:title="Tree graphs generated from a given Pr&#252;fer code" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="220,-93 154,-93 154,-74 220,-74 220,-93" />
+<ns0:text text-anchor="middle" x="187" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">TreeGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge27" class="edge">
+<ns0:title>Graph-&gt;TreeGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.93,-350.76C33.24,-307.96 52.57,-137.12 90,-101.5 105.45,-86.8 128.89,-82.2 148.74,-81.32" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="149.02,-83.06 153.96,-81.17 148.92,-79.57 149.02,-83.06" />
+</ns0:g>
+
+<ns0:g id="node27" class="node">
+<ns0:title>RandomValuationGraph</ns0:title>
+<ns0:g id="a_node27"><ns0:a ns1:href="../techDoc.html#graphs.RandomValuationGraph" ns1:title="Specialization of the genuine Graph class for generating temporary" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="253,-56 121,-56 121,-37 253,-37 253,-56" />
+<ns0:text text-anchor="middle" x="187" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomValuationGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge25" class="edge">
+<ns0:title>Graph-&gt;RandomValuationGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.61,-350.97C31.74,-304.92 47.61,-106.01 90,-64.5 97.12,-57.53 106.03,-52.81 115.53,-49.68" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="116.26,-51.29 120.55,-48.18 115.25,-47.93 116.26,-51.29" />
+</ns0:g>
+
+<ns0:g id="node29" class="node">
+<ns0:title>TriangulatedGrid</ns0:title>
+<ns0:g id="a_node29"><ns0:a ns1:href="../techDoc.html#graphs.TriangulatedGrid" ns1:title="Specialization of the general Graph class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="235.5,-19 138.5,-19 138.5,0 235.5,0 235.5,-19" />
+<ns0:text text-anchor="middle" x="187" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">TriangulatedGrid</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge28" class="edge">
+<ns0:title>Graph-&gt;TriangulatedGrid</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.38,-350.8C30.51,-301.02 42.73,-74.83 90,-27.5 101.3,-16.18 117.31,-10.76 133.02,-8.43" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="133.6,-10.12 138.33,-7.75 133.15,-6.65 133.6,-10.12" />
+</ns0:g>
+
+<ns0:g id="node28" class="node">
+<ns0:title>SnakeGraph</ns0:title>
+<ns0:g id="a_node28"><ns0:a ns1:href="../techDoc.html#graphs.SnakeGraph" ns1:title="Snake graphs S(p/q) are made up of all the integer grid squares between" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="451,-537 376,-537 376,-518 451,-518 451,-537" />
+<ns0:text text-anchor="middle" x="413.5" y="-525" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SnakeGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge26" class="edge">
+<ns0:title>GridGraph-&gt;SnakeGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M220.17,-527.5C259.78,-527.5 327.15,-527.5 370.73,-527.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="370.92,-529.25 375.92,-527.5 370.92,-525.75 370.92,-529.25" />
+</ns0:g>
+
+<ns0:g id="node21" class="node">
+<ns0:title>RandomIntervalIntersectionsGraph</ns0:title>
+<ns0:g id="a_node21"><ns0:a ns1:href="../techDoc.html#graphs.RandomIntervalIntersectionsGraph" ns1:title="Random generator for IntervalIntersectionsGraph intances." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="507,-500 320,-500 320,-481 507,-481 507,-500" />
+<ns0:text text-anchor="middle" x="413.5" y="-488" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomIntervalIntersectionsGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge19" class="edge">
+<ns0:title>IntervalIntersectionsGraph-&gt;RandomIntervalIntersectionsGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M260.27,-490.5C277.61,-490.5 296.41,-490.5 314.7,-490.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="314.84,-492.25 319.84,-490.5 314.84,-488.75 314.84,-492.25" />
+</ns0:g>
+
+<ns0:g id="node22" class="node">
+<ns0:title>RandomPermutationGraph</ns0:title>
+<ns0:g id="a_node22"><ns0:a ns1:href="../techDoc.html#graphs.RandomPermutationGraph" ns1:title="A generator for random permutation graphs." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="486.5,-315 340.5,-315 340.5,-296 486.5,-296 486.5,-315" />
+<ns0:text text-anchor="middle" x="413.5" y="-303" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomPermutationGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge20" class="edge">
+<ns0:title>PermutationGraph-&gt;RandomPermutationGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M240.07,-305.5C268.35,-305.5 303.86,-305.5 335.3,-305.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="335.31,-307.25 340.31,-305.5 335.31,-303.75 335.31,-307.25" />
+</ns0:g>
+
+<ns0:g id="node24" class="node">
+<ns0:title>RandomTree</ns0:title>
+<ns0:g id="a_node24"><ns0:a ns1:href="../techDoc.html#graphs.RandomTree" ns1:title="Instance of a tree generated from a random Pr&#252;fer code." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="452,-93 375,-93 375,-74 452,-74 452,-93" />
+<ns0:text text-anchor="middle" x="413.5" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomTree</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge22" class="edge">
+<ns0:title>RandomTree-&gt;RandomSpanningForest</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M452.27,-87.21C476.6,-89.6 508.97,-92.78 537.9,-95.62" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="537.74,-97.36 542.88,-96.11 538.08,-93.88 537.74,-97.36" />
+</ns0:g>
+
+<ns0:g id="node25" class="node">
+<ns0:title>RandomSpanningTree</ns0:title>
+<ns0:g id="a_node25"><ns0:a ns1:href="../techDoc.html#graphs.RandomSpanningTree" ns1:title="Uniform random instance of a spanning tree" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="670,-75 548,-75 548,-56 670,-56 670,-75" />
+<ns0:text text-anchor="middle" x="609" y="-63" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomSpanningTree</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge23" class="edge">
+<ns0:title>RandomTree-&gt;RandomSpanningTree</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M452.27,-79.99C477.95,-77.6 512.59,-74.37 542.69,-71.58" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="543.05,-73.3 547.86,-71.09 542.72,-69.81 543.05,-73.3" />
+</ns0:g>
+
+<ns0:g id="edge24" class="edge">
+<ns0:title>TreeGraph-&gt;RandomTree</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M220.17,-83.5C259.43,-83.5 325.97,-83.5 369.57,-83.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="369.77,-85.25 374.77,-83.5 369.77,-81.75 369.77,-85.25" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

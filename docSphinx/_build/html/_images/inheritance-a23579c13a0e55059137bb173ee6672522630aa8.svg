@@ -1,0 +1,464 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="504pt" height="1063pt" viewBox="0.00 0.00 504.00 1063.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1059)">
+<ns0:title>inheritancec86f335138</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>AsymmetricPartialDigraph</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#digraphs.AsymmetricPartialDigraph" ns1:title="Renders the asymmetric part of a Digraph instance." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="261.5,-1055 116.5,-1055 116.5,-1036 261.5,-1036 261.5,-1055" />
+<ns0:text text-anchor="middle" x="189" y="-1043" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">AsymmetricPartialDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>Digraph</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#digraphs.Digraph" ns1:title="Genuine root class of all Digraph3 modules." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="55,-537 0,-537 0,-518 55,-518 55,-537" />
+<ns0:text text-anchor="middle" x="27.5" y="-525" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Digraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>Digraph-&gt;AsymmetricPartialDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M29.03,-537.12C32.75,-603.34 55.9,-990.26 91,-1027.5 96.74,-1033.59 103.82,-1038.01 111.53,-1041.18" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="111.1,-1042.89 116.4,-1042.99 112.32,-1039.61 111.1,-1042.89" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>BipartitePartialDigraph</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#digraphs.BipartitePartialDigraph" ns1:title="Renders the bipartite part of a Digraph instance." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="253,-1018 125,-1018 125,-999 253,-999 253,-1018" />
+<ns0:text text-anchor="middle" x="189" y="-1006" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BipartitePartialDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>Digraph-&gt;BipartitePartialDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.33,-537.15C27.51,-597.46 26.13,-922.35 91,-990.5 98.78,-998.68 108.99,-1003.84 119.85,-1006.99" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="119.6,-1008.73 124.88,-1008.3 120.49,-1005.35 119.6,-1008.73" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>BreakAddCocsDigraph</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#digraphs.BreakAddCocsDigraph" ns1:title="Specialization of general Digraph class for instantiation" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="251.5,-981 126.5,-981 126.5,-962 251.5,-962 251.5,-981" />
+<ns0:text text-anchor="middle" x="189" y="-969" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BreakAddCocsDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>Digraph-&gt;BreakAddCocsDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.46,-537.12C28.41,-594.49 31.12,-891.31 91,-953.5 99.21,-962.03 110.06,-967.26 121.53,-970.36" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="121.2,-972.08 126.47,-971.56 122.02,-968.68 121.2,-972.08" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>BrokenCocsDigraph</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../techDoc.html#digraphs.BrokenCocsDigraph" ns1:title="Specialization of general Digraph class for instantiation" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="245,-944 133,-944 133,-925 245,-925 245,-944" />
+<ns0:text text-anchor="middle" x="189" y="-932" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BrokenCocsDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>Digraph-&gt;BrokenCocsDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.61,-537.34C29.42,-592.24 36.17,-860.33 91,-916.5 100.75,-926.49 114.12,-931.94 127.82,-934.73" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="127.65,-936.48 132.88,-935.65 128.27,-933.04 127.65,-936.48" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>CSVDigraph</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../techDoc.html#digraphs.CSVDigraph" ns1:title="Specialization of the general Digraph class for reading" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="226,-907 152,-907 152,-888 226,-888 226,-907" />
+<ns0:text text-anchor="middle" x="189" y="-895" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CSVDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>Digraph-&gt;CSVDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.78,-537.07C30.48,-588.25 41.05,-829.16 91,-879.5 105.23,-893.84 126.93,-898.78 146.2,-899.95" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="146.49,-901.72 151.56,-900.19 146.64,-898.22 146.49,-901.72" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>CirculantDigraph</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../techDoc.html#digraphs.CirculantDigraph" ns1:title="Specialization of the general Digraph class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="238,-870 140,-870 140,-851 238,-851 238,-870" />
+<ns0:text text-anchor="middle" x="189" y="-858" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CirculantDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>Digraph-&gt;CirculantDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M29.01,-537.32C31.72,-585.69 46.08,-798.13 91,-842.5 102.5,-853.85 118.69,-859.28 134.56,-861.62" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="134.74,-863.4 139.92,-862.29 135.18,-859.93 134.74,-863.4" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>CoDualDigraph</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../techDoc.html#digraphs.CoDualDigraph" ns1:title="Instantiates the associated codual -converse of the negation- from a deep copy of" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="234,-833 144,-833 144,-814 234,-814 234,-833" />
+<ns0:text text-anchor="middle" x="189" y="-821" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CoDualDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>Digraph-&gt;CoDualDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M29.26,-537.04C33.01,-581.4 50.91,-766.9 91,-805.5 103.52,-817.56 121.36,-822.89 138.34,-824.92" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="138.42,-826.69 143.57,-825.45 138.77,-823.21 138.42,-826.69" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>CocaDigraph</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../techDoc.html#digraphs.CocaDigraph" ns1:title="Old CocaDigraph class without circuit breakings; all circuits and circuits of circuits are added as hyper-nodes." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="228.5,-796 149.5,-796 149.5,-777 228.5,-777 228.5,-796" />
+<ns0:text text-anchor="middle" x="189" y="-784" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CocaDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>Digraph-&gt;CocaDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M29.62,-537.12C34.58,-577.87 55.82,-735.71 91,-768.5 105.09,-781.63 125.51,-786.7 143.99,-788.25" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="144.03,-790.01 149.14,-788.6 144.27,-786.52 144.03,-790.01" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>CompleteDigraph</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../techDoc.html#digraphs.CompleteDigraph" ns1:title="Specialization of the general Digraph class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="240,-759 138,-759 138,-740 240,-740 240,-759" />
+<ns0:text text-anchor="middle" x="189" y="-747" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CompleteDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>Digraph-&gt;CompleteDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.22,-537.44C27.88,-570.63 31.57,-678.48 91,-731.5 102.42,-741.69 117.7,-746.96 132.74,-749.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="132.62,-751.26 137.83,-750.26 133.14,-747.79 132.62,-751.26" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>ConverseDigraph</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="../techDoc.html#digraphs.ConverseDigraph" ns1:title="Instantiates the associated converse or reciprocal version from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="239.5,-722 138.5,-722 138.5,-703 239.5,-703 239.5,-722" />
+<ns0:text text-anchor="middle" x="189" y="-710" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ConverseDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>Digraph-&gt;ConverseDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.98,-537.27C30.95,-566.29 40.96,-652.52 91,-694.5 102.79,-704.39 118.25,-709.56 133.35,-712.09" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="133.25,-713.85 138.46,-712.86 133.77,-710.39 133.25,-713.85" />
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>CoverDigraph</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="../techDoc.html#digraphs.CoverDigraph" ns1:title="Instantiates the associated cover relation -immediate neighbours- from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="230.5,-685 147.5,-685 147.5,-666 230.5,-666 230.5,-685" />
+<ns0:text text-anchor="middle" x="189" y="-673" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CoverDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge12" class="edge">
+<ns0:title>Digraph-&gt;CoverDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M30.1,-537.21C34.68,-561.71 50.23,-626.31 91,-657.5 105.42,-668.53 124.54,-673.52 141.99,-675.57" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="142.19,-677.35 147.34,-676.11 142.54,-673.86 142.19,-677.35" />
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>CriteriaCorrelationDigraph</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="../techDoc.html#digraphs.CriteriaCorrelationDigraph" ns1:title="Renders the ordinal criteria correlation digraph from the given outranking digraph." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="261.5,-648 116.5,-648 116.5,-629 261.5,-629 261.5,-648" />
+<ns0:text text-anchor="middle" x="189" y="-636" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CriteriaCorrelationDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge13" class="edge">
+<ns0:title>Digraph-&gt;CriteriaCorrelationDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M32.05,-537.28C39.63,-556.61 59.3,-599.67 91,-620.5 97.22,-624.59 104.13,-627.81 111.31,-630.33" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="111.02,-632.08 116.31,-631.97 112.11,-628.75 111.02,-632.08" />
+</ns0:g>
+
+<ns0:g id="node15" class="node">
+<ns0:title>DualDigraph</ns0:title>
+<ns0:g id="a_node15"><ns0:a ns1:href="../techDoc.html#digraphs.DualDigraph" ns1:title="Instantiates the dual ( = negated valuation) Digraph object from a deep copy of a given other Digraph instance." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="227.5,-611 150.5,-611 150.5,-592 227.5,-592 227.5,-611" />
+<ns0:text text-anchor="middle" x="189" y="-599" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">DualDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge14" class="edge">
+<ns0:title>Digraph-&gt;DualDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M36.25,-537.17C47.08,-549.96 67.99,-572.18 91,-583.5 107.58,-591.65 127.4,-596.13 144.79,-598.58" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="144.92,-600.36 150.11,-599.28 145.38,-596.89 144.92,-600.36" />
+</ns0:g>
+
+<ns0:g id="node16" class="node">
+<ns0:title>EmptyDigraph</ns0:title>
+<ns0:g id="a_node16"><ns0:a ns1:href="../techDoc.html#digraphs.EmptyDigraph" ns1:title="Parameters:" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="232,-574 146,-574 146,-555 232,-555 232,-574" />
+<ns0:text text-anchor="middle" x="189" y="-562" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">EmptyDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge15" class="edge">
+<ns0:title>Digraph-&gt;EmptyDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M55.08,-536.3C66.12,-539.76 79.1,-543.6 91,-546.5 107,-550.4 124.66,-553.91 140.48,-556.77" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="140.54,-558.56 145.77,-557.72 141.15,-555.12 140.54,-558.56" />
+</ns0:g>
+
+<ns0:g id="node17" class="node">
+<ns0:title>EquivalenceDigraph</ns0:title>
+<ns0:g id="a_node17"><ns0:a ns1:href="../techDoc.html#digraphs.EquivalenceDigraph" ns1:title="Instantiates the logical equivalence digraph of two bipolar" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="246,-537 132,-537 132,-518 246,-518 246,-537" />
+<ns0:text text-anchor="middle" x="189" y="-525" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">EquivalenceDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge16" class="edge">
+<ns0:title>Digraph-&gt;EquivalenceDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M55.2,-527.5C74.65,-527.5 101.82,-527.5 126.52,-527.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="126.75,-529.25 131.75,-527.5 126.75,-525.75 126.75,-529.25" />
+</ns0:g>
+
+<ns0:g id="node18" class="node">
+<ns0:title>FusionDigraph</ns0:title>
+<ns0:g id="a_node18"><ns0:a ns1:href="../techDoc.html#digraphs.FusionDigraph" ns1:title="Instantiates the epistemic fusion of " target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="232,-500 146,-500 146,-481 232,-481 232,-500" />
+<ns0:text text-anchor="middle" x="189" y="-488" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">FusionDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge17" class="edge">
+<ns0:title>Digraph-&gt;FusionDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M55.13,-519.28C66.17,-516.01 79.15,-512.36 91,-509.5 107.04,-505.63 124.71,-501.98 140.52,-498.94" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="141.23,-500.59 145.81,-497.94 140.57,-497.15 141.23,-500.59" />
+</ns0:g>
+
+<ns0:g id="node19" class="node">
+<ns0:title>FusionLDigraph</ns0:title>
+<ns0:g id="a_node19"><ns0:a ns1:href="../techDoc.html#digraphs.FusionLDigraph" ns1:title="Instantiates the epistemic fusion a list L of Digraph instances." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="235,-463 143,-463 143,-444 235,-444 235,-463" />
+<ns0:text text-anchor="middle" x="189" y="-451" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">FusionLDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge18" class="edge">
+<ns0:title>Digraph-&gt;FusionLDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M36.68,-517.61C47.67,-505.03 68.44,-483.61 91,-472.5 105.38,-465.42 122.19,-460.97 137.74,-458.19" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="138.31,-459.86 142.95,-457.3 137.73,-456.41 138.31,-459.86" />
+</ns0:g>
+
+<ns0:g id="node20" class="node">
+<ns0:title>GraphBorder</ns0:title>
+<ns0:g id="a_node20"><ns0:a ns1:href="../techDoc.html#digraphs.GraphBorder" ns1:title="Instantiates the partial digraph induced by its border," target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="228,-426 150,-426 150,-407 228,-407 228,-426" />
+<ns0:text text-anchor="middle" x="189" y="-414" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">GraphBorder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge19" class="edge">
+<ns0:title>Digraph-&gt;GraphBorder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M32.1,-517.85C39.76,-498.77 59.58,-456.25 91,-435.5 106.84,-425.04 127.09,-420.07 145,-417.8" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="145.21,-419.54 149.98,-417.23 144.81,-416.06 145.21,-419.54" />
+</ns0:g>
+
+<ns0:g id="node21" class="node">
+<ns0:title>GraphInner</ns0:title>
+<ns0:g id="a_node21"><ns0:a ns1:href="../techDoc.html#digraphs.GraphInner" ns1:title="Instantiates the partial digraph induced by the complement of its border," target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="224.5,-389 153.5,-389 153.5,-370 224.5,-370 224.5,-389" />
+<ns0:text text-anchor="middle" x="189" y="-377" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">GraphInner</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge20" class="edge">
+<ns0:title>Digraph-&gt;GraphInner</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M30.14,-517.89C34.82,-493.63 50.59,-429.64 91,-398.5 107.15,-386.05 129.21,-381.07 148.21,-379.3" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="148.63,-381.02 153.48,-378.88 148.36,-377.53 148.63,-381.02" />
+</ns0:g>
+
+<ns0:g id="node22" class="node">
+<ns0:title>GridDigraph</ns0:title>
+<ns0:g id="a_node22"><ns0:a ns1:href="../techDoc.html#digraphs.GridDigraph" ns1:title="Specialization of the general Digraph class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="226.5,-352 151.5,-352 151.5,-333 226.5,-333 226.5,-352" />
+<ns0:text text-anchor="middle" x="189" y="-340" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">GridDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge21" class="edge">
+<ns0:title>Digraph-&gt;GridDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M29.02,-517.81C31.1,-489.02 41.39,-403.46 91,-361.5 106.09,-348.74 127.24,-343.61 145.93,-341.84" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="146.29,-343.56 151.13,-341.42 146.01,-340.07 146.29,-343.56" />
+</ns0:g>
+
+<ns0:g id="node23" class="node">
+<ns0:title>IndeterminateDigraph</ns0:title>
+<ns0:g id="a_node23"><ns0:a ns1:href="../techDoc.html#digraphs.IndeterminateDigraph" ns1:title="Parameters: order &gt; 0; valuationdomain =(Min,Max)." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="251,-315 127,-315 127,-296 251,-296 251,-315" />
+<ns0:text text-anchor="middle" x="189" y="-303" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IndeterminateDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge22" class="edge">
+<ns0:title>Digraph-&gt;IndeterminateDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.26,-517.63C28.04,-484.67 32.07,-377.53 91,-324.5 99.71,-316.67 110.66,-311.66 122.05,-308.53" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="122.53,-310.21 126.96,-307.3 121.68,-306.82 122.53,-310.21" />
+</ns0:g>
+
+<ns0:g id="node24" class="node">
+<ns0:title>KneserDigraph</ns0:title>
+<ns0:g id="a_node24"><ns0:a ns1:href="../techDoc.html#digraphs.KneserDigraph" ns1:title="Specialization of the general Digraph class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="233.5,-278 144.5,-278 144.5,-259 233.5,-259 233.5,-278" />
+<ns0:text text-anchor="middle" x="189" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KneserDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge23" class="edge">
+<ns0:title>Digraph-&gt;KneserDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M29.64,-517.93C34.65,-477.39 56.11,-320.32 91,-287.5 103.8,-275.46 121.88,-270.01 138.97,-267.81" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="139.46,-269.52 144.24,-267.23 139.07,-266.04 139.46,-269.52" />
+</ns0:g>
+
+<ns0:g id="node25" class="node">
+<ns0:title>PolarisedDigraph</ns0:title>
+<ns0:g id="a_node25"><ns0:a ns1:href="../techDoc.html#digraphs.PolarisedDigraph" ns1:title="Renders the polarised valuation of a Digraph class instance:" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="239,-241 139,-241 139,-222 239,-222 239,-241" />
+<ns0:text text-anchor="middle" x="189" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PolarisedDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge24" class="edge">
+<ns0:title>Digraph-&gt;PolarisedDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M29.28,-518C33.09,-473.84 51.23,-289.15 91,-250.5 102.33,-239.49 118.06,-233.94 133.56,-231.35" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="134.11,-233.04 138.8,-230.58 133.6,-229.57 134.11,-233.04" />
+</ns0:g>
+
+<ns0:g id="node26" class="node">
+<ns0:title>RedhefferDigraph</ns0:title>
+<ns0:g id="a_node26"><ns0:a ns1:href="../techDoc.html#digraphs.RedhefferDigraph" ns1:title="Specialization of the general Digraph class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="240,-204 138,-204 138,-185 240,-185 240,-204" />
+<ns0:text text-anchor="middle" x="189" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RedhefferDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge25" class="edge">
+<ns0:title>Digraph-&gt;RedhefferDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M29.02,-517.72C31.8,-469.55 46.42,-257.94 91,-213.5 102.03,-202.51 117.42,-196.92 132.71,-194.29" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="133.2,-195.98 137.88,-193.5 132.68,-192.52 133.2,-195.98" />
+</ns0:g>
+
+<ns0:g id="node27" class="node">
+<ns0:title>StrongComponentsCollapsedDigraph</ns0:title>
+<ns0:g id="a_node27"><ns0:a ns1:href="../techDoc.html#digraphs.StrongComponentsCollapsedDigraph" ns1:title="Reduction of Digraph object to its strong components." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="287,-167 91,-167 91,-148 287,-148 287,-167" />
+<ns0:text text-anchor="middle" x="189" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">StrongComponentsCollapsedDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge26" class="edge">
+<ns0:title>Digraph-&gt;StrongComponentsCollapsedDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.79,-517.97C30.56,-466.98 41.43,-226.93 91,-176.5 93.37,-174.09 95.95,-171.94 98.69,-170.02" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="99.85,-171.36 103.12,-167.19 97.96,-168.41 99.85,-171.36" />
+</ns0:g>
+
+<ns0:g id="node28" class="node">
+<ns0:title>SymmetricPartialDigraph</ns0:title>
+<ns0:g id="a_node28"><ns0:a ns1:href="../techDoc.html#digraphs.SymmetricPartialDigraph" ns1:title="Renders the symmetric part of a Digraph instance." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="258.5,-130 119.5,-130 119.5,-111 258.5,-111 258.5,-130" />
+<ns0:text text-anchor="middle" x="189" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SymmetricPartialDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge27" class="edge">
+<ns0:title>Digraph-&gt;SymmetricPartialDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.62,-517.7C29.5,-462.98 36.58,-195.79 91,-139.5 97.44,-132.84 105.48,-128.14 114.16,-124.88" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="114.87,-126.48 119.04,-123.21 113.74,-123.17 114.87,-126.48" />
+</ns0:g>
+
+<ns0:g id="node29" class="node">
+<ns0:title>XMCDA2Digraph</ns0:title>
+<ns0:g id="a_node29"><ns0:a ns1:href="../techDoc.html#digraphs.XMCDA2Digraph" ns1:title="Specialization of the general Digraph class for reading" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="238,-93 140,-93 140,-74 238,-74 238,-93" />
+<ns0:text text-anchor="middle" x="189" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">XMCDA2Digraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge28" class="edge">
+<ns0:title>Digraph-&gt;XMCDA2Digraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.47,-517.92C28.5,-460.72 31.55,-164.84 91,-102.5 102.32,-90.63 118.72,-84.97 134.82,-82.55" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="135.07,-84.28 139.8,-81.89 134.61,-80.81 135.07,-84.28" />
+</ns0:g>
+
+<ns0:g id="node30" class="node">
+<ns0:title>XORDigraph</ns0:title>
+<ns0:g id="a_node30"><ns0:a ns1:href="../techDoc.html#digraphs.XORDigraph" ns1:title="Instantiates the XOR digraph of two bipolar" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="226.5,-56 151.5,-56 151.5,-37 226.5,-37 226.5,-56" />
+<ns0:text text-anchor="middle" x="189" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">XORDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge29" class="edge">
+<ns0:title>Digraph-&gt;XORDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.35,-517.88C27.59,-457.75 26.6,-133.82 91,-65.5 104.88,-50.78 126.55,-45.59 145.89,-44.27" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="146.37,-46 151.28,-44 146.2,-42.5 146.37,-46" />
+</ns0:g>
+
+<ns0:g id="node31" class="node">
+<ns0:title>kChoicesDigraph</ns0:title>
+<ns0:g id="a_node31"><ns0:a ns1:href="../techDoc.html#digraphs.kChoicesDigraph" ns1:title="Specialization of general Digraph class for instantiation" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="238.5,-19 139.5,-19 139.5,0 238.5,0 238.5,-19" />
+<ns0:text text-anchor="middle" x="189" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">kChoicesDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge30" class="edge">
+<ns0:title>Digraph-&gt;kChoicesDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M28.24,-517.94C26.75,-455.22 21.59,-102.86 91,-28.5 102.14,-16.56 118.4,-10.88 134.44,-8.44" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="134.67,-10.17 139.4,-7.79 134.22,-6.7 134.67,-10.17" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>BrokenChordlessCircuitsDigraph</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../techDoc.html#digraphs.BrokenChordlessCircuitsDigraph" ns1:title="Terminology requirement" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="496,-944 323,-944 323,-925 496,-925 496,-944" />
+<ns0:text text-anchor="middle" x="409.5" y="-932" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BrokenChordlessCircuitsDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>BrokenCocsDigraph-&gt;BrokenChordlessCircuitsDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M245.14,-934.5C267.09,-934.5 292.94,-934.5 317.53,-934.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="317.75,-936.25 322.75,-934.5 317.75,-932.75 317.75,-936.25" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

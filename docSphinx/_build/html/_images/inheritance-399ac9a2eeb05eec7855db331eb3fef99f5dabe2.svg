@@ -1,0 +1,104 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="722pt" height="64pt" viewBox="0.00 0.00 722.00 64.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 60)">
+<ns0:title>inheritanceee6a13e1b7</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>ConfidentQuantilesSortingDigraph</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#sortingDigraphs.ConfidentQuantilesSortingDigraph" ns1:title="Specialisation of the root :py:class:`~sortingDigraphs.QuantilesSortingDigraph` class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="506,-19 324,-19 324,0 506,0 506,-19" />
+<ns0:text text-anchor="middle" x="415" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ConfidentQuantilesSortingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>QuantilesSortingDigraph</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#sortingDigraphs.QuantilesSortingDigraph" ns1:title="Specialisation of the root :py:class:`sortingDigraphs.SortingDigraph` class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="288,-19 152,-19 152,0 288,0 288,-19" />
+<ns0:text text-anchor="middle" x="220" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantilesSortingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>QuantilesSortingDigraph-&gt;ConfidentQuantilesSortingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M288.23,-9.5C298.14,-9.5 308.51,-9.5 318.85,-9.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="318.92,-11.25 323.92,-9.5 318.92,-7.75 318.92,-11.25" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>LearnedQuantilesRatingDigraph</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#sortingDigraphs.LearnedQuantilesRatingDigraph" ns1:title="Specialisation of the root :py:class:`sortingDigraphs.SortingDigraph` class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="501,-56 329,-56 329,-37 501,-37 501,-56" />
+<ns0:text text-anchor="middle" x="415" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">LearnedQuantilesRatingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>QuantilesSortingDigraph-&gt;LearnedQuantilesRatingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M270.7,-19.03C297.72,-24.21 331.21,-30.63 359.01,-35.96" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="358.89,-37.72 364.13,-36.94 359.55,-34.28 358.89,-37.72" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>NormedQuantilesRatingDigraph</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../techDoc.html#sortingDigraphs.NormedQuantilesRatingDigraph" ns1:title="Obsolete name for backward compatibility" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="714,-56 542,-56 542,-37 714,-37 714,-56" />
+<ns0:text text-anchor="middle" x="628" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">NormedQuantilesRatingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>LearnedQuantilesRatingDigraph-&gt;NormedQuantilesRatingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M501.21,-46.5C512.92,-46.5 524.98,-46.5 536.77,-46.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="536.81,-48.25 541.81,-46.5 536.81,-44.75 536.81,-48.25" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>PerformanceQuantiles</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#performanceQuantiles.PerformanceQuantiles" ns1:title="Implements the incremental performance quantiles representation of a" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="282.5,-56 157.5,-56 157.5,-37 282.5,-37 282.5,-56" />
+<ns0:text text-anchor="middle" x="220" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PerformanceQuantiles</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>PerformanceQuantiles-&gt;LearnedQuantilesRatingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M282.6,-46.5C295.66,-46.5 309.72,-46.5 323.6,-46.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="323.71,-48.25 328.71,-46.5 323.71,-44.75 323.71,-48.25" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>PerformanceTableau</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../techDoc.html#perfTabs.PerformanceTableau" ns1:title="In this *Digraph3* module, the root :py:class:`perfTabs.PerformanceTableau` class provides a generic **performance table model**. A given object of this class consists in:" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="116,-56 0,-56 0,-37 116,-37 116,-56" />
+<ns0:text text-anchor="middle" x="58" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>PerformanceTableau-&gt;PerformanceQuantiles</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M116.31,-46.5C128,-46.5 140.4,-46.5 152.38,-46.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="152.49,-48.25 157.49,-46.5 152.49,-44.75 152.49,-48.25" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>SortingDigraph</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../techDoc.html#sortingDigraphs.SortingDigraph" ns1:title="Specialisation of the digraphs.BipolarOutrankingDigraph Class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="102.5,-19 13.5,-19 13.5,0 102.5,0 102.5,-19" />
+<ns0:text text-anchor="middle" x="58" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SortingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>SortingDigraph-&gt;QuantilesSortingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M102.72,-9.5C116.35,-9.5 131.77,-9.5 146.81,-9.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="146.9,-11.25 151.9,-9.5 146.9,-7.75 146.9,-11.25" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

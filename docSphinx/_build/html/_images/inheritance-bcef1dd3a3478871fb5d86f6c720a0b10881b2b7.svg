@@ -1,0 +1,104 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="386pt" height="212pt" viewBox="0.00 0.00 386.00 212.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 208)">
+<ns0:title>inheritance6a86bb7a17</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>cNormalizedPerformanceTableau</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#cRandPerfTabs.cNormalizedPerformanceTableau" ns1:title="specialsation of the cPerformanceTableau class for" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="357,-204 179,-204 179,-185 357,-185 357,-204" />
+<ns0:text text-anchor="middle" x="268" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">cNormalizedPerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>cPerformanceTableau</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#cRandPerfTabs.cPerformanceTableau" ns1:title="Root class for cythonized performace tableau instances." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="122,-111 0,-111 0,-92 122,-92 122,-111" />
+<ns0:text text-anchor="middle" x="61" y="-99" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">cPerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>cPerformanceTableau-&gt;cNormalizedPerformanceTableau</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M71.01,-111.18C86.88,-127.57 121.59,-160.53 158,-176.5 164.23,-179.23 170.82,-181.55 177.56,-183.52" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="177.45,-185.31 182.74,-184.96 178.39,-181.94 177.45,-185.31" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>cPartialPerformanceTableau</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#cRandPerfTabs.cPartialPerformanceTableau" ns1:title="Constructor for partial performance tableaux concerning a subset of actions and/or criteria and/or objectives." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="344,-167 192,-167 192,-148 344,-148 344,-167" />
+<ns0:text text-anchor="middle" x="268" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">cPartialPerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>cPerformanceTableau-&gt;cPartialPerformanceTableau</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M82.53,-111.11C101.68,-119.72 131.23,-132.08 158,-139.5 168.42,-142.39 179.53,-144.87 190.53,-147" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="190.34,-148.74 195.58,-147.95 190.99,-145.3 190.34,-148.74" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>cRandom3ObjectivesPerformanceTableau</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#cRandPerfTabs.cRandom3ObjectivesPerformanceTableau" ns1:title="Specialization of the cPerformanceTableau" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="378,-130 158,-130 158,-111 378,-111 378,-130" />
+<ns0:text text-anchor="middle" x="268" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">cRandom3ObjectivesPerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>cPerformanceTableau-&gt;cRandom3ObjectivesPerformanceTableau</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M122.12,-107.07C133.8,-108.15 146.38,-109.32 159.06,-110.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="158.98,-112.25 164.12,-110.96 159.3,-108.76 158.98,-112.25" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>cRandomCBPerformanceTableau</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../techDoc.html#cRandPerfTabs.cRandomCBPerformanceTableau" ns1:title="Full automatic generation of random" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="356,-93 180,-93 180,-74 356,-74 356,-93" />
+<ns0:text text-anchor="middle" x="268" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">cRandomCBPerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>cPerformanceTableau-&gt;cRandomCBPerformanceTableau</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M122.12,-96.22C138.64,-94.77 156.95,-93.16 174.83,-91.59" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="175.03,-93.33 179.86,-91.15 174.73,-89.85 175.03,-93.33" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>cRandomPerformanceTableau</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../techDoc.html#cRandPerfTabs.cRandomPerformanceTableau" ns1:title="Specialization of the cPerformanceTableau class for generating a temporary" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="349,-56 187,-56 187,-37 349,-37 349,-56" />
+<ns0:text text-anchor="middle" x="268" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">cRandomPerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>cPerformanceTableau-&gt;cRandomPerformanceTableau</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M84.11,-91.86C103.33,-83.81 132.06,-72.56 158,-65.5 170.03,-62.23 182.96,-59.39 195.57,-56.99" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="195.97,-58.69 200.57,-56.05 195.33,-55.25 195.97,-58.69" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>cRandomRankPerformanceTableau</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../techDoc.html#cRandPerfTabs.cRandomRankPerformanceTableau" ns1:title="Specialization of the cPerformanceTableau class for generating a temporary" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="361.5,-19 174.5,-19 174.5,0 361.5,0 361.5,-19" />
+<ns0:text text-anchor="middle" x="268" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">cRandomRankPerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>cPerformanceTableau-&gt;cRandomRankPerformanceTableau</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M71.34,-91.86C87.43,-75.89 122.11,-44.16 158,-28.5 165.44,-25.26 173.39,-22.57 181.48,-20.33" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="182.14,-21.97 186.53,-19 181.25,-18.58 182.14,-21.97" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

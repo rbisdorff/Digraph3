@@ -1,0 +1,170 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="692pt" height="177pt" viewBox="0.00 0.00 692.00 177.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 173)">
+<ns0:title>inheritance701037580f</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>BipolarApprovalVotingProfile</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#votingProfiles.BipolarApprovalVotingProfile" ns1:title="A specialised class for approval-disapproval voting profiles." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="445.5,-112 289.5,-112 289.5,-93 445.5,-93 445.5,-112" />
+<ns0:text text-anchor="middle" x="367.5" y="-100" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BipolarApprovalVotingProfile</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>RandomBipolarApprovalVotingProfile</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../techDoc.html#votingProfiles.RandomBipolarApprovalVotingProfile" ns1:title="A specialized class for generating random approval-disapproval voting profiles" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="684,-89 487,-89 487,-70 684,-70 684,-89" />
+<ns0:text text-anchor="middle" x="585.5" y="-77" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomBipolarApprovalVotingProfile</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>BipolarApprovalVotingProfile-&gt;RandomBipolarApprovalVotingProfile</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M445.57,-94.29C459.93,-92.76 475.1,-91.15 489.92,-89.57" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="490.15,-91.31 494.94,-89.04 489.78,-87.83 490.15,-91.31" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>VotingProfile</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#votingProfiles.VotingProfile" ns1:title="A generic class for storing voting profiles." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="78,-93 0,-93 0,-74 78,-74 78,-93" />
+<ns0:text text-anchor="middle" x="39" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">VotingProfile</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>VotingProfile-&gt;BipolarApprovalVotingProfile</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M69.91,-93C83.26,-96.77 99.26,-100.64 114,-102.5 170.55,-109.64 234.8,-109.53 284.34,-107.69" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="284.46,-109.44 289.39,-107.49 284.32,-105.94 284.46,-109.44" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>MajorityMarginsDigraph</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#votingProfiles.MajorityMarginsDigraph" ns1:title="Specialization of the general Digraph class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="248,-169 114,-169 114,-150 248,-150 248,-169" />
+<ns0:text text-anchor="middle" x="181" y="-157" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">MajorityMarginsDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>VotingProfile-&gt;MajorityMarginsDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M51.93,-93.39C66.05,-104.72 90.61,-123.3 114,-135.5 123.29,-140.34 133.78,-144.64 143.62,-148.21" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="143.09,-149.88 148.39,-149.91 144.26,-146.58 143.09,-149.88" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>LinearVotingProfile</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../techDoc.html#votingProfiles.LinearVotingProfile" ns1:title="A specialised class for linear voting profiles" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="235,-56 127,-56 127,-37 235,-37 235,-56" />
+<ns0:text text-anchor="middle" x="181" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">LinearVotingProfile</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>VotingProfile-&gt;LinearVotingProfile</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M76.05,-73.97C95.17,-68.92 118.75,-62.69 138.62,-57.44" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="139.2,-59.09 143.58,-56.12 138.3,-55.71 139.2,-59.09" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>PrerankedVotingProfile</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../techDoc.html#votingProfiles.PrerankedVotingProfile" ns1:title="A specialised class for preranked voting profiles" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="244.5,-19 117.5,-19 117.5,0 244.5,0 244.5,-19" />
+<ns0:text text-anchor="middle" x="181" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PrerankedVotingProfile</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>VotingProfile-&gt;PrerankedVotingProfile</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M50.17,-73.75C63.7,-61.3 88.84,-39.87 114,-27.5 119.33,-24.88 125.09,-22.6 130.92,-20.62" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="131.61,-22.24 135.82,-19.03 130.53,-18.91 131.61,-22.24" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>RandomVotingProfile</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../techDoc.html#votingProfiles.RandomVotingProfile" ns1:title="A subclass for generating random voting profiles." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="240.5,-93 121.5,-93 121.5,-74 240.5,-74 240.5,-93" />
+<ns0:text text-anchor="middle" x="181" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomVotingProfile</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>VotingProfile-&gt;RandomVotingProfile</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M78.26,-83.5C89.98,-83.5 103.21,-83.5 116.15,-83.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="116.29,-85.25 121.29,-83.5 116.29,-81.75 116.29,-85.25" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>CondorcetDigraph</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#votingProfiles.CondorcetDigraph" ns1:title="Dummy obsolete class name for MajorityMarginsDigraph class." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="419.5,-169 315.5,-169 315.5,-150 419.5,-150 419.5,-169" />
+<ns0:text text-anchor="middle" x="367.5" y="-157" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CondorcetDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>MajorityMarginsDigraph-&gt;CondorcetDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M248.09,-159.5C268.4,-159.5 290.56,-159.5 310.15,-159.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="310.34,-161.25 315.34,-159.5 310.34,-157.75 310.34,-161.25" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>Digraph</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../techDoc.html#digraphs.Digraph" ns1:title="Genuine root class of all Digraph3 modules." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="66.5,-169 11.5,-169 11.5,-150 66.5,-150 66.5,-169" />
+<ns0:text text-anchor="middle" x="39" y="-157" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Digraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>Digraph-&gt;MajorityMarginsDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M66.66,-159.5C78.78,-159.5 93.75,-159.5 108.8,-159.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="108.9,-161.25 113.9,-159.5 108.9,-157.75 108.9,-161.25" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>RandomLinearVotingProfile</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../techDoc.html#votingProfiles.RandomLinearVotingProfile" ns1:title="A specialized class for generating random liwear voting profiles." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="442,-66 293,-66 293,-47 442,-47 442,-66" />
+<ns0:text text-anchor="middle" x="367.5" y="-54" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomLinearVotingProfile</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>LinearVotingProfile-&gt;RandomLinearVotingProfile</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M235.37,-49.39C251.57,-50.27 269.73,-51.26 287.25,-52.2" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="287.58,-53.98 292.67,-52.5 287.77,-50.48 287.58,-53.98" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>RandomPrerankedVotingProfile</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../techDoc.html#votingProfiles.RandomPrerankedVotingProfile" ns1:title="A specialized class for generating random preranked voting profiles." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="451,-19 284,-19 284,0 451,0 451,-19" />
+<ns0:text text-anchor="middle" x="367.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomPrerankedVotingProfile</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>PrerankedVotingProfile-&gt;RandomPrerankedVotingProfile</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M244.72,-9.5C255.59,-9.5 267.07,-9.5 278.47,-9.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="278.7,-11.25 283.7,-9.5 278.7,-7.75 278.7,-11.25" />
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>RandomLinearVotingProfile-&gt;RandomBipolarApprovalVotingProfile</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M442.23,-64.35C457.49,-65.98 473.77,-67.71 489.67,-69.4" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="489.89,-71.19 495.04,-69.97 490.26,-67.7 489.89,-71.19" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

@@ -1,0 +1,89 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="662pt" height="82pt" viewBox="0.00 0.00 662.00 82.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 78)">
+<ns0:title>inheritance7ee5ff3a11</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>BipolarOutrankingDigraph</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#outrankingDigraphs.BipolarOutrankingDigraph" ns1:title="Specialization of the abstract OutrankingDigraph root class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="440,-37 297,-37 297,-18 440,-18 440,-37" />
+<ns0:text text-anchor="middle" x="368.5" y="-25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BipolarOutrankingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>IntegerBipolarOutrankingDigraph</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#cIntegerOutrankingDigraphs.IntegerBipolarOutrankingDigraph" ns1:title="Specialization of the abstract OutrankingDigraph root class for generating" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="654,-55 476,-55 476,-36 654,-36 654,-55" />
+<ns0:text text-anchor="middle" x="565" y="-43" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IntegerBipolarOutrankingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>BipolarOutrankingDigraph-&gt;IntegerBipolarOutrankingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M440.27,-34.05C450.16,-34.97 460.45,-35.92 470.69,-36.86" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="470.56,-38.61 475.7,-37.33 470.88,-35.13 470.56,-38.61" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>OutrankingDigraph</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#outrankingDigraphs.OutrankingDigraph" ns1:title="Abstract root class for **outranking digraphs** inheritating methods both from the generic :py:class:`digraphs.Digraph`" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="261,-37 152,-37 152,-18 261,-18 261,-37" />
+<ns0:text text-anchor="middle" x="206.5" y="-25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">OutrankingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>OutrankingDigraph-&gt;BipolarOutrankingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M261.22,-27.5C271.05,-27.5 281.48,-27.5 291.81,-27.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="291.87,-29.25 296.87,-27.5 291.87,-25.75 291.87,-29.25" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>Digraph</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#digraphs.Digraph" ns1:title="Genuine root class of all Digraph3 modules." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="85.5,-56 30.5,-56 30.5,-37 85.5,-37 85.5,-56" />
+<ns0:text text-anchor="middle" x="58" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Digraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>Digraph-&gt;OutrankingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M85.53,-43.06C102.63,-40.84 125.56,-37.87 146.79,-35.11" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="147.13,-36.84 151.86,-34.46 146.67,-33.36 147.13,-36.84" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>cPerformanceTableau</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../techDoc.html#cRandPerfTabs.cPerformanceTableau" ns1:title="Root class for cythonized performace tableau instances." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="429.5,-74 307.5,-74 307.5,-55 429.5,-55 429.5,-74" />
+<ns0:text text-anchor="middle" x="368.5" y="-62" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">cPerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>cPerformanceTableau-&gt;IntegerBipolarOutrankingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M429.71,-58.62C442.73,-57.35 456.78,-55.97 470.73,-54.61" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="471.06,-56.34 475.86,-54.11 470.72,-52.85 471.06,-56.34" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>PerformanceTableau</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../techDoc.html#perfTabs.PerformanceTableau" ns1:title="In this *Digraph3* module, the root :py:class:`perfTabs.PerformanceTableau` class provides a generic **performance table model**. A given object of this class consists in:" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="116,-19 0,-19 0,0 116,0 116,-19" />
+<ns0:text text-anchor="middle" x="58" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>PerformanceTableau-&gt;OutrankingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M116.06,-16.51C126.05,-17.74 136.46,-19.02 146.5,-20.25" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="146.54,-22.02 151.71,-20.89 146.96,-18.54 146.54,-22.02" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

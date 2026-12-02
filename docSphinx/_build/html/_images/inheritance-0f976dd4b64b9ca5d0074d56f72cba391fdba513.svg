@@ -1,0 +1,29 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="285pt" height="27pt" viewBox="0.00 0.00 285.00 27.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 23)">
+<ns0:title>inheritancec14971a7bc</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>PerformanceQuantiles</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#performanceQuantiles.PerformanceQuantiles" ns1:title="Implements the incremental performance quantiles representation of a" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="277,-19 152,-19 152,0 277,0 277,-19" />
+<ns0:text text-anchor="middle" x="214.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PerformanceQuantiles</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>PerformanceTableau</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#perfTabs.PerformanceTableau" ns1:title="In this *Digraph3* module, the root :py:class:`perfTabs.PerformanceTableau` class provides a generic **performance table model**. A given object of this class consists in:" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="116,-19 0,-19 0,0 116,0 116,-19" />
+<ns0:text text-anchor="middle" x="58" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>PerformanceTableau-&gt;PerformanceQuantiles</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M116.09,-9.5C126.14,-9.5 136.67,-9.5 146.95,-9.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="146.97,-11.25 151.97,-9.5 146.97,-7.75 146.97,-11.25" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

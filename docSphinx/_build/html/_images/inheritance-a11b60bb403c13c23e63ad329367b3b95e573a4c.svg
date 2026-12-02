@@ -1,0 +1,164 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="671pt" height="193pt" viewBox="0.00 0.00 671.00 193.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 189)">
+<ns0:title>inheritancebed16db1ec</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>BestCopelandInterGroupMatching</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#pairings.BestCopelandInterGroupMatching" ns1:title="The class computes the individual Copeland ranking scores and" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="653.5,-130 472.5,-130 472.5,-111 653.5,-111 653.5,-130" />
+<ns0:text text-anchor="middle" x="563" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BestCopelandInterGroupMatching</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>InterGroupPairing</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#pairings.InterGroupPairing" ns1:title="Abstract root class with private and public methods for intergroup pairing graphs" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="377.5,-74 276.5,-74 276.5,-55 377.5,-55 377.5,-74" />
+<ns0:text text-anchor="middle" x="327" y="-62" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">InterGroupPairing</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>InterGroupPairing-&gt;BestCopelandInterGroupMatching</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M377.6,-71.06C393.63,-73.96 411.31,-77.99 427,-83.5 444.07,-89.49 445.9,-96.59 463,-102.5 471.29,-105.36 480.13,-107.8 489,-109.86" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="488.66,-111.58 493.92,-110.97 489.43,-108.16 488.66,-111.58" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>FairestGaleShapleyMatching</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../techDoc.html#pairings.FairestGaleShapleyMatching" ns1:title="The class computes both Gale-Shapley matchings -- group A proposes and group B proposes--" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="640.5,-93 485.5,-93 485.5,-74 640.5,-74 640.5,-93" />
+<ns0:text text-anchor="middle" x="563" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">FairestGaleShapleyMatching</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>InterGroupPairing-&gt;FairestGaleShapleyMatching</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M377.63,-68.53C407.42,-70.95 446.05,-74.09 480.26,-76.86" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="480.14,-78.61 485.27,-77.27 480.43,-75.12 480.14,-78.61" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>FairestInterGroupPairing</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../techDoc.html#pairings.FairestInterGroupPairing" ns1:title="The class computes the fitness scores of the complete set of maximal matchings between" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="630,-56 496,-56 496,-37 630,-37 630,-56" />
+<ns0:text text-anchor="middle" x="563" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">FairestInterGroupPairing</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>InterGroupPairing-&gt;FairestInterGroupPairing</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M377.63,-60.68C410.36,-58.16 453.77,-54.83 490.24,-52.02" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="490.72,-53.74 495.57,-51.61 490.45,-50.25 490.72,-53.74" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>FairnessEnhancedInterGroupMatching</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../techDoc.html#pairings.FairnessEnhancedInterGroupMatching" ns1:title="The class enhances the fairness of a given matching." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="663,-19 463,-19 463,0 663,0 663,-19" />
+<ns0:text text-anchor="middle" x="563" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">FairnessEnhancedInterGroupMatching</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>InterGroupPairing-&gt;FairnessEnhancedInterGroupMatching</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M359.72,-54.96C386.95,-46.97 427.34,-35.61 463,-27.5 474.77,-24.82 487.41,-22.28 499.58,-19.99" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="500.17,-21.66 504.76,-19.03 499.53,-18.22 500.17,-21.66" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>BestCopelandIntraGroupMatching</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#pairings.BestCopelandIntraGroupMatching" ns1:title="The class computes the individual Copeland ranking scores and" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="417.5,-185 236.5,-185 236.5,-166 417.5,-166 417.5,-185" />
+<ns0:text text-anchor="middle" x="327" y="-173" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BestCopelandIntraGroupMatching</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>IntraGroupPairing</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#pairings.IntraGroupPairing" ns1:title="Abstract root class for IntraGroup pairing solutions" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="191,-129 90,-129 90,-110 191,-110 191,-129" />
+<ns0:text text-anchor="middle" x="140.5" y="-117" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IntraGroupPairing</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>IntraGroupPairing-&gt;BestCopelandIntraGroupMatching</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M159.69,-129.11C176.67,-137.72 202.94,-150.08 227,-157.5 236.24,-160.35 246.11,-162.81 255.91,-164.91" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="255.77,-166.67 261.03,-165.98 256.49,-163.24 255.77,-166.67" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>FairestIntraGroupPairing</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../techDoc.html#pairings.FairestIntraGroupPairing" ns1:title="The class computes average ordinal correlations for the complete set of maximal IntraGroup matchings" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="394,-148 260,-148 260,-129 394,-129 394,-148" />
+<ns0:text text-anchor="middle" x="327" y="-136" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">FairestIntraGroupPairing</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>IntraGroupPairing-&gt;FairestIntraGroupPairing</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M191.43,-124.64C210.89,-126.65 233.56,-128.98 254.69,-131.16" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="254.59,-132.9 259.74,-131.68 254.94,-129.42 254.59,-132.9" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>FairnessEnhancedIntraGroupMatching</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../techDoc.html#pairings.FairnessEnhancedIntraGroupMatching" ns1:title="Solver for computing fair IntraGroup pairings using a similar hill climbing heuristic as the" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="427,-111 227,-111 227,-92 427,-92 427,-111" />
+<ns0:text text-anchor="middle" x="327" y="-99" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">FairnessEnhancedIntraGroupMatching</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>IntraGroupPairing-&gt;FairnessEnhancedIntraGroupMatching</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M191.43,-114.63C201.42,-113.65 212.26,-112.6 223.31,-111.52" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="223.59,-113.25 228.39,-111.02 223.25,-109.77 223.59,-113.25" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>BipartiteGraph</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../techDoc.html#graphs.BipartiteGraph" ns1:title="Abstract root class for bipartite graph instances" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="184.5,-83 96.5,-83 96.5,-64 184.5,-64 184.5,-83" />
+<ns0:text text-anchor="middle" x="140.5" y="-71" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BipartiteGraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>BipartiteGraph-&gt;InterGroupPairing</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M184.76,-71.39C210.63,-70.13 243.74,-68.51 271.4,-67.16" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="271.59,-68.91 276.49,-66.91 271.42,-65.41 271.59,-68.91" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>Graph</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../techDoc.html#graphs.Graph" ns1:title="In the `graphs` module, the root :py:class:`graphs.Graph` class provides a generic graph model. A given object consists in:" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="54,-106 0,-106 0,-87 54,-87 54,-106" />
+<ns0:text text-anchor="middle" x="27" y="-94" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Graph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>Graph-&gt;IntraGroupPairing</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M54.14,-101.89C64.39,-104.01 76.52,-106.51 88.38,-108.95" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="88.18,-110.7 93.43,-110 88.89,-107.27 88.18,-110.7" />
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>Graph-&gt;BipartiteGraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M54.14,-91.11C65.17,-88.83 78.37,-86.11 91.05,-83.49" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="91.53,-85.18 96.07,-82.46 90.82,-81.75 91.53,-85.18" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

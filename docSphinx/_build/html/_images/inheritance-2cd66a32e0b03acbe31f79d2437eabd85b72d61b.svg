@@ -1,0 +1,59 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="590pt" height="64pt" viewBox="0.00 0.00 590.00 64.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 60)">
+<ns0:title>inheritanceb5571ac7d9</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>PerformanceTableau</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#perfTabs.PerformanceTableau" ns1:title="In this *Digraph3* module, the root :py:class:`perfTabs.PerformanceTableau` class provides a generic **performance table model**. A given object of this class consists in:" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="129,-56 13,-56 13,-37 129,-37 129,-56" />
+<ns0:text text-anchor="middle" x="71" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>PreRankedOutrankingDigraph</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#sparseOutrankingDigraphs.PreRankedOutrankingDigraph" ns1:title="Main class for the multiprocessing implementation of sparse outranking digraphs." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="339,-37 178,-37 178,-18 339,-18 339,-37" />
+<ns0:text text-anchor="middle" x="258.5" y="-25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PreRankedOutrankingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>PerformanceTableau-&gt;PreRankedOutrankingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M129.17,-40.64C142.94,-39.23 157.95,-37.7 172.69,-36.19" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="172.87,-37.93 177.67,-35.68 172.52,-34.45 172.87,-37.93" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>PreRankedConfidentOutrankingDigraph</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#sparseOutrankingDigraphs.PreRankedConfidentOutrankingDigraph" ns1:title="Main class for the implementation of sparse confident outranking digraphs." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="582,-37 375,-37 375,-18 582,-18 582,-37" />
+<ns0:text text-anchor="middle" x="478.5" y="-25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PreRankedConfidentOutrankingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>PreRankedOutrankingDigraph-&gt;PreRankedConfidentOutrankingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M339.13,-27.5C349.06,-27.5 359.34,-27.5 369.61,-27.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="369.65,-29.25 374.65,-27.5 369.65,-25.75 369.65,-29.25" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>SparseOutrankingDigraph</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#sparseOutrankingDigraphs.SparseOutrankingDigraph" ns1:title="Abstract root class for linearly decomposed sparse digraphs." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="142,-19 0,-19 0,0 142,0 142,-19" />
+<ns0:text text-anchor="middle" x="71" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SparseOutrankingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>SparseOutrankingDigraph-&gt;PreRankedOutrankingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M142.13,-16.31C152.18,-17.28 162.61,-18.29 172.9,-19.29" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="172.8,-21.04 177.94,-19.78 173.14,-17.56 172.8,-21.04" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

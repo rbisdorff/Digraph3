@@ -1,0 +1,59 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="642pt" height="27pt" viewBox="0.00 0.00 642.00 27.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 23)">
+<ns0:title>inheritancedc50d3eca8</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>Digraph</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#digraphs.Digraph" ns1:title="Genuine root class of all Digraph3 modules." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="55,-19 0,-19 0,0 55,0 55,-19" />
+<ns0:text text-anchor="middle" x="27.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Digraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>TransitiveDigraph</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.TransitiveDigraph" ns1:title="Abstract class for specialized methods addressing transitive digraphs." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="193,-19 91,-19 91,0 193,0 193,-19" />
+<ns0:text text-anchor="middle" x="142" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">TransitiveDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>Digraph-&gt;TransitiveDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M55.16,-9.5C64.32,-9.5 74.94,-9.5 85.52,-9.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="85.71,-11.25 90.71,-9.5 85.71,-7.75 85.71,-11.25" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>DynamicProgrammingDigraph</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#dynamicProgramming.DynamicProgrammingDigraph" ns1:title="Implementation of the *Bellman*, *Dijkstra*, or *Viterbi* min-sum algorithm for" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="393,-19 229,-19 229,0 393,0 393,-19" />
+<ns0:text text-anchor="middle" x="311" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">DynamicProgrammingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>RandomDynamicProgrammingDigraph</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#dynamicProgramming.RandomDynamicProgrammingDigraph" ns1:title="Generator for creating random dynamic programming digraphs." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="634,-19 429,-19 429,0 634,0 634,-19" />
+<ns0:text text-anchor="middle" x="531.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomDynamicProgrammingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>DynamicProgrammingDigraph-&gt;RandomDynamicProgrammingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M393.05,-9.5C403.07,-9.5 413.43,-9.5 423.76,-9.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="423.83,-11.25 428.83,-9.5 423.83,-7.75 423.83,-11.25" />
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>TransitiveDigraph-&gt;DynamicProgrammingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M193.11,-9.5C202.77,-9.5 213.14,-9.5 223.57,-9.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="223.7,-11.25 228.7,-9.5 223.7,-7.75 223.7,-11.25" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

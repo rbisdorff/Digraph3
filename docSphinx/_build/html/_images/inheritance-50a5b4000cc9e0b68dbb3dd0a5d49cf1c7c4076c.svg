@@ -1,0 +1,89 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="321pt" height="138pt" viewBox="0.00 0.00 321.00 138.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 134)">
+<ns0:title>inheritance99095b0c36</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>CoDualnpDigraph</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#cnpBipolarDigraphs.CoDualnpDigraph" ns1:title="Instantiates the codual ( = negated and transposed valuation) npDigraph object from a" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="286.5,-130 184.5,-130 184.5,-111 286.5,-111 286.5,-130" />
+<ns0:text text-anchor="middle" x="235.5" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CoDualnpDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>npDigraph</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#cnpBipolarDigraphs.npDigraph" ns1:title="Abstract root class for digraphs" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="94.5,-74 27.5,-74 27.5,-55 94.5,-55 94.5,-74" />
+<ns0:text text-anchor="middle" x="61" y="-62" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">npDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>npDigraph-&gt;CoDualnpDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M83.41,-74.02C102.65,-82.32 131.83,-94.29 158,-102.5 166.19,-105.07 174.98,-107.47 183.58,-109.61" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="183.62,-111.43 188.9,-110.92 184.46,-108.03 183.62,-111.43" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>ConversenpDigraph</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#cnpBipolarDigraphs.ConversenpDigraph" ns1:title="Instantiates the converse ( = transposed valuation) npDigraph object from a" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="292,-93 179,-93 179,-74 292,-74 292,-93" />
+<ns0:text text-anchor="middle" x="235.5" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ConversenpDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>npDigraph-&gt;ConversenpDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M94.85,-68.12C117.03,-70.56 146.97,-73.86 173.44,-76.78" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="173.53,-78.54 178.69,-77.35 173.91,-75.07 173.53,-78.54" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>DualnpDigraph</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#cnpBipolarDigraphs.DualnpDigraph" ns1:title="Instantiates the dual ( = negated valuation) npDigraph object from a" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="280,-56 191,-56 191,-37 280,-37 280,-56" />
+<ns0:text text-anchor="middle" x="235.5" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">DualnpDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>npDigraph-&gt;DualnpDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M94.85,-61.07C120.43,-58.4 156.35,-54.65 185.35,-51.63" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="185.89,-53.33 190.68,-51.07 185.53,-49.85 185.89,-53.33" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>npBipolarOutrankingDigraph</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../techDoc.html#cnpBipolarDigraphs.npBipolarOutrankingDigraph" ns1:title="Cythonized BipolarOutrankingDigraph class with numpy" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="313,-19 158,-19 158,0 313,0 313,-19" />
+<ns0:text text-anchor="middle" x="235.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">npBipolarOutrankingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>npDigraph-&gt;npBipolarOutrankingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M85.41,-54.86C104.69,-47.12 132.84,-36.31 158,-28.5 167.35,-25.6 177.45,-22.83 187.14,-20.36" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="187.75,-22.01 192.17,-19.09 186.89,-18.61 187.75,-22.01" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>cPerformanceTableau</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../techDoc.html#cRandPerfTabs.cPerformanceTableau" ns1:title="Root class for cythonized performace tableau instances." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="122,-19 0,-19 0,0 122,0 122,-19" />
+<ns0:text text-anchor="middle" x="61" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">cPerformanceTableau</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>cPerformanceTableau-&gt;npBipolarOutrankingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M122.33,-9.5C132.18,-9.5 142.53,-9.5 152.8,-9.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="152.83,-11.25 157.83,-9.5 152.83,-7.75 152.83,-11.25" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

@@ -1,0 +1,359 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="547pt" height="471pt" viewBox="0.00 0.00 547.00 471.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 467)">
+<ns0:title>inheritance7f33f34907</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>BachetOrder</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#linearOrders.BachetOrder" ns1:title="Dummy for BachetRanking class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="408.5,-463 331.5,-463 331.5,-444 408.5,-444 408.5,-463" />
+<ns0:text text-anchor="middle" x="370" y="-451" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BachetOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>BachetRanking</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#linearOrders.BachetRanking" ns1:title="Instantiates the Bachet Ranking and Ordering from a given bipolar-valued *Digraph* instance." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="236.5,-463 146.5,-463 146.5,-444 236.5,-444 236.5,-463" />
+<ns0:text text-anchor="middle" x="191.5" y="-451" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BachetRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>BachetRanking-&gt;BachetOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M236.58,-453.5C263.96,-453.5 298.98,-453.5 326.13,-453.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="326.45,-455.25 331.45,-453.5 326.45,-451.75 326.45,-455.25" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>LinearOrder</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#linearOrders.LinearOrder" ns1:title="abstract class for digraphs which represent" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="74,-241 0,-241 0,-222 74,-222 74,-241" />
+<ns0:text text-anchor="middle" x="37" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">LinearOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>LinearOrder-&gt;BachetRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M38.3,-241.4C39.87,-274.44 49.6,-381.91 110,-435.5 118.64,-443.17 129.82,-447.79 141.09,-450.52" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="141.01,-452.3 146.27,-451.65 141.76,-448.88 141.01,-452.3" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>BipolarIteratedBachetRanking</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#linearOrders.BipolarIteratedBachetRanking" ns1:title="instantiates the iterated Bachet ranking and order from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="273,-426 110,-426 110,-407 273,-407 273,-426" />
+<ns0:text text-anchor="middle" x="191.5" y="-414" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BipolarIteratedBachetRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>LinearOrder-&gt;BipolarIteratedBachetRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M39.14,-241.23C43.05,-270.11 58.7,-356 110,-398.5 112.81,-400.82 115.85,-402.86 119.05,-404.65" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="118.27,-406.22 123.52,-406.94 119.87,-403.1 118.27,-406.22" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>CopelandRanking</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../techDoc.html#linearOrders.CopelandRanking" ns1:title="Instantiates the Copeland Ranking and Order from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="242.5,-389 140.5,-389 140.5,-370 242.5,-370 242.5,-389" />
+<ns0:text text-anchor="middle" x="191.5" y="-377" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CopelandRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>LinearOrder-&gt;CopelandRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M40.39,-241.15C46.96,-265.51 67.66,-329.81 110,-361.5 117.45,-367.07 126.3,-370.98 135.37,-373.7" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="135.13,-375.45 140.42,-375.1 136.06,-372.08 135.13,-375.45" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>IteratedCopelandRanking</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../techDoc.html#linearOrders.IteratedCopelandRanking" ns1:title="instantiates the iterated Copeland ranking from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="261.5,-352 121.5,-352 121.5,-333 261.5,-333 261.5,-352" />
+<ns0:text text-anchor="middle" x="191.5" y="-340" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IteratedCopelandRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>LinearOrder-&gt;IteratedCopelandRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M42.59,-241.19C52.21,-260.36 76.39,-303.15 110,-324.5 113.91,-326.98 118.11,-329.12 122.47,-330.97" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="121.97,-332.65 127.26,-332.86 123.25,-329.4 121.97,-332.65" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>IteratedNetFlowsRanking</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../techDoc.html#linearOrders.IteratedNetFlowsRanking" ns1:title="instantiates the iterated NetFlows order from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="261.5,-315 121.5,-315 121.5,-296 261.5,-296 261.5,-315" />
+<ns0:text text-anchor="middle" x="191.5" y="-303" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IteratedNetFlowsRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>LinearOrder-&gt;IteratedNetFlowsRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M47.31,-241.01C60.21,-253.6 84.79,-275.62 110,-287.5 115.78,-290.23 121.99,-292.55 128.31,-294.52" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="127.86,-296.22 133.15,-295.97 128.86,-292.86 127.86,-296.22" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>KemenyRanking</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../techDoc.html#linearOrders.KemenyRanking" ns1:title="Instantiates the Kemeny Ranking wrt the outranking relation from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="239.5,-278 143.5,-278 143.5,-259 239.5,-259 239.5,-278" />
+<ns0:text text-anchor="middle" x="191.5" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KemenyRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>LinearOrder-&gt;KemenyRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M73.09,-241.05C84.8,-244.16 97.94,-247.56 110,-250.5 120.16,-252.98 131.08,-255.51 141.5,-257.85" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="141.3,-259.6 146.56,-258.99 142.07,-256.19 141.3,-259.6" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>KohlerRanking</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="../techDoc.html#linearOrders.KohlerRanking" ns1:title="instantiates the Kohler Order from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="235,-241 148,-241 148,-222 235,-222 235,-241" />
+<ns0:text text-anchor="middle" x="191.5" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KohlerRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>LinearOrder-&gt;KohlerRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M74.14,-231.5C94.61,-231.5 120.46,-231.5 142.6,-231.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="142.85,-233.25 147.85,-231.5 142.85,-229.75 142.85,-233.25" />
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>NetFlowsRanking</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="../techDoc.html#linearOrders.NetFlowsRanking" ns1:title="instantiates the *NetFlows* ranking &#160;and ordering from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="242.5,-204 140.5,-204 140.5,-185 242.5,-185 242.5,-204" />
+<ns0:text text-anchor="middle" x="191.5" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">NetFlowsRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge13" class="edge">
+<ns0:title>LinearOrder-&gt;NetFlowsRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M74.24,-222.34C85.67,-219.48 98.36,-216.33 110,-213.5 121.13,-210.79 133.14,-207.93 144.41,-205.27" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="145.06,-206.91 149.52,-204.06 144.25,-203.51 145.06,-206.91" />
+</ns0:g>
+
+<ns0:g id="node16" class="node">
+<ns0:title>PolarisedBachetRanking</ns0:title>
+<ns0:g id="a_node16"><ns0:a ns1:href="../techDoc.html#linearOrders.PolarisedBachetRanking" ns1:title="Instantiates the polarised Bachet Ranking and Ordering from a" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="259,-167 124,-167 124,-148 259,-148 259,-167" />
+<ns0:text text-anchor="middle" x="191.5" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PolarisedBachetRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge15" class="edge">
+<ns0:title>LinearOrder-&gt;PolarisedBachetRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M47.31,-221.99C60.21,-209.4 84.79,-187.38 110,-175.5 115.78,-172.77 121.99,-170.45 128.31,-168.48" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="128.86,-170.14 133.15,-167.03 127.86,-166.78 128.86,-170.14" />
+</ns0:g>
+
+<ns0:g id="node17" class="node">
+<ns0:title>PrincipalOrder</ns0:title>
+<ns0:g id="a_node17"><ns0:a ns1:href="../techDoc.html#linearOrders.PrincipalOrder" ns1:title="instantiates the order from the scores obtained by the first" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="234.5,-130 148.5,-130 148.5,-111 234.5,-111 234.5,-130" />
+<ns0:text text-anchor="middle" x="191.5" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PrincipalOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge16" class="edge">
+<ns0:title>LinearOrder-&gt;PrincipalOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M42.59,-221.81C52.21,-202.64 76.39,-159.85 110,-138.5 119.94,-132.18 131.81,-128.07 143.33,-125.39" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="143.72,-127.1 148.24,-124.33 142.98,-123.68 143.72,-127.1" />
+</ns0:g>
+
+<ns0:g id="node18" class="node">
+<ns0:title>RandomLinearOrder</ns0:title>
+<ns0:g id="a_node18"><ns0:a ns1:href="../techDoc.html#linearOrders.RandomLinearOrder" ns1:title="Instantiates random linear orders" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="248.5,-93 134.5,-93 134.5,-74 248.5,-74 248.5,-93" />
+<ns0:text text-anchor="middle" x="191.5" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RandomLinearOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge17" class="edge">
+<ns0:title>LinearOrder-&gt;RandomLinearOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M40.39,-221.85C46.96,-197.49 67.66,-133.19 110,-101.5 115.78,-97.18 122.4,-93.86 129.3,-91.32" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="129.95,-92.94 134.12,-89.68 128.83,-89.63 129.95,-92.94" />
+</ns0:g>
+
+<ns0:g id="node20" class="node">
+<ns0:title>RankedPairsRanking</ns0:title>
+<ns0:g id="a_node20"><ns0:a ns1:href="../techDoc.html#linearOrders.RankedPairsRanking" ns1:title="instantiates the Ranked Pairs Ranking from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="249.5,-56 133.5,-56 133.5,-37 249.5,-37 249.5,-56" />
+<ns0:text text-anchor="middle" x="191.5" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RankedPairsRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge19" class="edge">
+<ns0:title>LinearOrder-&gt;RankedPairsRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M39.14,-221.77C43.05,-192.89 58.7,-107 110,-64.5 115.36,-60.06 121.59,-56.66 128.16,-54.06" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="129.13,-55.56 133.24,-52.22 127.95,-52.27 129.13,-55.56" />
+</ns0:g>
+
+<ns0:g id="node24" class="node">
+<ns0:title>ValuedBachetRanking</ns0:title>
+<ns0:g id="a_node24"><ns0:a ns1:href="../techDoc.html#linearOrders.ValuedBachetRanking" ns1:title="Instantiates the valued Bachet Ranking and Ordering from a given normalized bipolar-valued *Digraph* instance *other*." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="253,-19 130,-19 130,0 253,0 253,-19" />
+<ns0:text text-anchor="middle" x="191.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ValuedBachetRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge23" class="edge">
+<ns0:title>LinearOrder-&gt;ValuedBachetRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M38.3,-221.6C39.87,-188.56 49.6,-81.09 110,-27.5 114.44,-23.56 119.54,-20.43 124.99,-17.94" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="125.69,-19.54 129.63,-16 124.34,-16.32 125.69,-19.54" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>CopelandOrder</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../techDoc.html#linearOrders.CopelandOrder" ns1:title="Dummy for CopelandRanking class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="414.5,-389 325.5,-389 325.5,-370 414.5,-370 414.5,-389" />
+<ns0:text text-anchor="middle" x="370" y="-377" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CopelandOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>CopelandRanking-&gt;CopelandOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M242.61,-379.5C266.96,-379.5 296.12,-379.5 320.29,-379.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="320.37,-381.25 325.37,-379.5 320.37,-377.75 320.37,-381.25" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>KemenyOrder</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../techDoc.html#linearOrders.KemenyOrder" ns1:title="Dummy class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="411.5,-315 328.5,-315 328.5,-296 411.5,-296 411.5,-315" />
+<ns0:text text-anchor="middle" x="370" y="-303" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KemenyOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>KemenyRanking-&gt;KemenyOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M237.95,-278.03C264.09,-283.51 296.85,-290.37 323.07,-295.87" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="322.97,-297.64 328.22,-296.95 323.69,-294.21 322.97,-297.64" />
+</ns0:g>
+
+<ns0:g id="node22" class="node">
+<ns0:title>SlaterRanking</ns0:title>
+<ns0:g id="a_node22"><ns0:a ns1:href="../techDoc.html#linearOrders.SlaterRanking" ns1:title="Instantiates a Slater ranking by instantiating a *KemenyRanking* from the Condorcet Digraph -the median cut polarised digraph- of a given bipolar-valued Digraph instance." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="412.5,-278 327.5,-278 327.5,-259 412.5,-259 412.5,-278" />
+<ns0:text text-anchor="middle" x="370" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SlaterRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge21" class="edge">
+<ns0:title>KemenyRanking-&gt;SlaterRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M239.8,-268.5C265.36,-268.5 296.81,-268.5 322.28,-268.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="322.29,-270.25 327.29,-268.5 322.29,-266.75 322.29,-270.25" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>KohlerOrder</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../techDoc.html#linearOrders.KohlerOrder" ns1:title="Dummy for KohlerRanking class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="407,-241 333,-241 333,-222 407,-222 407,-241" />
+<ns0:text text-anchor="middle" x="370" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KohlerOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>KohlerRanking-&gt;KohlerOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M235.23,-231.5C263.37,-231.5 300.01,-231.5 327.83,-231.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="327.92,-233.25 332.92,-231.5 327.92,-229.75 327.92,-233.25" />
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>NetFlowsOrder</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="../techDoc.html#linearOrders.NetFlowsOrder" ns1:title="Dummy for NetFlowsRanking class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="414.5,-204 325.5,-204 325.5,-185 414.5,-185 414.5,-204" />
+<ns0:text text-anchor="middle" x="370" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">NetFlowsOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge12" class="edge">
+<ns0:title>NetFlowsRanking-&gt;NetFlowsOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M242.61,-194.5C266.96,-194.5 296.12,-194.5 320.29,-194.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="320.37,-196.25 325.37,-194.5 320.37,-192.75 320.37,-196.25" />
+</ns0:g>
+
+<ns0:g id="node15" class="node">
+<ns0:title>PolarisedBachetOrder</ns0:title>
+<ns0:g id="a_node15"><ns0:a ns1:href="../techDoc.html#linearOrders.PolarisedBachetOrder" ns1:title="Dummy for PolarisedBachetRanking class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="431,-167 309,-167 309,-148 431,-148 431,-167" />
+<ns0:text text-anchor="middle" x="370" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PolarisedBachetOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge14" class="edge">
+<ns0:title>PolarisedBachetRanking-&gt;PolarisedBachetOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M259.23,-157.5C273.75,-157.5 289.09,-157.5 303.56,-157.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="303.85,-159.25 308.85,-157.5 303.85,-155.75 303.85,-159.25" />
+</ns0:g>
+
+<ns0:g id="node19" class="node">
+<ns0:title>RankedPairsOrder</ns0:title>
+<ns0:g id="a_node19"><ns0:a ns1:href="../techDoc.html#linearOrders.RankedPairsOrder" ns1:title="Dummy for RankedPairsRanking class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="421.5,-56 318.5,-56 318.5,-37 421.5,-37 421.5,-56" />
+<ns0:text text-anchor="middle" x="370" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RankedPairsOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge18" class="edge">
+<ns0:title>RankedPairsRanking-&gt;RankedPairsOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M249.8,-46.5C270.13,-46.5 292.95,-46.5 313.15,-46.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="313.23,-48.25 318.23,-46.5 313.23,-44.75 313.23,-48.25" />
+</ns0:g>
+
+<ns0:g id="node21" class="node">
+<ns0:title>SlaterOrder</ns0:title>
+<ns0:g id="a_node21"><ns0:a ns1:href="../techDoc.html#linearOrders.SlaterOrder" ns1:title="Dummy class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="539,-278 467,-278 467,-259 539,-259 539,-278" />
+<ns0:text text-anchor="middle" x="503" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SlaterOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge20" class="edge">
+<ns0:title>SlaterRanking-&gt;SlaterOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M412.81,-268.5C428.42,-268.5 446.1,-268.5 461.58,-268.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="461.74,-270.25 466.74,-268.5 461.74,-266.75 461.74,-270.25" />
+</ns0:g>
+
+<ns0:g id="node23" class="node">
+<ns0:title>ValuedBachetOrder</ns0:title>
+<ns0:g id="a_node23"><ns0:a ns1:href="../techDoc.html#linearOrders.ValuedBachetOrder" ns1:title="Dummy for ValuedBachetRanking class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="425,-19 315,-19 315,0 425,0 425,-19" />
+<ns0:text text-anchor="middle" x="370" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ValuedBachetOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge22" class="edge">
+<ns0:title>ValuedBachetRanking-&gt;ValuedBachetOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M253.24,-9.5C271.56,-9.5 291.64,-9.5 309.86,-9.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="309.94,-11.25 314.94,-9.5 309.94,-7.75 309.94,-11.25" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

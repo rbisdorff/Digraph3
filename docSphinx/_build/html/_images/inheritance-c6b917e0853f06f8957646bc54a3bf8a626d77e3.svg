@@ -1,0 +1,44 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="218pt" height="64pt" viewBox="0.00 0.00 218.00 64.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 60)">
+<ns0:title>inheritance48488dc3b4</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>BachetInteger</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#bachetNumbers.BachetInteger" ns1:title="Bipolar-valued {-1,0,+1} base 3 encoded integers due to Claude Gaspard Bachet de M&#233;ziriac (1621)" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="210,-56 125,-56 125,-37 210,-37 210,-56" />
+<ns0:text text-anchor="middle" x="167.5" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BachetInteger</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>BachetNumber</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#bachetNumbers.BachetNumber" ns1:title="Abstract base class for Bachet numbers" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="89,-37 0,-37 0,-18 89,-18 89,-37" />
+<ns0:text text-anchor="middle" x="44.5" y="-25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BachetNumber</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>BachetNumber-&gt;BachetInteger</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M89.18,-34.36C99.1,-35.92 109.67,-37.58 119.71,-39.15" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="119.69,-40.92 124.9,-39.97 120.23,-37.46 119.69,-40.92" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>BachetVector</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#bachetNumbers.BachetVector" ns1:title="Bipolar-valued {-1,0,+1} base 3 encoded integers due to Claude Gaspard Bachet de M&#233;ziriac (1621)" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="208,-19 127,-19 127,0 208,0 208,-19" />
+<ns0:text text-anchor="middle" x="167.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BachetVector</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>BachetNumber-&gt;BachetVector</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M89.18,-21C99.77,-19.43 111.11,-17.74 121.74,-16.16" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="122.21,-17.86 126.9,-15.39 121.7,-14.4 122.21,-17.86" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

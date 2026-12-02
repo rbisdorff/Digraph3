@@ -1,0 +1,269 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="694pt" height="360pt" viewBox="0.00 0.00 694.00 360.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 356)">
+<ns0:title>inheritance408ba66a77</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>KemenyOrdersFusion</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.KemenyOrdersFusion" ns1:title="Specialization of the abstract TransitiveDigraph class for " target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="297.5,-352 177.5,-352 177.5,-333 297.5,-333 297.5,-352" />
+<ns0:text text-anchor="middle" x="237.5" y="-340" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KemenyOrdersFusion</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>KemenyWeakOrder</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.KemenyWeakOrder" ns1:title="dummy class for backward compatibility." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="523,-352 413,-352 413,-333 523,-333 523,-352" />
+<ns0:text text-anchor="middle" x="468" y="-340" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KemenyWeakOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>KemenyOrdersFusion-&gt;KemenyWeakOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M297.64,-342.5C331.41,-342.5 373.61,-342.5 407.45,-342.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="407.8,-344.25 412.8,-342.5 407.8,-340.75 407.8,-344.25" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>TransitiveDigraph</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.TransitiveDigraph" ns1:title="Abstract class for specialized methods addressing transitive digraphs." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="102,-185 0,-185 0,-166 102,-166 102,-185" />
+<ns0:text text-anchor="middle" x="51" y="-173" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">TransitiveDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>TransitiveDigraph-&gt;KemenyOrdersFusion</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M54.47,-185.09C61.95,-211.98 86.98,-288.53 138,-324.5 148.07,-331.6 160.11,-336.15 172.27,-339.01" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="172.22,-340.79 177.48,-340.14 172.96,-337.37 172.22,-340.79" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>KohlerArrowRaynaudFusion</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.KohlerArrowRaynaudFusion" ns1:title="Specialization of the abstract TransitiveDigraph class for " target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="312.5,-315 162.5,-315 162.5,-296 312.5,-296 312.5,-315" />
+<ns0:text text-anchor="middle" x="237.5" y="-303" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KohlerArrowRaynaudFusion</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>TransitiveDigraph-&gt;KohlerArrowRaynaudFusion</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M56.38,-185.23C66.91,-207.42 95.95,-261.81 138,-287.5 144.09,-291.22 150.75,-294.21 157.66,-296.6" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="157.17,-298.29 162.47,-298.17 158.26,-294.96 157.17,-298.29" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>PartialBachetRanking</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.PartialBachetRanking" ns1:title="Uses by default the :py:class:`linearOrders.PolarisedBachetRanking` class for generating a number" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="298,-278 177,-278 177,-259 298,-259 298,-278" />
+<ns0:text text-anchor="middle" x="237.5" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PartialBachetRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>TransitiveDigraph-&gt;PartialBachetRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M59.88,-185.14C73.79,-201.46 104.45,-234.33 138,-250.5 148.48,-255.55 160.22,-259.19 171.83,-261.81" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="171.55,-263.54 176.8,-262.87 172.28,-260.12 171.55,-263.54" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>PrincipalInOutDegreesOrderingFusion</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.PrincipalInOutDegreesOrderingFusion" ns1:title="Specialization of abstract TransitiveDigraph class for ranking by fusion" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="337,-241 138,-241 138,-222 337,-222 337,-241" />
+<ns0:text text-anchor="middle" x="237.5" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PrincipalInOutDegreesOrderingFusion</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>TransitiveDigraph-&gt;PrincipalInOutDegreesOrderingFusion</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M70.3,-185.1C87.39,-193.7 113.82,-206.06 138,-213.5 147.27,-216.35 157.17,-218.81 167,-220.92" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="166.87,-222.68 172.12,-221.99 167.59,-219.26 166.87,-222.68" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>RankingByChoosingDigraph</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.RankingByChoosingDigraph" ns1:title="Specialization of the abstract TransitiveDigraph class for " target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="313.5,-204 161.5,-204 161.5,-185 313.5,-185 313.5,-204" />
+<ns0:text text-anchor="middle" x="237.5" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RankingByChoosingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>TransitiveDigraph-&gt;RankingByChoosingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M102.42,-180.69C118.99,-182.4 137.86,-184.34 156.1,-186.22" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="156.07,-187.98 161.22,-186.75 156.43,-184.49 156.07,-187.98" />
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>RankingsFusionDigraph</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.RankingsFusionDigraph" ns1:title="Specialization of the abstract TransitiveDigraph class for " target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="303,-167 172,-167 172,-148 303,-148 303,-167" />
+<ns0:text text-anchor="middle" x="237.5" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RankingsFusionDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge13" class="edge">
+<ns0:title>TransitiveDigraph-&gt;RankingsFusionDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M102.42,-170.58C122.27,-168.64 145.4,-166.39 166.81,-164.3" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="167.12,-166.03 171.92,-163.8 166.78,-162.54 167.12,-166.03" />
+</ns0:g>
+
+<ns0:g id="node15" class="node">
+<ns0:title>TransitivePartDigraph</ns0:title>
+<ns0:g id="a_node15"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.TransitivePartDigraph" ns1:title="Renders the transitive part of the Dual of a Digraph instance." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="298,-130 177,-130 177,-111 298,-111 298,-130" />
+<ns0:text text-anchor="middle" x="237.5" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">TransitivePartDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge14" class="edge">
+<ns0:title>TransitiveDigraph-&gt;TransitivePartDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M71.73,-165.87C88.89,-157.83 114.6,-146.57 138,-139.5 148.77,-136.24 160.38,-133.42 171.71,-131.02" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="172.36,-132.68 176.9,-129.95 171.65,-129.25 172.36,-132.68" />
+</ns0:g>
+
+<ns0:g id="node16" class="node">
+<ns0:title>WeakCopelandOrder</ns0:title>
+<ns0:g id="a_node16"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.WeakCopelandOrder" ns1:title="instantiates the Weak Copeland Order from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="295.5,-93 179.5,-93 179.5,-74 295.5,-74 295.5,-93" />
+<ns0:text text-anchor="middle" x="237.5" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">WeakCopelandOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge15" class="edge">
+<ns0:title>TransitiveDigraph-&gt;WeakCopelandOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M60.18,-165.9C74.31,-149.99 104.98,-118.34 138,-102.5 149.3,-97.08 162.03,-93.21 174.49,-90.44" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="174.9,-92.14 179.43,-89.39 174.18,-88.72 174.9,-92.14" />
+</ns0:g>
+
+<ns0:g id="node17" class="node">
+<ns0:title>WeakNetFlowsOrder</ns0:title>
+<ns0:g id="a_node17"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.WeakNetFlowsOrder" ns1:title="Instantiates the Weak NetFlows Order from" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="295.5,-56 179.5,-56 179.5,-37 295.5,-37 295.5,-56" />
+<ns0:text text-anchor="middle" x="237.5" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">WeakNetFlowsOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge16" class="edge">
+<ns0:title>TransitiveDigraph-&gt;WeakNetFlowsOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M56.45,-165.97C67.12,-144.24 96.43,-90.92 138,-65.5 148.89,-58.84 161.61,-54.44 174.23,-51.54" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="174.72,-53.23 179.24,-50.47 173.99,-49.81 174.72,-53.23" />
+</ns0:g>
+
+<ns0:g id="node18" class="node">
+<ns0:title>WeakOrder</ns0:title>
+<ns0:g id="a_node18"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.WeakOrder" ns1:title="dummy class for backward compatibility." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="273,-19 202,-19 202,0 273,0 273,-19" />
+<ns0:text text-anchor="middle" x="237.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">WeakOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge17" class="edge">
+<ns0:title>TransitiveDigraph-&gt;WeakOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M54.49,-165.98C62.02,-139.26 87.18,-63.21 138,-27.5 154.9,-15.62 177.33,-10.89 196.52,-9.24" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="196.98,-10.96 201.84,-8.85 196.73,-7.47 196.98,-10.96" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>PartialRanking</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.PartialRanking" ns1:title="dummy class for backward compatibility." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="686,-130 599,-130 599,-111 686,-111 686,-130" />
+<ns0:text text-anchor="middle" x="642.5" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PartialRanking</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>RankingsFusion</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.RankingsFusion" ns1:title="Obsolete dummy for the RankingsFusionDigraph class" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="514.5,-130 421.5,-130 421.5,-111 514.5,-111 514.5,-130" />
+<ns0:text text-anchor="middle" x="468" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RankingsFusion</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>RankingsFusion-&gt;PartialRanking</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M514.77,-120.5C539.1,-120.5 568.97,-120.5 593.6,-120.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="593.78,-122.25 598.78,-120.5 593.78,-118.75 593.78,-122.25" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>PrincipalInOutDegreesOrdering</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.PrincipalInOutDegreesOrdering" ns1:title="dummy class for backward compatibility." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="551.5,-278 384.5,-278 384.5,-259 551.5,-259 551.5,-278" />
+<ns0:text text-anchor="middle" x="468" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">PrincipalInOutDegreesOrdering</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>PrincipalInOutDegreesOrderingFusion-&gt;PrincipalInOutDegreesOrdering</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M297.34,-241.03C329.6,-246.25 369.64,-252.73 402.71,-258.09" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="402.74,-259.87 407.96,-258.94 403.3,-256.41 402.74,-259.87" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>RankingByBestChoosingDigraph</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.RankingByBestChoosingDigraph" ns1:title="Specialization of abstract TransitiveDigraph class for computing a ranking by best-choosing." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="555,-241 381,-241 381,-222 555,-222 555,-241" />
+<ns0:text text-anchor="middle" x="468" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RankingByBestChoosingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>RankingByChoosingDigraph-&gt;RankingByBestChoosingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M297.34,-204.03C329.6,-209.25 369.64,-215.73 402.71,-221.09" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="402.74,-222.87 407.96,-221.94 403.3,-219.41 402.74,-222.87" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>RankingByLastChoosingDigraph</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.RankingByLastChoosingDigraph" ns1:title="Specialization of abstract TransitiveDigraph class for computing a ranking by rejecting." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="554.5,-204 381.5,-204 381.5,-185 554.5,-185 554.5,-204" />
+<ns0:text text-anchor="middle" x="468" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RankingByLastChoosingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>RankingByChoosingDigraph-&gt;RankingByLastChoosingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M313.64,-194.5C333.54,-194.5 355.25,-194.5 375.9,-194.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="376.13,-196.25 381.13,-194.5 376.13,-192.75 376.13,-196.25" />
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>RankingByPrudentChoosingDigraph</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="../techDoc.html#transitiveDigraphs.RankingByPrudentChoosingDigraph" ns1:title="Specialization for ranking-by-rejecting results with prudent single elimination of chordless circuits. By default, the cut level for circuits elimination is set to 20% of the valuation domain maximum (1.0)." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="563,-167 373,-167 373,-148 563,-148 563,-167" />
+<ns0:text text-anchor="middle" x="468" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">RankingByPrudentChoosingDigraph</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>RankingByChoosingDigraph-&gt;RankingByPrudentChoosingDigraph</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M297.34,-184.97C329.6,-179.75 369.64,-173.27 402.71,-167.91" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="403.3,-169.59 407.96,-167.06 402.74,-166.13 403.3,-169.59" />
+</ns0:g>
+
+<ns0:g id="edge12" class="edge">
+<ns0:title>RankingsFusionDigraph-&gt;RankingsFusion</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M297.34,-147.97C334.15,-142.01 381.07,-134.41 416.23,-128.72" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="416.68,-130.42 421.33,-127.89 416.12,-126.97 416.68,-130.42" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

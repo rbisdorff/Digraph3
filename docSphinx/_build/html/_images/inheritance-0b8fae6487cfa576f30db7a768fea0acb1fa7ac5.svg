@@ -1,0 +1,113 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="400pt" height="286pt" viewBox="0.00 0.00 400.00 286.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 282)">
+<ns0:title>inheritance91a7ebc8bc</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>BinomialRandomVariable</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../techDoc.html#randomNumbers.BinomialRandomVariable" ns1:title="Binomial random variable generator" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="165.5,-19 25.5,-19 25.5,0 165.5,0 165.5,-19" />
+<ns0:text text-anchor="middle" x="95.5" y="-7" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BinomialRandomVariable</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>CauchyRandomVariable</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../techDoc.html#randomNumbers.CauchyRandomVariable" ns1:title="Cauchy random variable generator." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="162,-56 29,-56 29,-37 162,-37 162,-56" />
+<ns0:text text-anchor="middle" x="95.5" y="-44" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CauchyRandomVariable</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>DiscreteRandomVariable</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../techDoc.html#randomNumbers.DiscreteRandomVariable" ns1:title="Discrete random variable generator" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="164,-93 27,-93 27,-74 164,-74 164,-93" />
+<ns0:text text-anchor="middle" x="95.5" y="-81" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">DiscreteRandomVariable</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>ExtendedTriangularRandomVariable</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../techDoc.html#randomNumbers.ExtendedTriangularRandomVariable" ns1:title="Extended triangular random variable generator" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="191,-130 0,-130 0,-111 191,-111 191,-130" />
+<ns0:text text-anchor="middle" x="95.5" y="-118" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ExtendedTriangularRandomVariable</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>IncrementalQuantilesEstimator</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../techDoc.html#randomNumbers.IncrementalQuantilesEstimator" ns1:title="*References*: " target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="180,-167 11,-167 11,-148 180,-148 180,-167" />
+<ns0:text text-anchor="middle" x="95.5" y="-155" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IncrementalQuantilesEstimator</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>MontyHallGameSimulator</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../techDoc.html#randomNumbers.MontyHallGameSimulator" ns1:title="Generalized Monty Hall game simulator:" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="167,-204 24,-204 24,-185 167,-185 167,-204" />
+<ns0:text text-anchor="middle" x="95.5" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">MontyHallGameSimulator</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>QuasiRandomFareyPointSet</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../techDoc.html#randomNumbers.QuasiRandomFareyPointSet" ns1:title="Constructor for rendering a Farey point set of dimension *s* and max denominateor *n* which is *fully projection regular* in the $s$-dimensional real-valued [0,1]^s hypercube. The lattice constructor uses a randomly shuffled Farey series for the point construction. The resulting point set is stored in a self.pointSet attribute and saved by default in a CSV formatted file." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="385.5,-278 233.5,-278 233.5,-259 385.5,-259 385.5,-278" />
+<ns0:text text-anchor="middle" x="309.5" y="-266" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuasiRandomFareyPointSet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>QuasiRandomPointSet</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../techDoc.html#randomNumbers.QuasiRandomPointSet" ns1:title="Abstract class for generic quasi random point set methods and tools." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="158,-241 33,-241 33,-222 158,-222 158,-241" />
+<ns0:text text-anchor="middle" x="95.5" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuasiRandomPointSet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>QuasiRandomPointSet-&gt;QuasiRandomFareyPointSet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M151.1,-241.03C180.9,-246.23 217.86,-252.68 248.47,-258.02" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="248.5,-259.8 253.72,-258.94 249.1,-256.36 248.5,-259.8" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>QuasiRandomKorobovPointSet</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../techDoc.html#randomNumbers.QuasiRandomKorobovPointSet" ns1:title="Constructor for rendering a Korobov point set of dimension *n* which is *fully projection regular* in the $s$-dimensional real-valued [0,1)^s hypercube. The constructor uses a MLCG generator with potentially a full period. The point set is stored in a self.sequence attribute and saved in a CSV formatted file." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="392,-241 227,-241 227,-222 392,-222 392,-241" />
+<ns0:text text-anchor="middle" x="309.5" y="-229" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuasiRandomKorobovPointSet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>QuasiRandomPointSet-&gt;QuasiRandomKorobovPointSet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M158.1,-231.5C178.02,-231.5 200.5,-231.5 221.88,-231.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="222,-233.25 227,-231.5 222,-229.75 222,-233.25" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>QuasiRandomUniformPointSet</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../techDoc.html#randomNumbers.QuasiRandomUniformPointSet" ns1:title="Constructor for rendering a quai random point set of dimension *s* and" target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="392,-204 227,-204 227,-185 392,-185 392,-204" />
+<ns0:text text-anchor="middle" x="309.5" y="-192" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuasiRandomUniformPointSet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>QuasiRandomPointSet-&gt;QuasiRandomUniformPointSet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M151.1,-221.97C180.9,-216.77 217.86,-210.32 248.47,-204.98" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="249.1,-206.64 253.72,-204.06 248.5,-203.2 249.1,-206.64" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>
