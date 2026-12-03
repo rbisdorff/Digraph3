@@ -2355,6 +2355,7 @@ class Digraph(object):
             return {'MedianCut':MedianCut, 'correlation': Decimal('0.0'),
                     'determination': determination}
 
+
     def computeBipolarCorrelation(self, other, MedianCut=False,
                                   filterRelation=None, Debug=False):
         """
