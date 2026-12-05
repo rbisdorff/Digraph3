@@ -274,16 +274,15 @@ class BpvSet(object):
         print('Valuation domain: [%+.2f;%+.2f]' % (
             valuationDomain['min'],valuationDomain['max'] ))            
 
-    def showPositiveElements(self,Compute=False):
+    def showPositiveElements(self):
         """
-        Prints the stricly positive members of the set. With Compute==True
-        return the set of weak CondorcetWinners.
+        Prints the stricly positive members of the set.
         """
         Sp = self.strip(InSite=False,cutLevel=self.valuationDomain['med'])
         Sp.showMembershipCharacteristics()
-        if Compute:
-            cw = [x for x in Sp.support]
-            return cw
+##        if Compute:
+##            cw = [x for x in Sp.support]
+##            return cw
         
     def recodeValuation(self,newMin=-1,newMax=1,ndigits=None,Debug=False):
         """

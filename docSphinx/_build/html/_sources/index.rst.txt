@@ -43,7 +43,7 @@ Wecome! This is the documentation for the **Digraph3** *Python* programming reso
    compStatLectures
    digraph3Archives
    errataList
-   
+
 .. _Documents:
 
 Parts of the documentation

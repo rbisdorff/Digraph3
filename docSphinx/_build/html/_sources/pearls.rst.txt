@@ -4446,7 +4446,7 @@ But we may also operate **non compensatory superpositions** of epistemic situati
 |        :math:`\min\big(r(P),r(Q)\big)` when :math:`r(P) \leq 0.0 \; \land \; r(Q) \leq 0.0`;
 |        :math:`0.0` otherwise.
 
-As a consequence, when there exist conjointly positive and negative epistemic evidences for a statement, the truthfulness or falseness of their epistemic fusion always becomes **indeterminate**.
+As a consequence, when there exist conjointly positive and negative epistemic evidences for a statement, the truthfulness or falseness of their epistemic fusion always becomes **indeterminate**. Now, compensatory and non compensatory superposition may lead to **two types of indeterminateness**. In the perfectly balanced compensatory superposition the indeterminateness is modelled by the **determined** Decimal('0.0') characteristic value. In the non compensatory superposition case, the indeterminateness should be modelled by the **undetermined** Decimal('NaN') characteristic value. Now, bipolar-valued logical disjunction and conjunction operations, implemented classically via the numerical *max* and *min* operators, actually cannot make the difference when both indeterminateness are represented with the same Decimal('0.0') value [35]_.
 
 Lest us now apply this bipolar-valued logical characteristic calculus to elementary set theory. 
 
@@ -6216,6 +6216,8 @@ Appendix
 .. [33] :ref:`Computing a best choice recommendation <Rubis-Tutorial-label>`
 
 .. [34] Remarkable is the fact that the indeterminate 0.0 characteristic value does not count as minimal positive and maximal negative value. Its epistemic value is in fact **indeterminate**, i.e. it may be any possible value from -1.0 to +1.0.
+
+.. [35] Extending the Digraph3 resources for correctly taking into account this subtle distinction is to a heavy task for the author, but should give a brillant PhD project.     
 	
 .. raw:: latex
 
