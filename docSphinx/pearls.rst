@@ -4448,7 +4448,7 @@ But we may also operate **non compensatory superpositions** of epistemic situati
 
 As a consequence, when there exist conjointly positive and negative epistemic evidences for a statement, the truthfulness or falseness of their epistemic fusion always becomes **indeterminate**.
 
-Now, compensatory and non compensatory superposition may lead to **two types of indeterminateness**. In the perfectly balanced compensatory superposition the indeterminateness is naturally modelled by the **determined Decimal('0.0')** characteristic value. In the non compensatory superposition case, the indeterminateness, resuting from the fusion of contradictory logical evidences, is actually modelled by the same determined Dicimal('0.0') characteristic value. Taking into consideration the epistemic difference between both kinds of indeterminateness needs for now specific context relevant operational procedures [34]_.
+Now, compensatory and non compensatory superposition may lead to **two types of indeterminateness**. In the perfectly balanced compensatory superposition the indeterminateness is naturally modelled by the **determined Decimal('0.0')** characteristic value. In the non compensatory superposition case, the indeterminateness, resuting from the fusion of contradictory logical evidences, is actually modelled by the same determined Decimal('0.0') characteristic value. Taking into consideration the epistemic difference between both kinds of indeterminateness needs specific context dependant implementations [34]_.
 
 Lest us now apply this bipolar-valued logical characteristic calculus to elementary set theory. 
 
@@ -6217,7 +6217,7 @@ Appendix
 
 .. [33] :ref:`Computing a best choice recommendation <Rubis-Tutorial-label>`
 
-.. [34] As the compensatory Decimal('0.0') characteristic value is observed by far less frequently, we assume in the Digraph3 that the Decimal('0.0') value is signaling by default a contradictory fusion. To effectively discriminate between both types of indeterminateness, it could however be opportune to modell the non compensatory fusion of contradictory logical evidences for instance by the **undetermined Decimal('NaN')** characteristic value. Reviewing the Digraph3 resources for thus discriminating both kinds of indeterminateness requires however a thourough revision of the omnipresent *valuationdomain* attribute.
+.. [34] As the compensatory determined Decimal('0.0') characteristic value is observed by far less frequently, we assume in the Digraph3 programming resources that the Decimal('0.0') value is signaling by default an indeterminate epistemic fusion result. To properly discriminate between both types of indeterminateness, it could however be opportune to modell the non compensatory fusion of contradictory logical evidences for instance by the **undetermined Decimal('qNaN')** characteristic value and provide a specific *characteristicValues* modules. Reviewing in this sense the Digraph3 resources for effectively discriminating both kinds of indeterminateness requires however a thourough revision of the omnipresent *digraphs.Digraph.valuationdomain* attribute and represents a programming challenge for keeping backwards compatibility.
 	
 .. [35] Remarkable is the fact that the indeterminate 0.0 characteristic value does not count as minimal positive and maximal negative value. Its epistemic value is in fact **indeterminate**, i.e. it may be any possible value from -1.0 to +1.0.
 

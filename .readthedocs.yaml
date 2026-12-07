@@ -11,15 +11,17 @@ build:
   os: ubuntu-24.04
   tools:
     python: "3.14"
+
+############ direct uploading #############
   commands:
     - mkdir -p $READTHEDOCS_OUTPUT/html
     - cp -r docSphinx/_build/html/. $READTHEDOCS_OUTPUT/html/
 
-##############################
+############ rebuilding with sphinx #######################
 #  apt_packages:
 #    - graphviz
     
-# Build documentation in the docs/ directory with Sphinx
+# Build documentation in the docSphinx/ directory with Sphinx
 #sphinx:
 #   configuration: docSphinx/conf.py
 
