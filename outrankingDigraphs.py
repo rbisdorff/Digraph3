@@ -10291,7 +10291,7 @@ if __name__ == "__main__":
     
     print('*-------- Testing classes and methods -------')
 
-    t = RandomCBPerformanceTableau(numberOfActions=50,\
+    t = RandomCBPerformanceTableau(numberOfActions=10,\
                                    numberOfCriteria=21,\
                                    weightDistribution='equiobjectives',
                                    seed=100) 

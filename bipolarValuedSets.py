@@ -625,7 +625,7 @@ class BpvSet(object):
         Max = diff.valuationDomain['max']
         for it in diff.support:
             try:
-                membership[it] = bpmin(newSelf.membership[it],-newOther.membership[it])
+                membership[it] = bpmin(Med,[newSelf.membership[it],-newOther.membership[it]])
             except:
                 try:
                     membership[it] = newSelf.membership[it]
@@ -673,9 +673,9 @@ class BpvSet(object):
         for it in fusion.support:
             try:
                 if newSelf.membership[it] >= Med and newOther.membership[it] >= Med:
-                    membership[it] = bpmax(newSelf.membership[it],newOther.membership[it])
+                    membership[it] = bpmax(Med,[newSelf.membership[it],newOther.membership[it]])
                 elif newSelf.membership[it] <= Med and newOther.membership[it] <= Med:
-                    membership[it] = bpmin(newSelf.membership[it],newOther.membership[it])
+                    membership[it] = bpmin(Med,[newSelf.membership[it],newOther.membership[it]])
                 else:
                     membership[it] = Med                  
             except:
@@ -724,9 +724,9 @@ class BpvSet(object):
         for it in fusion.support:
             try:
                 if newSelf.membership[it] <= Med and newOther.membership[it] <= Med:
-                    membership[it] = bpmax(newSelf.membership[it],newOther.membership[it])
+                    membership[it] = bpmax(Med,[newSelf.membership[it],newOther.membership[it]])
                 elif newSelf.membership[it] >= Med and newOther.membership[it] >= Med:
-                    membership[it] = bpmin(newSelf.membership[it],newOther.membership[it])
+                    membership[it] = bpmin(Med,[newSelf.membership[it],newOther.membership[it]])
                 else:
                     membership[it] = Med                  
             except:

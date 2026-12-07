@@ -4446,7 +4446,9 @@ But we may also operate **non compensatory superpositions** of epistemic situati
 |        :math:`\min\big(r(P),r(Q)\big)` when :math:`r(P) \leq 0.0 \; \land \; r(Q) \leq 0.0`;
 |        :math:`0.0` otherwise.
 
-As a consequence, when there exist conjointly positive and negative epistemic evidences for a statement, the truthfulness or falseness of their epistemic fusion always becomes **indeterminate**. Now, compensatory and non compensatory superposition may lead to **two types of indeterminateness**. In the perfectly balanced compensatory superposition the indeterminateness is modelled by the **determined** Decimal('0.0') characteristic value. In the non compensatory superposition case, the indeterminateness should be modelled by the **undetermined** Decimal('NaN') characteristic value. Now, bipolar-valued logical disjunction and conjunction operations, implemented classically via the numerical *max* and *min* operators, actually cannot make the difference when both indeterminateness are represented with the same Decimal('0.0') value [35]_.
+As a consequence, when there exist conjointly positive and negative epistemic evidences for a statement, the truthfulness or falseness of their epistemic fusion always becomes **indeterminate**.
+
+Now, compensatory and non compensatory superposition may lead to **two types of indeterminateness**. In the perfectly balanced compensatory superposition the indeterminateness is modelled by the **determined Decimal('0.0')** characteristic value. In the non compensatory superposition case, the indeterminateness could for instance be modelled by the **undetermined Decimal('NaN')** characteristic value [35]_.
 
 Lest us now apply this bipolar-valued logical characteristic calculus to elementary set theory. 
 
@@ -4863,16 +4865,16 @@ The corresponding non ambiguous **quasi Condorcet winners** and **quasi Condorce
     First and last choice recommendations
     -------------------------------------
      First choice (average quasi Condorcet winners)
-      'p2': +0.44 (72.09%)
-      'p6': +0.11 (55.73%)
-      'p5': +0.09 (54.60%)
-      'p9': +0.03 (51.53%)
+      'p2': +0.63 (81.42%)
+      'p6': +0.23 (61.46%)
+      'p5': +0.18 (59.20%)
+      'p9': +0.06 (53.06%)
     -------------------------------------
      Last choice (average quasi Condorcet losers)
-      'p7': +0.19 (59.62%)
-      'p1': +0.13 (56.55%)
-      'p8': +0.08 (54.21%)
-      'p3': +0.04 (52.22%)
+      'p1': +0.26 (63.11%)
+      'p7': +0.23 (61.55%)
+      'p8': +0.17 (58.42%)
+      'p3': +0.09 (54.43%)
     -------------------------------------
      Criteria significance majority in brakets
      Execution time: 0.046 sec.
