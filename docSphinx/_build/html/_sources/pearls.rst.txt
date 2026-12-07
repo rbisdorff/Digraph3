@@ -4448,7 +4448,7 @@ But we may also operate **non compensatory superpositions** of epistemic situati
 
 As a consequence, when there exist conjointly positive and negative epistemic evidences for a statement, the truthfulness or falseness of their epistemic fusion always becomes **indeterminate**.
 
-Now, compensatory and non compensatory superposition may lead to **two types of indeterminateness**. In the perfectly balanced compensatory superposition the indeterminateness is modelled by the **determined Decimal('0.0')** characteristic value. In the non compensatory superposition case, the indeterminateness could for instance be modelled by the **undetermined Decimal('NaN')** characteristic value [35]_.
+Now, compensatory and non compensatory superposition may lead to **two types of indeterminateness**. In the perfectly balanced compensatory superposition the indeterminateness is naturally modelled by the **determined Decimal('0.0')** characteristic value. In the non compensatory superposition case, the indeterminateness, resuting from the fusion of contradictory logical evidences, is actually modelled by the same determined Dicimal('0.0') characteristic value. Taking into consideration the epistemic difference between both kinds of indeterminateness needs for now specific context relevant operational procedures [34]_.
 
 Lest us now apply this bipolar-valued logical characteristic calculus to elementary set theory. 
 
@@ -4469,7 +4469,7 @@ Mind that for any potential element *z* not included in the support set :math:`E
 |    **max** (*r*, *r*'), resp. **min** (*r*, *r*'), when both *r* **and** *r*' are **not indeterminate**,
 |    *r*  when *r*' is *indeterminate* or
 |    *r*' when *r* is *indeterminate*,
-|    **indeterminate** otherwise. [34]_
+|    **indeterminate** otherwise. [35]_
 
 Let *X* and *Y* be two bpv-sets. The support for logical bpv-set operations is the union of the support of the arguments. We define the classical **set union** :math:`\cup` and **intersection** :math:`\cap` as follows.
 
@@ -6217,10 +6217,10 @@ Appendix
 
 .. [33] :ref:`Computing a best choice recommendation <Rubis-Tutorial-label>`
 
-.. [34] Remarkable is the fact that the indeterminate 0.0 characteristic value does not count as minimal positive and maximal negative value. Its epistemic value is in fact **indeterminate**, i.e. it may be any possible value from -1.0 to +1.0.
-
-.. [35] Extending the Digraph3 resources for correctly taking into account this subtle distinction is to a heavy task for the author, but should give a brillant PhD project.     
+.. [34] To discriminate between both types of indeterminateness, it could be opportune to modell the non compensatory fusion of contradictory logical evidences for instance by the **undetermined Decimal('NaN')** characteristic value. Extending the Digraph3 resources for taking into account this certainly pertinent revision of the bipolar-valued characteristic valuation domain is a to heavy task for the author, but should give a brillant PhD project.
 	
+.. [35] Remarkable is the fact that the indeterminate 0.0 characteristic value does not count as minimal positive and maximal negative value. Its epistemic value is in fact **indeterminate**, i.e. it may be any possible value from -1.0 to +1.0.
+
 .. raw:: latex
 
    \endgroup
