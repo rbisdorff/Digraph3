@@ -6217,7 +6217,7 @@ Appendix
 
 .. [33] :ref:`Computing a best choice recommendation <Rubis-Tutorial-label>`
 
-.. [34] To discriminate between both types of indeterminateness, it could be opportune to modell the non compensatory fusion of contradictory logical evidences for instance by the **undetermined Decimal('NaN')** characteristic value. Extending the Digraph3 resources for taking into account this certainly pertinent revision of the bipolar-valued characteristic valuation domain is a to heavy task for the author, but should give a brillant PhD project.
+.. [34] As the compensatory Decimal('0.0') characteristic value is observed by far less frequently, we assume in the Digraph3 that the Decimal('0.0') value is signaling by default a contradictory fusion. To effectively discriminate between both types of indeterminateness, it could however be opportune to modell the non compensatory fusion of contradictory logical evidences for instance by the **undetermined Decimal('NaN')** characteristic value. Reviewing the Digraph3 resources for thus discriminating both kinds of indeterminateness requires however a thourough revision of the omnipresent *valuationdomain* attribute.
 	
 .. [35] Remarkable is the fact that the indeterminate 0.0 characteristic value does not count as minimal positive and maximal negative value. Its epistemic value is in fact **indeterminate**, i.e. it may be any possible value from -1.0 to +1.0.
 
