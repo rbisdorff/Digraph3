@@ -1352,7 +1352,7 @@ Three **decision objectives** are guiding the CEO's choice:
       2. *maximize* the future turnover of the SME,
       3. *maximize* the new working conditions.
 
-The decision consequences to take into account for evaluating the potential new office locations with respect to each of the three objectives are modelled by the following **coherent family of criteria** [26]_.
+The decision consequences to take into account for evaluating the potential new office locations with respect to each one of the three objectives are modelled by the following **coherent family of criteria**. In order to model such a coherent performance tableau, each performance criterion must be *independent* of all the others and concern only a single specific decision objective.
 
 .. table:: The coherent family of performance criteria
    :name: offCrit
@@ -6883,7 +6883,7 @@ Four **decision objectives** of more or less equal importance are guiding Alice'
     #. *minimize*  her financial dependency on her parents (FIN),
     #. *maximize* her professional perspectives (PRA).
 
-The decision consequences Alice wishes to take into account for evaluating the potential study programs with respect to each of the four objectives are modelled by the following **family of criteria** [26]_.   
+The decision consequences Alice wishes to take into account for evaluating the potential study programs with respect to each one of the four objectives are modelled by the following **coherent family of criteria** [26]_.   
 
 .. table:: Alice's family of performance criteria
    :name: famCrit
@@ -7284,7 +7284,7 @@ Concerning now a 90%-*confident* best choice recommendation, we are lucky (see :
 
 The *Graduate Interpreter* studies in Köln remain indeed a 90%-confident *Condorcet* winner (Line 2). Hence, the same study program also remains our 90%-confident most credible best choice supported by a continual 18/24 (87.5%) majority of the global criteria significance (see Lines 9-10 and 16-18).
 
-When previously comparing the two best-ranked study programs (see :numref:`pairwiseComparison`), we have observed that *I-FHK* actually positively outranks *I-USB* on all four decision objectives. When admitting equi-significant criteria significance weights per objective, this outranking situation is hence valid independently of the importance weights Alice may allocate to each of her decision objectives. 
+When previously comparing the two best-ranked study programs (see :numref:`pairwiseComparison`), we have observed that *I-FHK* actually positively outranks *I-USB* on all four decision objectives. When admitting equi-significant criteria significance weights per objective, this outranking situation is hence valid independently of the importance weights Alice may allocate to each one of her decision objectives. 
 
 We may compute these **unopposed** outranking situations [25]_ with help of the :py:class:`~outrankingDigraphs.UnOpposedBipolarOutrankingDigraph` constructor.
 
