@@ -4402,8 +4402,7 @@ Back to :ref:`Content Table <Pearls-label>`
 Computational bipolar-valued epistemic logic
 ````````````````````````````````````````````
 .. epigraph::
-   "*The rule for the combination of independent concurrent arguments takes a very simple form when expressed in terms of the inensity of belief ... It is this: Take the sum of all the feelings of belief which would be produced separately by the all the arguments pro, subtract from that the similar sum of arguments con, and the remainder is the feeling of belief which ought to have the whole.*"
-        -- C.S. Peirce, *The probability of induction* (1878) 
+   "*The rule for the combination of independent concurrent arguments takes a very simple form when expressed in terms of the inensity of belief* ... *It is this*: *Take the sum of all the feelings of belief which would be produced separately by the all the arguments pro, subtract from that the similar sum of arguments con, and the remainder is the feeling of belief which ought to have the whole*." -- C.S. Peirce, *The probability of induction* (1878) 
 
 .. contents:: 
 	:depth: 1
