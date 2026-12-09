@@ -4447,9 +4447,9 @@ But we may also operate **non compensatory superpositions** of epistemic situati
 |        :math:`\min\big(r(P),r(Q)\big)` when :math:`r(P) \leq 0.0 \; \land \; r(Q) \leq 0.0`;
 |        :math:`0.0` otherwise.
 
-As a consequence, when there exist conjointly positive and negative epistemic evidences for a statement, the truthfulness or falseness of their epistemic fusion always becomes **indeterminate**.
+As a consequence, when there exist conjointly positive as well as negative epistemic evidences for a statement, the truthfulness or falseness of their epistemic fusion always becomes **indeterminate**.
 
-Now, compensatory and non compensatory superposition may lead to **two types of indeterminateness**. In the perfectly balanced compensatory superposition the indeterminateness is naturally modelled by the **determined Decimal('0.0')** characteristic value. In the non compensatory superposition case, the indeterminateness, resuting from the fusion of contradictory logical evidences, is actually modelled by the same determined Decimal('0.0') characteristic value. Taking into consideration the epistemic difference between both kinds of indeterminateness needs specific context dependant implementations [34]_.
+Now, compensatory and non compensatory superposition may lead to **two types of indeterminateness**. In the perfectly balanced compensatory superposition the indeterminateness is naturally modelled by the **determined Decimal('0.0')** characteristic value. In the non compensatory superposition case, the indeterminateness, resulting from the fusion of contradictory logical evidences, is actually modelled by the same determined Decimal('0.0') characteristic value. Taking into account the epistemic difference between both kinds of indeterminateness needs therefore specific context dependant implementations [34]_.
 
 Lest us now apply this bipolar-valued logical characteristic calculus to elementary set theory. 
 
