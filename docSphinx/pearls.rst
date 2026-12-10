@@ -4472,14 +4472,16 @@ Mind that for any potential element *z* not included in the support set :math:`E
 |    *r*' when *r* is *indeterminate*,
 |    **indeterminate** otherwise. [35]_
 
-| Let *X* and *Y* be two bpv-sets. The support for logical bpv-set operations is the union of the support of the arguments. We define the classical **set union** :math:`\cup` and **intersection** :math:`\cap` as follows. For all :math:`z \in E_{X \cup Y}`,
-|   :math:`r\big(\,z \in (X \cup Y)\,\big)\; = bpmax \big(\,r(z \in X),r(z \in Y)\, \big)`
-|   :math:`r\big(\,z \in (X \cap Y)\,\big)\; = bpmin \big(\,r(z \in X),r(z \in Y)\, \big)` 
+| Let *X* and *Y* be two bpv-sets. The support for logical bpv-set operations is the union of the support of the arguments. We define the classical **set union** :math:`\cup` and **intersection** :math:`\cap` as follows.
+| For all :math:`z \in E_{X \cup Y}`,
+|    :math:`r\big(\,z \in (X \cup Y)\,\big)\; = bpmax \big(\,r(z \in X),r(z \in Y)\, \big)`
+|    :math:`r\big(\,z \in (X \cap Y)\,\big)\; = bpmin \big(\,r(z \in X),r(z \in Y)\, \big)` 
 
 It is worthwhile noticing that replacing above the classical *max* and *min* operators with their corresponding *bpmax* and *bpmin* versions makes the indeterminate bpv-set a **neutral** element for the bpv-set **union** and **intersection**.
 
-| The **set difference** between two bpv-sets *X* and *Y*, denoted *X-Y*, is the bpv-set of all members of *X* that are not members of *Y*. For all :math:`z \in E_{X \cup Y}`,
-|   :math:`r\big(\,z \in (X - Y)\, \big)\; = \; (X \,\cap\, -Y)\; = \; bpmin\big(\,r(z \in X),-r(z \in Y)\,\big)`. 
+| The **set difference** between two bpv-sets *X* and *Y*, denoted *X-Y*, is the bpv-set of all members of *X* that are not members of *Y*.
+| For all :math:`z \in E_{X \cup Y}`,
+|    :math:`r\big(\,z \in (X - Y)\, \big)\; = \; (X \,\cap\, -Y)\; = \; bpmin\big(\,r(z \in X),-r(z \in Y)\,\big)`. 
 
 The **symmetric difference** of bpv-sets *X* and *Y*, denoted *X^Y*, is the set difference of their union and intersection, :math:`(X \cup Y) \,-\, (X \cap Y)` or the union of their reciprocal set differences :math:`(X - Y) \,\cup\, (Y - X)`.
 
