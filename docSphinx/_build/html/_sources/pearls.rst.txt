@@ -4465,22 +4465,21 @@ We may distinguish four special bpv-sets: the **dual** or *negated* bpv-set *-X*
 
 Mind that for any potential element *z* not included in the support set :math:`E_X`, we consider its potential *X* membership characteristic :math:`r(z \in X)` to be -1.0. The **absolute empty** bpv-set :math:`\emptyset` consists hence of an empty support set :math:`E_{\emptyset} \,=\, \emptyset`. And, for any element *x* it follows that :math:`r(x \in \emptyset) \,=\, -1.0`.
 
-| On such bipolar-valued characteristic values, we define two binary operations denoted **bpmin** and **bpmax** as follows. For two characteristic values *r* and *r'* in [-1.0;+1.0],
+| In order to tackle non compensatory superposition on such bipolar-valued characteristic values, we define two binary operations denoted **bpmin** and **bpmax** as follows. For two characteristic values *r* and *r'* in [-1.0;+1.0],
 | *pbmax* (*r*, *r*'), resp. *bpmin* (*r*, *r*') =
 |    **max** (*r*, *r*'), resp. **min** (*r*, *r*'), when both *r* **and** *r*' are **not indeterminate**,
 |    *r*  when *r*' is *indeterminate* or
 |    *r*' when *r* is *indeterminate*,
 |    **indeterminate** otherwise. [35]_
 
-Let *X* and *Y* be two bpv-sets. The support for logical bpv-set operations is the union of the support of the arguments. We define the classical **set union** :math:`\cup` and **intersection** :math:`\cap` as follows.
-
-| For all :math:`z \in E_{X \cup Y}` the membership characteristic :math:`r\big(\,z \in (X \cup Y)\,\big)\; = bpmax \big(\,r(z \in X),r(z \in Y)\, \big)`
-
-| For all :math:`z \in E_{X \cup Y}` the membership characteristic :math:`r\big(\,z \in (X \cap Y)\,\big)\; = bpmin \big(\,r(z \in X),r(z \in Y)\, \big)` 
-
-| The **set difference** between two bpv-sets *X* and *Y*, denoted *X-Y*, is the bpv-set of all members of *X* that are not members of *Y*. For all :math:`z \in E_{X \cup Y}`, the membership characteristic :math:`r\big(\,z \in (X - Y)\, \big)\; = \; (X \,\cap\, -Y) \; = \; bpmin\big(\,r(z \in X),-r(z \in Y)\,\big)`. 
+| Let *X* and *Y* be two bpv-sets. The support for logical bpv-set operations is the union of the support of the arguments. We define the classical **set union** :math:`\cup` and **intersection** :math:`\cap` as follows. For all :math:`z \in E_{X \cup Y}`,
+|   :math:`r\big(\,z \in (X \cup Y)\,\big)\; = bpmax \big(\,r(z \in X),r(z \in Y)\, \big)`
+|   :math:`r\big(\,z \in (X \cap Y)\,\big)\; = bpmin \big(\,r(z \in X),r(z \in Y)\, \big)` 
 
 It is worthwhile noticing that replacing above the classical *max* and *min* operators with their corresponding *bpmax* and *bpmin* versions makes the indeterminate bpv-set a **neutral** element for the bpv-set **union** and **intersection**.
+
+| The **set difference** between two bpv-sets *X* and *Y*, denoted *X-Y*, is the bpv-set of all members of *X* that are not members of *Y*. For all :math:`z \in E_{X \cup Y}`,
+|   :math:`r\big(\,z \in (X - Y)\, \big)\; = \; (X \,\cap\, -Y)\; = \; bpmin\big(\,r(z \in X),-r(z \in Y)\,\big)`. 
 
 The **symmetric difference** of bpv-sets *X* and *Y*, denoted *X^Y*, is the set difference of their union and intersection, :math:`(X \cup Y) \,-\, (X \cap Y)` or the union of their reciprocal set differences :math:`(X - Y) \,\cup\, (Y - X)`.
 
