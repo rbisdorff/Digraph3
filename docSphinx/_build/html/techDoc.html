@@ -770,9 +770,9 @@ generic root <a class="reference external" href="techDoc.html#transitiveDigraphs
 </dl>
 </li>
 </ul>
+</section>
+</section>
 <hr class="docutils" />
-</section>
-</section>
 <section id="source-code-of-the-digraph3-modules">
 <span id="modules-label"></span><h2><a class="toc-backref" href="#id6" role="doc-backlink"><span class="section-number">2.3. </span>Source code of the Digraph3 modules</a><a class="headerlink" href="#source-code-of-the-digraph3-modules" title="Link to this heading"></a></h2>
 <nav class="contents local" id="id1">
@@ -1813,7 +1813,7 @@ is by convention 0.0 at determination level 0.0 .</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="digraphs.Digraph.computeOrdinalCorrelation">
-<span class="sig-name descname"><span class="pre">computeOrdinalCorrelation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">MedianCut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filterRelation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/digraphs.html#Digraph.computeOrdinalCorrelation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#digraphs.Digraph.computeOrdinalCorrelation" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">computeOrdinalCorrelation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">MedianCut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TernaryLogic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filterRelation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/digraphs.html#Digraph.computeOrdinalCorrelation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#digraphs.Digraph.computeOrdinalCorrelation" title="Link to this definition"></a></dt>
 <dd><p>Renders the bipolar correlation K of a
 self.relation when compared
 with a given compatible (same actions set)) digraph or
@@ -1836,16 +1836,6 @@ the other relation.</p>
 <p>where n is the number of actions considered.</p>
 <p>The correlation index with a completely indeterminate relation
 is by convention 0.0 at determination level 0.0 .</p>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="digraphs.Digraph.computeOrdinalCorrelationMP">
-<span class="sig-name descname"><span class="pre">computeOrdinalCorrelationMP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">MedianCut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Threading</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nbrOfCPUs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">startMethod</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Comments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/digraphs.html#Digraph.computeOrdinalCorrelationMP"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#digraphs.Digraph.computeOrdinalCorrelationMP" title="Link to this definition"></a></dt>
-<dd><p>Multi processing version of the digraphs.computeOrdinalCorrelation() method.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The relation filtering and the MedinaCut option are not implemented in the MP version.</p>
 </div>
 </dd></dl>
 
@@ -3455,7 +3445,7 @@ temporary empty graphs of given order in {-1,0,1}.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="digraphs.EquivalenceDigraph">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">digraphs.</span></span><span class="sig-name descname"><span class="pre">EquivalenceDigraph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/digraphs.html#EquivalenceDigraph"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#digraphs.EquivalenceDigraph" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">digraphs.</span></span><span class="sig-name descname"><span class="pre">EquivalenceDigraph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TernaryLogic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/digraphs.html#EquivalenceDigraph"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#digraphs.EquivalenceDigraph" title="Link to this definition"></a></dt>
 <dd><p>Instantiates the logical equivalence digraph of two bipolar
 digraphs d1 and d2 of same order. Returns None if d1 and d2 are of different order</p>
 <dl class="py method">
@@ -3658,8 +3648,8 @@ a digraph of all k-choices collapsed actions.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="randomdigraphs">
 <span id="randomdigraphs-label"></span><h3><a class="toc-backref" href="#id15" role="doc-backlink"><span class="section-number">2.3.2. </span>randomDigraphs</a><a class="headerlink" href="#randomdigraphs" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -3872,8 +3862,8 @@ else valuation domain = [-1.0,1.0]</p></li>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="perftabs">
 <span id="perftabs-label"></span><h3><a class="toc-backref" href="#id16" role="doc-backlink"><span class="section-number">2.3.3. </span>perfTabs</a><a class="headerlink" href="#perftabs" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -4480,8 +4470,8 @@ Using the inbuilt module xml.etree (for Python 2.5+).</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="randomperftabs">
 <span id="randomperftabs-label"></span><h3><a class="toc-backref" href="#id17" role="doc-backlink"><span class="section-number">2.3.4. </span>randomPerfTabs</a><a class="headerlink" href="#randomperftabs" title="Link to this heading"></a></h3>
 <p>A tutorial with coding examples is available here: <a class="reference internal" href="tutorial.html#randomperformancetableau-tutorial-label"><span class="std std-ref">Generating random performance tableaux with the randPerfTabs module</span></a></p>
@@ -5122,8 +5112,8 @@ the Algorithmic Decision Theory Course)</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="outrankingdigraphs">
 <span id="outrankingdigraphs-label"></span><h3><a class="toc-backref" href="#id18" role="doc-backlink"><span class="section-number">2.3.5. </span>outrankingDigraphs</a><a class="headerlink" href="#outrankingdigraphs" title="Link to this heading"></a></h3>
 <p>A tutorial with coding examples is available here: <a class="reference internal" href="tutorial.html#outrankingdigraphs-tutorial-label"><span class="std std-ref">Working with the outrankingDigraphs module</span></a></p>
@@ -5396,7 +5386,7 @@ by the <a class="reference internal" href="#outrankingDigraphs.BipolarOutranking
 <span class="sig-name descname"><span class="pre">computeCriterionCorrelation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">criterion</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Threading</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nbrOfCPUs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Comments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/outrankingDigraphs.html#OutrankingDigraph.computeCriterionCorrelation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#outrankingDigraphs.OutrankingDigraph.computeCriterionCorrelation" title="Link to this definition"></a></dt>
 <dd><p>Renders the ordinal correlation coefficient between
 the global outranking and the marginal criterion relation.</p>
-<p>Uses the digraphs.computeOrdinalCorrelationMP().</p>
+<p>Uses the digraphs.computeOrdinalCorrelation().</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Renders a dictionary with the key ‘correlation’ containing the actual bipolar correlation index and the key ‘determination’ containing the minimal determination level D of the self outranking and the marginal criterion relation.</p>
@@ -5971,8 +5961,8 @@ temporary unanimous outranking digraphs</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="mpoutrankingdigraphs">
 <span id="mpoutrankingdigraphs-label"></span><h3><a class="toc-backref" href="#id19" role="doc-backlink"><span class="section-number">2.3.6. </span>mpOutrankingDigraphs</a><a class="headerlink" href="#mpoutrankingdigraphs" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -6070,8 +6060,8 @@ because <em>vetos</em> and <em>negativeVetos</em> attributes are not included he
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="ratingdigraphs">
 <span id="ratingdigraphs-label"></span><h3><a class="toc-backref" href="#id20" role="doc-backlink"><span class="section-number">2.3.7. </span>ratingDigraphs</a><a class="headerlink" href="#ratingdigraphs" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -6397,8 +6387,8 @@ the high category limit.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="sortingdigraphs">
 <span id="sortingdigraphs-label"></span><h3><a class="toc-backref" href="#id21" role="doc-backlink"><span class="section-number">2.3.8. </span>sortingDigraphs</a><a class="headerlink" href="#sortingdigraphs" title="Link to this heading"></a></h3>
 <p>A tutorial with coding examples for solving multi-criteria rating problems is available here: <a class="reference internal" href="tutorial.html#quantilesrating-tutorial-label"><span class="std std-ref">Rating into relative performance quantiles</span></a></p>
@@ -7079,8 +7069,8 @@ the high category limit.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="sparseoutrankingdigraphs">
 <span id="sparseoutrankingdigraphs-label"></span><h3><a class="toc-backref" href="#id22" role="doc-backlink"><span class="section-number">2.3.9. </span>sparseOutrankingDigraphs</a><a class="headerlink" href="#sparseoutrankingdigraphs" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -7646,8 +7636,8 @@ the diagonal outranking components of the sparse outranking digraph.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="performancequantiles">
 <span id="performancequantiles-label"></span><h3><a class="toc-backref" href="#id23" role="doc-backlink"><span class="section-number">2.3.10. </span>performanceQuantiles</a><a class="headerlink" href="#performancequantiles" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -7767,8 +7757,8 @@ influential compared to the historical data.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="votingprofiles">
 <span id="votingprofiles-label"></span><h3><a class="toc-backref" href="#id24" role="doc-backlink"><span class="section-number">2.3.11. </span>votingProfiles</a><a class="headerlink" href="#votingprofiles" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -8286,8 +8276,8 @@ given preorderings of the candidates per voter</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="linearorders">
 <span id="linearorders-label"></span><h3><a class="toc-backref" href="#id25" role="doc-backlink"><span class="section-number">2.3.12. </span>linearOrders</a><a class="headerlink" href="#linearorders" title="Link to this heading"></a></h3>
 <p>A tutorial with coding examples is available here: <a class="reference internal" href="tutorial.html#ranking-tutorial-label"><span class="std std-ref">Linearly ranking with multiple incommensurable criteria</span></a></p>
@@ -8675,8 +8665,8 @@ to an integer value and corresponding integer Bachet vector.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="dynamicprogramming">
 <span id="dynamicprogramming-label"></span><h3><a class="toc-backref" href="#id26" role="doc-backlink"><span class="section-number">2.3.13. </span>dynamicProgramming</a><a class="headerlink" href="#dynamicprogramming" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -8801,8 +8791,8 @@ added by the class constructor.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="transitivedigraphs">
 <span id="transitivedigraphs-label"></span><h3><a class="toc-backref" href="#id27" role="doc-backlink"><span class="section-number">2.3.14. </span>transitiveDigraphs</a><a class="headerlink" href="#transitivedigraphs" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -9244,8 +9234,8 @@ complement of the preorder is instantiated.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="graphs">
 <span id="graphs-label"></span><h3><a class="toc-backref" href="#id28" role="doc-backlink"><span class="section-number">2.3.15. </span>graphs</a><a class="headerlink" href="#graphs" title="Link to this heading"></a></h3>
 <p>A tutorial with coding examples is available here: <a class="reference internal" href="tutorial.html#graphs-tutorial-label"><span class="std std-ref">Working with the graphs module</span></a></p>
@@ -10487,8 +10477,8 @@ temporary triangulated grids of dimension n times m.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="pairings">
 <span id="pairings-label"></span><h3><a class="toc-backref" href="#id29" role="doc-backlink"><span class="section-number">2.3.16. </span>pairings</a><a class="headerlink" href="#pairings" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -10864,8 +10854,8 @@ When <em>matching is None</em> the fairest matching of the class is used</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="randomnumbers">
 <span id="randomnumbers-label"></span><h3><a class="toc-backref" href="#id30" role="doc-backlink"><span class="section-number">2.3.17. </span>randomNumbers</a><a class="headerlink" href="#randomnumbers" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -11307,8 +11297,8 @@ in a <em>self.pointSet</em> attribute and saved by default in a CSV formatted fi
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="bachetnumbers">
 <span id="bachetnumbers-label"></span><h3><a class="toc-backref" href="#id31" role="doc-backlink"><span class="section-number">2.3.18. </span>bachetNumbers</a><a class="headerlink" href="#bachetnumbers" title="Link to this heading"></a></h3>
 <div class="graphviz"><object data="_images/inheritance-e1d2a0f532ff2fea953d38dd7e1ae7f4fb4fce12.svg" type="image/svg+xml" class="inheritance graphviz">
@@ -11459,8 +11449,8 @@ This class is faster then the BachetVector class with very large integers.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="module-digraphsTools">
 <span id="digraphstools"></span><span id="digraphstools-label"></span><h3><a class="toc-backref" href="#id32" role="doc-backlink"><span class="section-number">2.3.19. </span>digraphsTools</a><a class="headerlink" href="#module-digraphsTools" title="Link to this heading"></a></h3>
 <p>Python3+ implementation of Digraph3 tools</p>
@@ -12129,8 +12119,8 @@ Euler’s number of coprime elements a in Zn.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="bipolarvaluedsets">
 <span id="bipolarvaluedsets-label"></span><h3><a class="toc-backref" href="#id34" role="doc-backlink"><span class="section-number">2.3.21. </span>bipolarValuedSets</a><a class="headerlink" href="#bipolarvaluedsets" title="Link to this heading"></a></h3>
 <div class="graphviz"><object data="_images/inheritance-995708040a7f08ba17923961ca5cd0f7b771e44a.svg" type="image/svg+xml" class="inheritance graphviz">
@@ -12234,7 +12224,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bipolarValuedSets.BpvSet.difference">
-<span class="sig-name descname"><span class="pre">difference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bipolarValuedSets.html#BpvSet.difference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bipolarValuedSets.BpvSet.difference" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">difference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TernaryLogic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bipolarValuedSets.html#BpvSet.difference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bipolarValuedSets.BpvSet.difference" title="Link to this definition"></a></dt>
 <dd><p>Return the set difference between self and other</p>
 </dd></dl>
 
@@ -12246,7 +12236,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bipolarValuedSets.BpvSet.intersection">
-<span class="sig-name descname"><span class="pre">intersection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bipolarValuedSets.html#BpvSet.intersection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bipolarValuedSets.BpvSet.intersection" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">intersection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TernaryLogic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bipolarValuedSets.html#BpvSet.intersection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bipolarValuedSets.BpvSet.intersection" title="Link to this definition"></a></dt>
 <dd><p>Return the set intersection of self and other</p>
 </dd></dl>
 
@@ -12321,13 +12311,13 @@ If Strict is True, cutLevel is stripped !</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bipolarValuedSets.BpvSet.union">
-<span class="sig-name descname"><span class="pre">union</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bipolarValuedSets.html#BpvSet.union"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bipolarValuedSets.BpvSet.union" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">union</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TernaryLogic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bipolarValuedSets.html#BpvSet.union"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bipolarValuedSets.BpvSet.union" title="Link to this definition"></a></dt>
 <dd><p>Return the bipolar-valued set union of self and other</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="bipolarValuedSets.BpvSet.update">
-<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bipolarValuedSets.html#BpvSet.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bipolarValuedSets.BpvSet.update" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TernaryLogic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bipolarValuedSets.html#BpvSet.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bipolarValuedSets.BpvSet.update" title="Link to this definition"></a></dt>
 <dd><p>Return the union of X and Y</p>
 </dd></dl>
 
@@ -12353,9 +12343,9 @@ If Strict is True, cutLevel is stripped !</p>
 
 <p>Back to the <a class="reference internal" href="#modules-label"><span class="std std-ref">Table of Contents</span></a></p>
 <hr class="docutils" />
+</section>
+</section>
 <hr class="docutils" />
-</section>
-</section>
 <section id="cythonized-modules-for-big-digraphs">
 <span id="cythonized-label"></span><h2><a class="toc-backref" href="#id7" role="doc-backlink"><span class="section-number">2.4. </span>Cythonized modules for big digraphs</a><a class="headerlink" href="#cythonized-modules-for-big-digraphs" title="Link to this heading"></a></h2>
 <p>The following modules are compiled C-extensions using the Cython pre-compiler. No Python code source is provided for inspection. To distinguish them from the corresponding pure Python modules, a c- prefix is used.</p>
@@ -12631,8 +12621,8 @@ where +nx1 = dominated, -nx1 = absorbed neighborhood</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#contents-table-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="crandperftabs-module">
 <span id="crandperftabs-label"></span><h3><span class="section-number">2.4.2. </span>cRandPerfTabs module<a class="headerlink" href="#crandperftabs-module" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -13037,8 +13027,8 @@ matching the RandomLinearVotingProfiles class (see the votingDigraphs module)</p
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#contents-table-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="cintegeroutrankingdigraphs-module">
 <span id="cintegeroutrankingdigraphs-label"></span><h3><span class="section-number">2.4.3. </span>cIntegerOutrankingDigraphs module<a class="headerlink" href="#cintegeroutrankingdigraphs-module" title="Link to this heading"></a></h3>
 <div class="graphviz"><object data="_images/inheritance-75717757dfc744737d0c70dbc313263790d58f84.svg" type="image/svg+xml" class="inheritance graphviz">
@@ -13263,8 +13253,8 @@ is by convention 0.0 at determination level 0.0 .</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#contents-table-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="cintegersortingdigraphs-module">
 <span id="cintegersortingdigraphs-label"></span><h3><span class="section-number">2.4.4. </span>cIntegerSortingDigraphs module<a class="headerlink" href="#cintegersortingdigraphs-module" title="Link to this heading"></a></h3>
 <div class="graphviz"><object data="_images/inheritance-89937aad52916677177ec0a1a2682f1a939a6b7f.svg" type="image/svg+xml" class="inheritance graphviz">
@@ -13614,8 +13604,8 @@ the high category limit.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#contents-table-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="csparseintegeroutrankingdigraphs-module">
 <span id="csparseintegeroutrankingdigraphs-label"></span><h3><span class="section-number">2.4.5. </span>cSparseIntegerOutrankingDigraphs module<a class="headerlink" href="#csparseintegeroutrankingdigraphs-module" title="Link to this heading"></a></h3>
 <p><strong>Inheritance Diagram</strong></p>
@@ -14432,8 +14422,8 @@ Components are stored in an ordered dictionary.</p>
 </dd></dl>
 
 <p>Back to the <a class="reference internal" href="#contents-table-label"><span class="std std-ref">Table of Contents</span></a></p>
-<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="cquantilesrankingdigraphs-module">
 <span id="cquantilesrankingdigraphs-label"></span><h3><span class="section-number">2.4.6. </span>cQuantilesRankingDigraphs module<a class="headerlink" href="#cquantilesrankingdigraphs-module" title="Link to this heading"></a></h3>
 <p id="module-cQuantilesRankingDigraphs">c-Extension for the Digraph3 collection.
@@ -14715,7 +14705,7 @@ Components are stored in an ordered dictionary.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2012-2026, Raymond Bisdorff.
-      <span class="lastupdated">Last updated on Dec 10, 2026.
+      <span class="lastupdated">Last updated on Dec 21, 2026.
       </span></p>
   </div>
 

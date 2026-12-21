@@ -2249,7 +2249,13 @@ class Digraph(object):
             return {'correlation': Decimal('0.0'),
                     'determination': determination}
         
+<<<<<<< HEAD
     def computeOrdinalCorrelation(self, other, MedianCut=False, filterRelation=None, Debug=False):
+=======
+    def computeOrdinalCorrelation(self, other, MedianCut=False,
+                                  TernaryLogic=False,
+                                  filterRelation=None, Debug=False):
+>>>>>>> c7d7ec99 (Reviewing the Digraph3 documentation)
         """
         Renders the bipolar correlation K of a
         self.relation when compared
@@ -2330,7 +2336,10 @@ class Digraph(object):
                     if x != y:
                         corr = min( max(-grx[y],orx[y]), max(grx[y],-orx[y]) )
                         correlation += corr
-                        determination += min( abs(grx[y]),abs(orx[y]) )
+                        if TernaryLogic:
+                            determination += bpmin( Med, [ abs(grx[y]),abs(orx[y]) ] )
+                        else:
+                            determination += min( abs(grx[y]),abs(orx[y]) )
                         if Debug:
                             print(x,y,grx[y],orx[y],correlation,determination)
         else:

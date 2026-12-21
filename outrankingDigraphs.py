@@ -90,7 +90,12 @@ class OutrankingDigraph(Digraph,PerformanceTableau):
             print(corr)
         return corr
 
+<<<<<<< HEAD
     def computeMarginalCorrelation(self,args,Threading=False,
+=======
+    def computeMarginalCorrelation(self,args,
+                                   Threading=False,
+>>>>>>> c7d7ec99 (Reviewing the Digraph3 documentation)
                                     nbrOfCPUs=None,Debug=False,
                                     Comments=False):
         """
@@ -108,9 +113,16 @@ class OutrankingDigraph(Digraph,PerformanceTableau):
                                           Threading=Threading,
                                           nbrCores=nbrOfCPUs,
                                           Comments=Comments)
+<<<<<<< HEAD
         corr = gc.computeOrdinalCorrelationMP(relation,
                                               Threading=Threading,
                                               nbrOfCPUs=nbrOfCPUs)
+=======
+##        corr = gc.computeOrdinalCorrelationMP(relation,
+##                                              Threading=Threading,
+##                                              nbrOfCPUs=nbrOfCPUs)
+        corr = self.computeOrdinalCorrelation(gc)
+>>>>>>> c7d7ec99 (Reviewing the Digraph3 documentation)
         if Debug:
             print(corr)
         return corr

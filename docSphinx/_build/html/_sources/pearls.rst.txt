@@ -2678,7 +2678,7 @@ Let *R1* and *R2* be two random crisp relations defined on a same set of 5 alter
    :name: relEqui1
    :emphasize-lines: 10-14,17
 	 
-   >>> from randomDigraphs import RandomDigraph
+   >>> from randomDigraphs import *
    >>> R1 = RandomDigraph(order=5,Bipolar=True)
    >>> R2 = RandomDigraph(order=5,Bipolar=True)
    >>> from digraphs import EquivalenceDigraph
@@ -4466,11 +4466,11 @@ We may distinguish four special bpv-sets: the **dual** or *negated* bpv-set *-X*
 Mind that for any potential element *z* not included in the support set :math:`E_X`, we consider its potential *X* membership characteristic :math:`r(z \in X)` to be -1.0. The **absolute empty** bpv-set :math:`\emptyset` consists hence of an empty support set :math:`E_{\emptyset} \,=\, \emptyset`. And, for any element *x* it follows that :math:`r(x \in \emptyset) \,=\, -1.0`.
 
 | In order to tackle non compensatory superposition on such bipolar-valued characteristic values, we define two binary operations denoted **bpmin** and **bpmax** as follows. For two characteristic values *r* and *r'* in [-1.0;+1.0],
-| *pbmax* (*r*, *r*'), resp. *bpmin* (*r*, *r*') =
-|    **max** (*r*, *r*'), resp. **min** (*r*, *r*'), when both *r* **and** *r*' are **not indeterminate**,
-|    *r*  when *r*' is *indeterminate* or
-|    *r*' when *r* is *indeterminate*,
-|    **indeterminate** otherwise. [35]_
+| *pbmax* (*r*, *r’*), resp. *bpmin* (*r*, *r’*) =
+|     max (*r*, *r’*), resp. min (*r*, *r’*), when both *r* and *r’* are not indeterminate,
+|     *r* when *r’* is indeterminate or
+|     *r’* when *r* is indeterminate,
+|     indeterminate otherwise. [35]_
 
 | Let *X* and *Y* be two bpv-sets. The support for logical bpv-set operations is the union of the support of the arguments. We define the classical **set union** :math:`\cup` and **intersection** :math:`\cap` as follows.
 | For all :math:`z \in E_{X \cup Y}`,
@@ -4479,11 +4479,7 @@ Mind that for any potential element *z* not included in the support set :math:`E
 
 It is worthwhile noticing that replacing above the classical *max* and *min* operators with their corresponding *bpmax* and *bpmin* versions makes the indeterminate bpv-set a **neutral** element for the bpv-set **union** and **intersection**.
 
-| The **set difference** between two bpv-sets *X* and *Y*, denoted *X-Y*, is the bpv-set of all members of *X* that are not members of *Y*.
-| For all :math:`z \in E_{X \cup Y}`,
-|    :math:`r\big(\,z \in (X - Y)\, \big)\; = \; (X \,\cap\, -Y)\; = \; bpmin\big(\,r(z \in X),-r(z \in Y)\,\big)`. 
-
-The **symmetric difference** of bpv-sets *X* and *Y*, denoted *X^Y*, is the set difference of their union and intersection, :math:`(X \cup Y) \,-\, (X \cap Y)` or the union of their reciprocal set differences :math:`(X - Y) \,\cup\, (Y - X)`.
+The **set difference** between two bpv-sets *X* and *Y*, denoted *X-Y*, is the bpv-set of all members of *X* that are not members of *Y*. For all :math:`z \in E_{X \cup Y}`, the membership characteristic :math:`r\big(\,z \in (X - Y)\, \big)\; = \; (X \,\cap\, -Y) \; = \; bpmin\big(\,r(z \in X),-r(z \in Y)\,\big)`. 
 
 The :py:mod:`bipolarValuedSets` Digraph3 module provides, with the :py:class:`~bipolarValuedSets.BpvSet` class, a Python implementation of such bpv-sets. In :numref:`bipolarValuedSets1` we use the :py:class:`~bipolarValuedSets.RandomBpvSet` class for generating two random bpv-sets *X* and *Y* with a common support of three elements *s1*, *s2* and *s3*. 
 
@@ -4507,42 +4503,36 @@ The :py:mod:`bipolarValuedSets` Digraph3 module provides, with the :py:class:`~b
    >>> I.showMembershipCharacteristics(Sorted=False)
     s1:+0.0000, s2:+0.0000, s3:+0.0000, s4:+0.0000, s5:+0.0000
 
-In :numref:`bipolarValuedSets2` below we illustrate the bpv-set **union** and **intersection**.
+In :numref:`bipolarValuedSets2` below we illustrate the bpv-set **union** and **intersection**. To replace the classic *max* and *min* operators with their *bpmax* and *bpmin* version, the :py:class:`~bipolarValuedSets.BpvSet` class provides a **TernaryLogic** parameter.
 
 .. code-block:: pycon
    :caption: Set union and intersection of bpv-sets
    :name: bipolarValuedSets2
    :linenos:
-   :emphasize-lines: 3,6,8,10
+   :emphasize-lines: 1,2,4,6,8
 
-   >>> (X|Y).showMembershipCharacteristics(Sorted=False)
-    # Python's set union symbol is |
+   >>> (X.union(Y,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
     s1:+0.9121, s2:+0.8957, s3:+0.5275, s4:-0.4899, s5:+0.0000, 
-   >>> (X&Y).showMembershipCharacteristics(Sorted=False)
-    # Python's set intersection symbol is &
+   >>> (X.intersection(Y,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
     s1:-0.7313, s2:+0.6949, s3:-0.8869, s4:-1.0000, s5:-1.0000
-   >>> (X|I).showMembershipCharacteristics(Sorted=False)
-    # neutrality of I for the bpv-set union 
+   >>> (X.union(I,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
     s1:-0.7313, s2:+0.6949, s3:+0.5275, s4:-0.4899, s5:+0.0000
-   >>> (X&I).showMembershipCharacteristics(Sorted=False)
-    # neutrality of I for the bpv-set intersection
+   >>> (X.intersection(I,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
     s1:-0.7313, s2:+0.6949, s3:+0.5275, s4:-0.4899, s5:+0.0000
 
-In :numref:`bipolarValuedSets3` below we illustrate the bpv-set **difference** and **symmetric difference**. 
+In :numref:`bipolarValuedSets3` below we illustrate similarly the bpv-set **difference** and **symmetric difference**. 
 
 .. code-block:: pycon
    :caption: Difference and symmetric differences of bpv-sets
    :name: bipolarValuedSets3
    :linenos:
-   :emphasize-lines: 3,5,9
+   :emphasize-lines: 2,4,7
  
-   >>> (X-Y).showMembershipCharacteristics(Sorted=False)
-    # Python's set difference is -
+   >>> (X.differenece(Y,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
     s1:-0.7313, s2:+0.6949, s3:+0.5275, s4:-0.4899, s5:+0.0000   
-   >>> (Y-X).showMembershipCharacteristics(Sorted=False)
+   >>> (Y.difference(X,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
     s1:+0.9121, s2:+0.8957, s3:-0.8869, s4:-1.0000, s5:-1.0000
-   >>> (Y^X).showMembershipCharacteristics(Sorted=False) 
-    # Python's symmetrix difference symbol is ^
+   >>> (Y.xor(X,TernaryLogic=True).showMembershipCharacteristics(Sorted=False) 
     # X^Y = (X-Y)|(Y-X) or (X|Y)-(X&Y)
     s1:+0.9121, s2:+0.8957, s3:+0.5275, s4:-0.4899, s5:+-1.0000
 
@@ -4572,7 +4562,7 @@ Finally, a :py:meth:`~bipolarValuedSets.BpvSet.polarise` method is provided for 
    >>> D3.showMembershipCharacteristics()
     s1:+0.0001, s2:-0.0001, s3:-0.0001
 
-In the limit case of no indeterminate membership characteristics, we recover this way standard crisp sets and the previous set operations implement in fact a classical Boolean algebra [BIS-2004_3p]_. 
+In the limit case of no non compensatory indeterminate membership characteristics, we recover this way standard crisp sets and the previous set operations implement in fact a classical Boolean algebra [BIS-2004_3p]_. 
 
 The partially ordered commutative epistemic fusion algebra
 ..........................................................

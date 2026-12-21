@@ -177,7 +177,12 @@
 
 <div class="viewcode-block" id="OutrankingDigraph.computeMarginalCorrelation">
 <a class="viewcode-back" href="../techDoc.html#outrankingDigraphs.OutrankingDigraph.computeMarginalCorrelation">[docs]</a>
+<<<<<<< HEAD
     <span class="k">def</span><span class="w"> </span><span class="nf">computeMarginalCorrelation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">args</span><span class="p">,</span><span class="n">Threading</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+=======
+    <span class="k">def</span><span class="w"> </span><span class="nf">computeMarginalCorrelation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">args</span><span class="p">,</span>
+                                   <span class="n">Threading</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+>>>>>>> c7d7ec99 (Reviewing the Digraph3 documentation)
                                     <span class="n">nbrOfCPUs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">Debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                                     <span class="n">Comments</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
@@ -195,9 +200,16 @@
                                           <span class="n">Threading</span><span class="o">=</span><span class="n">Threading</span><span class="p">,</span>
                                           <span class="n">nbrCores</span><span class="o">=</span><span class="n">nbrOfCPUs</span><span class="p">,</span>
                                           <span class="n">Comments</span><span class="o">=</span><span class="n">Comments</span><span class="p">)</span>
+<<<<<<< HEAD
         <span class="n">corr</span> <span class="o">=</span> <span class="n">gc</span><span class="o">.</span><span class="n">computeOrdinalCorrelationMP</span><span class="p">(</span><span class="n">relation</span><span class="p">,</span>
                                               <span class="n">Threading</span><span class="o">=</span><span class="n">Threading</span><span class="p">,</span>
                                               <span class="n">nbrOfCPUs</span><span class="o">=</span><span class="n">nbrOfCPUs</span><span class="p">)</span>
+=======
+<span class="c1">##        corr = gc.computeOrdinalCorrelationMP(relation,</span>
+<span class="c1">##                                              Threading=Threading,</span>
+<span class="c1">##                                              nbrOfCPUs=nbrOfCPUs)</span>
+        <span class="n">corr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">computeOrdinalCorrelation</span><span class="p">(</span><span class="n">gc</span><span class="p">)</span>
+>>>>>>> c7d7ec99 (Reviewing the Digraph3 documentation)
         <span class="k">if</span> <span class="n">Debug</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">corr</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">corr</span></div>

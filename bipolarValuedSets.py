@@ -403,7 +403,7 @@ class BpvSet(object):
         """
         return self.intersection(other)
 
-    def intersection(self,other,/):
+    def intersection(self,other,TernaryLogic=False):
         """
         Return the set intersection of self and other
         """
@@ -433,7 +433,10 @@ class BpvSet(object):
         Med = inter.valuationDomain['med']
         for it in inter.support:
             try:
-                membership[it] = bpmin(Med,[newSelf.membership[it],newOther.membership[it]])
+                if TernaryLogic:
+                    membership[it] = bpmin(Med,[newSelf.membership[it],newOther.membership[it]])
+                else:
+                    membership[it] = min( newSelf.membership[it], newOther.membership[it] )                   
             except:
                 membership[it] = Min
         inter.ndigits = max(newSelf.ndigits, newOther.ndigits)
@@ -449,7 +452,7 @@ class BpvSet(object):
         """
         return self.union(other)
 
-    def union(self,other,/):
+    def union(self,other,TernaryLogic=False):
         """
         Return the bipolar-valued set union of self and other
         """
@@ -479,7 +482,10 @@ class BpvSet(object):
         Med = union.valuationDomain['med']
         for it in union.support:
             try:
-                membership[it] = bpmax(Med,[newSelf.membership[it],newOther.membership[it]])
+                if TernaryLogic:
+                    membership[it] = bpmax(Med,[newSelf.membership[it],newOther.membership[it]])
+                else:
+                    membership[it] = max( newSelf.membership[it], newOther.membership[it] )
             except:
                 try:
                     membership[it] = newSelf.membership[it]
@@ -595,7 +601,7 @@ class BpvSet(object):
         """
         return self.difference(other)
 
-    def difference(self,other,/):
+    def difference(self,other,TernaryLogic=False):
         """
         Return the set difference between self and other
         """
@@ -625,7 +631,11 @@ class BpvSet(object):
         Max = diff.valuationDomain['max']
         for it in diff.support:
             try:
-                membership[it] = bpmin(Med,[newSelf.membership[it],-newOther.membership[it]])
+                if TernrayLogic:
+                    membership[it] = bpmin(Med,[newSelf.membership[it],-newOther.membership[it]])
+                else:
+                    membership[it] = min( newSelf.membership[it], -newOther.membership[it] )
+                    
             except:
                 try:
                     membership[it] = newSelf.membership[it]
@@ -769,17 +779,18 @@ class BpvSet(object):
         comp.cardinality = comp.computeCardinality()
         return comp
 
-    def __xor__(self,other,/):
+    def __xor__(self,other,TernaryLogic=False):
         """
         Return symmetric difference self^other
         """
-        return ((self - other) | (other - self))
+        return (self.difference( other,TernaryLogic=TernaryLogic ) ).union(
+                              ( other.difference( self,TernaryLogic=TernaryLogic ) ) )
 
-    def update(self,other,/):
+    def update(self,other,TernaryLogic=False):
         """
         Return the union of X and Y
         """
-        return self.union(other)
+        return self.union(other,TernaryLogic=TernaryLogic)
 
     def strip(self,cutLevel=None,Strict=True,InSite=True):
         """

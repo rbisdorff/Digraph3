@@ -4495,6 +4495,7 @@ The non trivial decision problem we now face here, is to decide, how the multipl
 To solve this *absolute* rating decision problem, first, we need to estimate multi-criteria **performance quantiles** from historical records.  
 
 Incremental learning of historical performance quantiles
+
 ````````````````````````````````````````````````````````
 
 .. only:: html
