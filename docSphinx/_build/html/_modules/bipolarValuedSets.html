@@ -1,0 +1,1198 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bipolarValuedSets &mdash; Digraph3 3.15.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a2d971ba"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=15d7cbb8"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Digraph3
+              <img src="../_static/htmlLogo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">1. Digraph3 Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../techDoc.html">2. Technical Reference of the Digraph3 modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pearls.html">3. Pearls of bipolar-valued epistemic logic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adtLectures.html">4. Algorithmic Decision Theory Lectures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compStatLectures.html">5. Computational Statistics Lectures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../digraph3Archives.html">6. Digraph3 Archives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../errataList.html">7. Digraph3 Book Errata List</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Digraph3</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Module code</a></li>
+      <li class="breadcrumb-item active">bipolarValuedSets</li>
+
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for bipolarValuedSets</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/Usr/bin/env python3</span>
+<span class="c1">#########################</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">Python3+ implementation of the bipolarValuedSets module.</span>
+
+<span class="sd">Copyright (C) 2025-2026  Raymond Bisdorff</span>
+
+<span class="sd">    This program is free software; you can redistribute it and/or modify</span>
+<span class="sd">    it under the terms of the GNU General Public License as published by</span>
+<span class="sd">    the Free Software Foundation; either version 3 of the License, or</span>
+<span class="sd">    (at your option) any later version.</span>
+
+<span class="sd">    This program is distributed in the hope that it will be useful,</span>
+<span class="sd">    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="sd">    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="sd">    GNU General Public License for more details.</span>
+
+<span class="sd">    You should have received a copy of the GNU General Public License along</span>
+<span class="sd">    with this program; if not, write to the Free Software Foundation, Inc.,</span>
+<span class="sd">    51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.</span>
+
+<span class="sd">    .. code-block:: pycon</span>
+
+<span class="sd">       &gt;&gt;&gt; from bipolarValuedSets import RandomBpvSet</span>
+<span class="sd">       &gt;&gt;&gt; X = RandomBpvSet(numberOfElements=5,elementNamePrefix=&#39;s&#39;,</span>
+<span class="sd">       ...     indeterminateness=0.1,valuationRange=(-1, 1),ndigits=4,seed=1)</span>
+<span class="sd">       &gt;&gt;&gt; X.showMembershipCharacteristics()</span>
+<span class="sd">        s2:  +0.6949</span>
+<span class="sd">        s3:  +0.5275</span>
+<span class="sd">        s5:  +0.0000</span>
+<span class="sd">        s4:  -0.4899</span>
+<span class="sd">        s1:  -0.7313</span>
+<span class="sd">       &gt;&gt;&gt; Y = RandomBpvSet(numberOfElements=3,elementNamePrefix=&#39;s&#39;,</span>
+<span class="sd">       ...    indeterminateness=0.1,valuationRange=(-1, 1),ndigits=4,seed=2)</span>
+<span class="sd">       &gt;&gt;&gt; Y.showMembershipCharacteristics()</span>
+<span class="sd">        s1:  +0.9121</span>
+<span class="sd">        s2:  +0.8957</span>
+<span class="sd">        s3:  -0.8869</span>
+<span class="sd">       &gt;&gt;&gt; (X|Y).showMembershipCharacteristics()</span>
+<span class="sd">        # Python&#39;s set union symbol is |</span>
+<span class="sd">        s1:  +0.9121</span>
+<span class="sd">        s2:  +0.8957</span>
+<span class="sd">        s3:  +0.5275</span>
+<span class="sd">        s5:  +0.0000</span>
+<span class="sd">        s4:  -0.4899</span>
+<span class="sd">       &gt;&gt;&gt; (X&amp;Y).showMembershipCharacteristics()</span>
+<span class="sd">        # Python&#39;s set intersection symbol is &amp;</span>
+<span class="sd">        s2:  +0.6949</span>
+<span class="sd">        s1:  -0.7313</span>
+<span class="sd">        s3:  -0.8869</span>
+<span class="sd">        s4:  -1.0000</span>
+<span class="sd">        s5:  -1.0000</span>
+<span class="sd">       &gt;&gt;&gt; (X-Y).showMembershipCharacteristics()</span>
+<span class="sd">        # Python&#39;s set difference is -</span>
+<span class="sd">        s3:  +0.5275</span>
+<span class="sd">        s5:  +0.0000</span>
+<span class="sd">        s4:  -0.4899</span>
+<span class="sd">        s2:  -0.8957</span>
+<span class="sd">        s1:  -0.9121</span>
+<span class="sd">       &gt;&gt;&gt; (Y-X).showMembershipCharacteristics()</span>
+<span class="sd">        s1:  +0.7313</span>
+<span class="sd">        s2:  -0.6949</span>
+<span class="sd">        s3:  -0.8869</span>
+<span class="sd">        s4:  -1.0000</span>
+<span class="sd">        s5:  -1.0000</span>
+<span class="sd">       &gt;&gt;&gt; (Y^X).showMembershipCharacteristics() </span>
+<span class="sd">       # Python&#39;s symmetrix difference symbol is ^</span>
+<span class="sd">       # X^Y = (X-Y)|(Y-X) or (X|Y)-(X&amp;Y)</span>
+<span class="sd">        s1:  +0.7313</span>
+<span class="sd">        s3:  +0.5275</span>
+<span class="sd">        s5:  +0.0000</span>
+<span class="sd">        s4:  -0.4899</span>
+<span class="sd">        s2:  -0.6949</span>
+<span class="sd">       &gt;&gt;&gt; D = Y - X</span>
+<span class="sd">       &gt;&gt;&gt; D.isSubset(Y)</span>
+<span class="sd">        Decimal(&#39;0.8869&#39;)</span>
+<span class="sd">       &gt;&gt;&gt; D1 = D.strip(InSite=False)</span>
+<span class="sd">       &gt;&gt;&gt; D1.showMembershipCharacteristics()</span>
+<span class="sd">        s1:  +0.7313</span>
+<span class="sd">        s2:  -0.6949</span>
+<span class="sd">        s3:  -0.8869</span>
+<span class="sd">       &gt;&gt;&gt; D2 = D1.polarise(InSite=False)</span>
+<span class="sd">       &gt;&gt;&gt; D2.showMembershipCharacteristics()</span>
+<span class="sd">        s1:  +1.0000</span>
+<span class="sd">        s2:  -1.0000</span>
+<span class="sd">        s3:  -1.0000</span>
+
+
+<span class="sd">    See :ref:`Introducing computational bipolar-valued set theory</span>
+<span class="sd">    &lt;Bipolar-Valued-Sets-Tutorial-label&gt;`</span>
+
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="c1">#######################</span>
+
+<span class="n">__version__</span> <span class="o">=</span> <span class="s2">&quot;Branch: Python3.14.5$&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+
+<span class="c1">#------------------</span>
+
+<div class="viewcode-block" id="averageEpistemicFusion">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.averageEpistemicFusion">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">averageEpistemicFusion</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="n">Debug</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Average epistemic fudion of a list of bpv-sets defined on a same support set.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">bipolarValuedSets</span><span class="w"> </span><span class="kn">import</span> <span class="n">BpvSet</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">BpvSet</span><span class="p">()</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">support</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">support</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;averageFusion&#39;</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">res</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">Debug</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">vecx</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">L</span><span class="p">:</span>
+            <span class="n">vecx</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">Debug</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">vecx</span><span class="p">)</span>
+        <span class="n">mPlus</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">()</span>
+        <span class="n">mMinus</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">vx</span> <span class="ow">in</span> <span class="n">vecx</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">vx</span> <span class="o">&gt;</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">):</span>
+                <span class="n">mPlus</span> <span class="o">+=</span> <span class="n">vx</span>
+            <span class="k">elif</span> <span class="n">vx</span> <span class="o">&lt;</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">):</span>
+                <span class="n">mMinus</span> <span class="o">+=</span> <span class="n">vx</span>
+        <span class="k">if</span> <span class="n">mPlus</span> <span class="o">&gt;</span> <span class="n">Decimal</span><span class="p">()</span> <span class="ow">and</span> <span class="n">mMinus</span> <span class="o">==</span> <span class="n">Decimal</span><span class="p">():</span>
+            <span class="n">res</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">mPlus</span> <span class="o">/</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">mPlus</span> <span class="o">==</span> <span class="n">Decimal</span><span class="p">()</span> <span class="ow">and</span> <span class="n">mMinus</span> <span class="o">&lt;</span> <span class="n">Decimal</span><span class="p">():</span>
+            <span class="n">res</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">mMinus</span> <span class="o">/</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">res</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">Debug</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">membership</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">res</span></div>
+
+
+<div class="viewcode-block" id="computeEpistemicFusion">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.computeEpistemicFusion">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">computeEpistemicFusion</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="n">fusionType</span><span class="o">=</span><span class="s1">&#39;average&#39;</span><span class="p">,</span><span class="n">Debug</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    renders the  epistemic fudion of a list of bpv-sets defined on a same support set.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">bipolarValuedSets</span><span class="w"> </span><span class="kn">import</span> <span class="n">BpvSet</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">digraphsTools</span><span class="w"> </span><span class="kn">import</span> <span class="n">omin</span><span class="p">,</span><span class="n">omax</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">BpvSet</span><span class="p">()</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">support</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">support</span><span class="p">)</span>
+    <span class="n">res</span><span class="o">.</span><span class="n">valuationDomain</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fusionType</span> <span class="o">==</span> <span class="s1">&#39;average&#39;</span><span class="p">:</span>
+        <span class="n">res</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;averageFusion&#39;</span>
+    <span class="k">elif</span> <span class="n">fusionType</span> <span class="o">==</span> <span class="s1">&#39;conjunctive&#39;</span><span class="p">:</span>
+        <span class="n">res</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;conjunctiveFusion&#39;</span>
+    <span class="k">elif</span> <span class="n">fusionType</span> <span class="o">==</span> <span class="s1">&#39;disjunctive&#39;</span><span class="p">:</span>
+        <span class="n">res</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;disjunctiveFusion&#39;</span>
+        
+    <span class="n">res</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">Med</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">res</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">Debug</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">vecx</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">L</span><span class="p">:</span>
+            <span class="n">vecx</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">Debug</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">vecx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fusionType</span> <span class="o">==</span> <span class="s1">&#39;average&#39;</span><span class="p">:</span>
+            <span class="n">mPlus</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">()</span>
+            <span class="n">mMinus</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">vx</span> <span class="ow">in</span> <span class="n">vecx</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">vx</span> <span class="o">&gt;</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">):</span>
+                    <span class="n">mPlus</span> <span class="o">+=</span> <span class="n">vx</span>
+                <span class="k">elif</span> <span class="n">vx</span> <span class="o">&lt;</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">):</span>
+                    <span class="n">mMinus</span> <span class="o">+=</span> <span class="n">vx</span>
+            <span class="k">if</span> <span class="n">mPlus</span> <span class="o">&gt;</span> <span class="n">Decimal</span><span class="p">()</span> <span class="ow">and</span> <span class="n">mMinus</span> <span class="o">==</span> <span class="n">Decimal</span><span class="p">():</span>
+                <span class="n">res</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">mPlus</span> <span class="o">/</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">mPlus</span> <span class="o">==</span> <span class="n">Decimal</span><span class="p">()</span> <span class="ow">and</span> <span class="n">mMinus</span> <span class="o">&lt;</span> <span class="n">Decimal</span><span class="p">():</span>
+                <span class="n">res</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">mMinus</span> <span class="o">/</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">res</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">fusionType</span> <span class="o">==</span> <span class="s1">&#39;conjunctive&#39;</span><span class="p">:</span>
+            <span class="n">res</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">omin</span><span class="p">(</span><span class="n">Med</span><span class="p">,</span><span class="n">vecx</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">fusionType</span> <span class="o">==</span> <span class="s1">&#39;disjunctive&#39;</span><span class="p">:</span>
+            <span class="n">res</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">omax</span><span class="p">(</span><span class="n">Med</span><span class="p">,</span><span class="n">vecx</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">Debug</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">membership</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">res</span>    </div>
+
+        
+<span class="c1">#-----------------</span>
+
+<div class="viewcode-block" id="BpvSet">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BpvSet</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Root class. See the final scratch part</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Default presentation method for bipolar-valued set instances.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">reprString</span> <span class="o">=</span> <span class="s1">&#39;*------- bvset instance description ------*</span><span class="se">\n</span><span class="s1">&#39;</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Instance class      : </span><span class="si">%s</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Instance name       : </span><span class="si">%s</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;support dimension   : </span><span class="si">%s</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">support</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;seed                : </span><span class="si">%s</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">randomSeed</span><span class="p">)</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="k">pass</span>        
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Positive members    : </span><span class="si">%d</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Valuation domain    : [</span><span class="si">%.2f</span><span class="s1">;</span><span class="si">%.2f</span><span class="s1">]</span><span class="se">\n</span><span class="s1">&#39;</span>\
+                      <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">],</span><span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">])</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Determinateness (</span><span class="si">%%</span><span class="s1">) : </span><span class="si">%.2f</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">*</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;100.0&#39;</span><span class="p">))</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Attributes          : </span><span class="si">%s</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">reprString</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">fileName</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">ndigits</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+        <span class="k">if</span> <span class="n">fileName</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;emptyBpvSet&#39;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">support</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ndigits</span> <span class="o">=</span> <span class="n">ndigits</span>
+            <span class="n">precision</span> <span class="o">=</span> <span class="s1">&#39;0.&#39;</span> <span class="o">+</span> <span class="p">((</span><span class="n">ndigits</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="s1">&#39;0&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;1&#39;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;min&#39;</span><span class="p">:</span><span class="n">Decimal</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+                                    <span class="s1">&#39;med&#39;</span><span class="p">:</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+                                    <span class="s1">&#39;max&#39;</span><span class="p">:</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+                                    <span class="s1">&#39;precision&#39;</span><span class="p">:</span><span class="n">Decimal</span><span class="p">(</span><span class="n">precision</span><span class="p">)}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">fileNameExt</span> <span class="o">=</span> <span class="n">fileName</span><span class="o">+</span><span class="s1">&#39;.py&#39;</span>
+            <span class="n">argDict</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">fi</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fileNameExt</span><span class="p">,</span><span class="s1">&#39;r&#39;</span><span class="p">)</span>
+            <span class="n">fileText</span> <span class="o">=</span> <span class="n">fi</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+            <span class="n">fi</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="n">exec</span><span class="p">(</span><span class="nb">compile</span><span class="p">(</span><span class="n">fileText</span><span class="p">,</span> <span class="n">fileName</span><span class="p">,</span> <span class="s1">&#39;exec&#39;</span><span class="p">),</span> <span class="n">argDict</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">fileNameExt</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">support</span> <span class="o">=</span> <span class="n">argDict</span><span class="p">[</span><span class="s1">&#39;support&#39;</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ndigits</span> <span class="o">=</span> <span class="n">argDict</span><span class="p">[</span><span class="s1">&#39;ndigits&#39;</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span> <span class="o">=</span> <span class="n">argDict</span><span class="p">[</span><span class="s1">&#39;valuationDomain&#39;</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="n">argDict</span><span class="p">[</span><span class="s1">&#39;membership&#39;</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>
+
+<div class="viewcode-block" id="BpvSet.showMembershipCharacteristics">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.showMembershipCharacteristics">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">showMembershipCharacteristics</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ndigits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                                      <span class="n">Normalized</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">Sorted</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        When *Normalized*, the charactritic values are recoded into the [-1,1] range.</span>
+<span class="sd">        When *Sorted=True*, the elements are shown in decreasing order of the characteristic values.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">digraphsTools</span><span class="w"> </span><span class="kn">import</span> <span class="n">scoredTuplesSort</span>
+        <span class="k">if</span> <span class="n">Normalized</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+            <span class="n">cps</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+            <span class="n">cps</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+            <span class="n">membership</span> <span class="o">=</span> <span class="n">cps</span><span class="o">.</span><span class="n">membership</span>
+            <span class="n">valuationDomain</span> <span class="o">=</span> <span class="n">cps</span><span class="o">.</span><span class="n">valuationDomain</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">membership</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">membership</span>
+            <span class="n">valuationDomain</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">support</span>
+        <span class="k">if</span> <span class="n">ndigits</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">ndigits</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">ndigits</span><span class="p">:</span>
+            <span class="n">ndigits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ndigits</span>
+        <span class="n">formatString</span> <span class="o">=</span> <span class="s1">&#39;  </span><span class="si">%%</span><span class="s1">s:  </span><span class="si">%%</span><span class="s1">+ .</span><span class="si">%d</span><span class="s1">f&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">ndigits</span><span class="p">)</span>
+        <span class="n">characteristics</span> <span class="o">=</span> <span class="p">[(</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">],</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">items</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">Sorted</span><span class="p">:</span>
+            <span class="n">scoredTuplesSort</span><span class="p">(</span><span class="n">characteristics</span><span class="p">,</span><span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="c1">#print(characteristics)</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">characteristics</span><span class="p">:</span>
+            <span class="c1">#print(it)</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">it</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">formatString</span><span class="o">%</span> <span class="p">(</span><span class="n">items</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="s1">&#39;shortName&#39;</span><span class="p">],</span> <span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">])</span> <span class="p">)</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">formatString</span><span class="o">%</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">])</span> <span class="p">)</span>              
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Valuation domain: [</span><span class="si">%+.2f</span><span class="s1">;</span><span class="si">%+.2f</span><span class="s1">]&#39;</span> <span class="o">%</span> <span class="p">(</span>
+            <span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">],</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span> <span class="p">))</span>            </div>
+
+
+<div class="viewcode-block" id="BpvSet.showPositiveElements">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.showPositiveElements">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">showPositiveElements</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Prints the stricly positive members of the set.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">Sp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="n">InSite</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">cutLevel</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">])</span>
+        <span class="n">Sp</span><span class="o">.</span><span class="n">showMembershipCharacteristics</span><span class="p">()</span></div>
+
+<span class="c1">##        if Compute:</span>
+<span class="c1">##            cw = [x for x in Sp.support]</span>
+<span class="c1">##            return cw</span>
+        
+<div class="viewcode-block" id="BpvSet.recodeValuation">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.recodeValuation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">recodeValuation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">newMin</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">newMax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">ndigits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">Debug</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Specialization for recoding the valuation of a BpvSet membership chracteristics</span>
+<span class="sd">        By default the valuation domain is normalized to [-1;1]</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+        
+        <span class="c1"># saving old and new valuation domain</span>
+        <span class="n">oldMax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span>
+        <span class="n">oldMin</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">]</span>
+        <span class="n">oldMed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="n">oldAmplitude</span> <span class="o">=</span> <span class="n">oldMax</span> <span class="o">-</span> <span class="n">oldMin</span>
+        <span class="k">if</span> <span class="n">Debug</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">oldMin</span><span class="p">,</span> <span class="n">oldMed</span><span class="p">,</span> <span class="n">oldMax</span><span class="p">,</span> <span class="n">oldAmplitude</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ndigits</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ndigits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ndigits</span>
+            <span class="n">precision</span> <span class="o">=</span> <span class="s1">&#39;0.&#39;</span> <span class="o">+</span> <span class="p">((</span><span class="n">ndigits</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="s1">&#39;0&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;1&#39;</span>
+            <span class="c1">#precision = self.valuationDomain[&#39;precision&#39;]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">precision</span> <span class="o">=</span> <span class="s1">&#39;0.&#39;</span> <span class="o">+</span> <span class="p">((</span><span class="n">ndigits</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="s1">&#39;0&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;1&#39;</span>
+        <span class="n">formatString</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%%</span><span class="s1">2.</span><span class="si">%d</span><span class="s1">f&#39;</span> <span class="o">%</span> <span class="n">ndigits</span>
+        <span class="n">newMin</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">formatString</span> <span class="o">%</span> <span class="n">newMin</span><span class="p">)</span>
+        <span class="n">newMax</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">formatString</span> <span class="o">%</span> <span class="n">newMax</span><span class="p">)</span>
+        <span class="n">newMed</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">formatString</span> <span class="o">%</span> <span class="p">(</span> <span class="p">(</span><span class="n">newMax</span> <span class="o">+</span> <span class="n">newMin</span><span class="p">)</span><span class="o">/</span><span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;2.0&#39;</span><span class="p">)</span> <span class="p">))</span>
+        <span class="n">newAmplitude</span> <span class="o">=</span> <span class="n">newMax</span> <span class="o">-</span> <span class="n">newMin</span>
+        <span class="k">if</span> <span class="n">Debug</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">newMin</span><span class="p">,</span> <span class="n">newMed</span><span class="p">,</span> <span class="n">newMax</span><span class="p">,</span> <span class="n">newAmplitude</span><span class="p">)</span>
+        <span class="c1"># loop over all items</span>
+        <span class="c1">#print(&#39;Recoding the valuation of a BpvSet instance&#39;)</span>
+        <span class="n">oldMembership</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">membership</span>
+        <span class="n">newMembership</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="n">newMembership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">formatString</span> <span class="o">%</span> <span class="p">(</span>
+                <span class="n">newMin</span> <span class="o">+</span> <span class="p">((</span><span class="n">oldMembership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">-</span> <span class="n">oldMin</span><span class="p">)</span><span class="o">/</span><span class="n">oldAmplitude</span><span class="p">)</span> <span class="o">*</span> <span class="n">newAmplitude</span><span class="p">))</span>
+       <span class="c1"># update valuation domain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;min&#39;</span><span class="p">:</span><span class="n">newMin</span><span class="p">,</span>
+                                 <span class="s1">&#39;max&#39;</span><span class="p">:</span><span class="n">newMax</span><span class="p">,</span>
+                                 <span class="s1">&#39;med&#39;</span><span class="p">:</span><span class="n">newMed</span><span class="p">,</span>
+                                 <span class="s1">&#39;precision&#39;</span><span class="p">:</span><span class="n">Decimal</span><span class="p">(</span><span class="n">precision</span><span class="p">)}</span>
+        <span class="k">if</span> <span class="n">ndigits</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;hasIntegerValuation&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;hasIntegerValuation&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span> 
+        <span class="bp">self</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">newMembership</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BpvSet.computeDeterminateness">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.computeDeterminateness">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">computeDeterminateness</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">         Return the mean absolute characteristic value</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+        <span class="n">Med</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="n">Max</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span>
+        <span class="n">determinateness</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">support</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
+        <span class="n">membership</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">membership</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+                <span class="n">determinateness</span> <span class="o">+=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">determinateness</span> <span class="o">/</span> <span class="n">Decimal</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="o">*</span><span class="n">Max</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="BpvSet.computeCardinality">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.computeCardinality">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">computeCardinality</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the number of positively included elements</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">cardinality</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">Med</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">support</span>
+        <span class="n">membership</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">membership</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+            <span class="c1">#print(it)</span>
+            <span class="k">if</span> <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">Med</span><span class="p">:</span>
+                <span class="n">cardinality</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">cardinality</span></div>
+
+
+<div class="viewcode-block" id="BpvSet.save">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.save">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">fileName</span><span class="o">=</span><span class="s1">&#39;tempBpvSet&#39;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Permanent storage of a BpvSet instance</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;*--- Saving bpv-set in file: &lt;&#39;</span> <span class="o">+</span> <span class="n">fileName</span> <span class="o">+</span> <span class="s1">&#39;.py&gt; ---*&#39;</span><span class="p">)</span>
+        <span class="n">support</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">support</span>
+        <span class="n">membership</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">membership</span>
+        <span class="n">Min</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">]</span>
+        <span class="n">Med</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="n">Max</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span>
+        <span class="n">fileNameExt</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">fileName</span><span class="p">)</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="s1">&#39;.py&#39;</span><span class="p">)</span>
+        <span class="n">fo</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fileNameExt</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
+        <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;# Saved BpvSet instance</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;from collections import OrderedDict</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;from decimal import Decimal</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        
+        <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;support = OrderedDict([</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">support</span><span class="p">:</span>
+            <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;(</span><span class="se">\&#39;</span><span class="s1">&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;</span><span class="se">\&#39;</span><span class="s1">,</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">support</span><span class="p">[</span><span class="n">x</span><span class="p">])</span><span class="o">+</span><span class="s1">&#39;),</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;{</span><span class="se">\&#39;</span><span class="s1">name</span><span class="se">\&#39;</span><span class="s1">: </span><span class="se">\&#39;</span><span class="si">%s</span><span class="se">\&#39;</span><span class="s1">}),</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;])</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;valuationDomain = {</span><span class="se">\&#39;</span><span class="s1">min</span><span class="se">\&#39;</span><span class="s1">: Decimal(&quot;&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">Min</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;&quot;),</span><span class="se">\&#39;</span><span class="s1">med</span><span class="se">\&#39;</span><span class="s1">: Decimal(&quot;&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">Med</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;&quot;),</span><span class="se">\&#39;</span><span class="s1">max</span><span class="se">\&#39;</span><span class="s1">: Decimal(&quot;&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">Max</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;&quot;)}</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">ndigits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ndigits</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="n">ndigits</span> <span class="o">=</span> <span class="mi">4</span>
+        <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;ndigits = </span><span class="si">%d</span><span class="s1"> </span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">ndigits</span> <span class="p">)</span>
+        <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;membership = {</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">membership</span><span class="p">:</span>
+            <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\&#39;</span><span class="s1">&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;</span><span class="se">\&#39;</span><span class="s1">:&#39;</span><span class="p">)</span>
+            <span class="n">valueString</span> <span class="o">=</span> <span class="s1">&#39;Decimal(</span><span class="se">\&#39;</span><span class="si">%%</span><span class="s1">.</span><span class="si">%d</span><span class="s1">f</span><span class="se">\&#39;</span><span class="s1">),</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">ndigits</span><span class="p">)</span>
+            <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">valueString</span> <span class="o">%</span> <span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
+        <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span> <span class="s1">&#39;}</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">fo</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__and__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="o">/</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return self&amp;other</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="BpvSet.intersection">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.intersection">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">intersection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the set intersection of self and other</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">bipolarValuedSets</span><span class="w"> </span><span class="kn">import</span> <span class="n">BpvSet</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">digraphsTools</span><span class="w"> </span><span class="kn">import</span> <span class="n">bpmin</span>
+        <span class="n">newSelf</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">newSelf</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">newOther</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="n">newOther</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">inter</span> <span class="o">=</span> <span class="n">BpvSet</span><span class="p">()</span>
+        <span class="n">inter</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;and&#39;</span><span class="o">+</span><span class="n">other</span><span class="o">.</span><span class="n">name</span>
+        
+        <span class="c1"># union of the supports</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="c1">#print(it)</span>
+            <span class="k">if</span> <span class="n">it</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">inter</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+                <span class="n">inter</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="c1">#print(it)</span>
+            <span class="k">if</span> <span class="n">it</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">inter</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+                <span class="n">inter</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+        
+        <span class="n">membership</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">Min</span> <span class="o">=</span> <span class="n">inter</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">]</span>
+        <span class="n">Med</span> <span class="o">=</span> <span class="n">inter</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">inter</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">TernaryLogic</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">bpmin</span><span class="p">(</span><span class="n">Med</span><span class="p">,[</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span><span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span> <span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="p">)</span>                   
+            <span class="k">except</span><span class="p">:</span>
+                <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Min</span>
+        <span class="n">inter</span><span class="o">.</span><span class="n">ndigits</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">newSelf</span><span class="o">.</span><span class="n">ndigits</span><span class="p">,</span> <span class="n">newOther</span><span class="o">.</span><span class="n">ndigits</span><span class="p">)</span>
+        <span class="n">precision</span> <span class="o">=</span> <span class="s1">&#39;0.&#39;</span> <span class="o">+</span> <span class="p">((</span><span class="n">inter</span><span class="o">.</span><span class="n">ndigits</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="s1">&#39;0&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;1&#39;</span>
+        <span class="n">inter</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;precision&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">precision</span><span class="p">)</span>
+        <span class="n">inter</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="n">membership</span>
+        <span class="n">inter</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="n">inter</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>
+        <span class="n">inter</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">inter</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">inter</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__or__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="o">/</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;      Return self|other </span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="BpvSet.union">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.union">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">union</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the bipolar-valued set union of self and other</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">bipolarValuedSets</span><span class="w"> </span><span class="kn">import</span> <span class="n">BpvSet</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">digraphsTools</span><span class="w"> </span><span class="kn">import</span> <span class="n">bpmax</span>
+        <span class="n">newSelf</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">newSelf</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">newOther</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="n">newOther</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">union</span> <span class="o">=</span> <span class="n">BpvSet</span><span class="p">()</span>
+        <span class="n">union</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;or&#39;</span><span class="o">+</span><span class="n">other</span><span class="o">.</span><span class="n">name</span>
+
+        <span class="c1"># union of the supports</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="c1">#print(it)</span>
+            <span class="k">if</span> <span class="n">it</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">union</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+                <span class="n">union</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="c1">#print(it)</span>
+            <span class="k">if</span> <span class="n">it</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">union</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+                <span class="n">union</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+
+        <span class="n">membership</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">Max</span> <span class="o">=</span> <span class="n">union</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span>
+        <span class="n">Med</span> <span class="o">=</span> <span class="n">union</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">union</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">TernaryLogic</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">bpmax</span><span class="p">(</span><span class="n">Med</span><span class="p">,[</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span><span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span> <span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="p">)</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+                <span class="k">except</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+        <span class="n">union</span><span class="o">.</span><span class="n">ndigits</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">newSelf</span><span class="o">.</span><span class="n">ndigits</span><span class="p">,</span> <span class="n">newOther</span><span class="o">.</span><span class="n">ndigits</span><span class="p">)</span>
+        <span class="n">precision</span> <span class="o">=</span> <span class="s1">&#39;0.&#39;</span> <span class="o">+</span> <span class="p">((</span><span class="n">union</span><span class="o">.</span><span class="n">ndigits</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="s1">&#39;0&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;1&#39;</span>
+        <span class="n">union</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;precision&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">precision</span><span class="p">)</span>
+        <span class="n">union</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="n">membership</span>
+        <span class="n">union</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="n">union</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>
+        <span class="n">union</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">union</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">union</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">it</span><span class="p">,</span><span class="o">/</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        x.__contains__(y) &lt;==&gt; y in x</span>
+<span class="sd">        x is the identifier</span>
+<span class="sd">        of a potential element</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">it</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+<div class="viewcode-block" id="BpvSet.isSharper">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.isSharper">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isSharper</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="n">Comments</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Returns the Bolean value of the test</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+        <span class="n">newSelf</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">newSelf</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">newOther</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="n">newOther</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        
+        <span class="n">Med</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">it</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+                <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+                <span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Med</span>
+
+        <span class="n">IsSharper</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">Comments</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="n">it</span><span class="p">,</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span><span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">])</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">])</span> <span class="ow">and</span> \
+                   <span class="p">(</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">Med</span><span class="p">):</span>
+                <span class="n">IsSharper</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">break</span>
+            <span class="k">elif</span> <span class="p">(</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">])</span> <span class="ow">and</span> \
+                   <span class="p">(</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">Med</span><span class="p">):</span>
+                <span class="n">IsSharper</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">break</span>
+                
+        <span class="k">return</span> <span class="n">IsSharper</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="o">/</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        returns True or False</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+<span class="c1">##        ns = len(self.support)</span>
+<span class="c1">##        no = len(other.support)</span>
+<span class="c1">##        if ns != no:</span>
+<span class="c1">##            return False</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">!=</span> <span class="n">other</span><span class="o">.</span><span class="n">cardinality</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">prec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;precision&#39;</span><span class="p">]</span>
+        <span class="n">selfx</span> <span class="o">=</span> <span class="nb">set</span><span class="p">([</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">support</span><span class="p">])</span>
+        <span class="n">otherx</span> <span class="o">=</span> <span class="nb">set</span><span class="p">([</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">other</span><span class="o">.</span><span class="n">support</span><span class="p">])</span>
+        <span class="n">union</span> <span class="o">=</span> <span class="n">selfx</span> <span class="o">|</span> <span class="n">otherx</span>
+        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">union</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">selfValx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">]</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">otherValx</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">x</span><span class="p">]</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            
+            <span class="n">diffx</span> <span class="o">=</span> <span class="p">(</span><span class="n">selfValx</span> <span class="o">-</span> <span class="n">otherValx</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">diffx</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">prec</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="kc">True</span>  
+
+<div class="viewcode-block" id="BpvSet.isSubset">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.isSubset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isSubset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="o">/</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the bipolar-valued credibility that self is a bpv-subset of other</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+        <span class="n">newSelf</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">newSelf</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">newOther</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="n">newOther</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">Min</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">]</span>
+        <span class="n">Max</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">Max</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="c1">#print(it)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">resit</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span> <span class="nb">min</span><span class="p">(</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span><span class="o">-</span><span class="p">(</span><span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]))</span> <span class="p">)</span>
+                <span class="c1">#print(res,newSelf.membership[it],newOther.membership[it],resit)</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Min</span>
+                <span class="n">resit</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span> <span class="nb">min</span><span class="p">(</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span><span class="o">-</span><span class="p">(</span><span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]))</span> <span class="p">)</span>
+                <span class="c1">#print(res,newSelf.membership[it],newOther.membership[it],resit)</span>
+            <span class="k">if</span> <span class="n">resit</span> <span class="o">&lt;</span> <span class="n">res</span><span class="p">:</span>
+                <span class="n">res</span> <span class="o">=</span> <span class="n">resit</span>
+        <span class="k">return</span> <span class="n">res</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="o">/</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return difference self - other</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="BpvSet.difference">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.difference">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">difference</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the set difference between self and other</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">bipolarValuedSets</span><span class="w"> </span><span class="kn">import</span> <span class="n">BpvSet</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">digraphsTools</span><span class="w"> </span><span class="kn">import</span> <span class="n">bpmin</span>
+        <span class="n">newSelf</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">newSelf</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">newOther</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="n">newOther</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">diff</span> <span class="o">=</span> <span class="n">BpvSet</span><span class="p">()</span>
+        <span class="n">diff</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;-&#39;</span><span class="o">+</span><span class="n">other</span><span class="o">.</span><span class="n">name</span>
+
+        <span class="c1"># union of the supports</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="c1">#print(it)</span>
+            <span class="k">if</span> <span class="n">it</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">diff</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+                <span class="n">diff</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="c1">#print(it)</span>
+            <span class="k">if</span> <span class="n">it</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">diff</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+                <span class="n">diff</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+
+        <span class="n">membership</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">Min</span> <span class="o">=</span> <span class="n">diff</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">]</span>
+        <span class="n">Med</span> <span class="o">=</span> <span class="n">diff</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="n">Max</span> <span class="o">=</span> <span class="n">diff</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">diff</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">TernrayLogic</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">bpmin</span><span class="p">(</span><span class="n">Med</span><span class="p">,[</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span><span class="o">-</span><span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span> <span class="o">-</span><span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="p">)</span>
+                    
+            <span class="k">except</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+                <span class="k">except</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Min</span>
+        <span class="n">diff</span><span class="o">.</span><span class="n">ndigits</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">newSelf</span><span class="o">.</span><span class="n">ndigits</span><span class="p">,</span> <span class="n">newOther</span><span class="o">.</span><span class="n">ndigits</span><span class="p">)</span>
+        <span class="n">precision</span> <span class="o">=</span> <span class="s1">&#39;0.&#39;</span> <span class="o">+</span> <span class="p">((</span><span class="n">diff</span><span class="o">.</span><span class="n">ndigits</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="s1">&#39;0&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;1&#39;</span>
+        <span class="n">diff</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;precision&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">precision</span><span class="p">)</span>
+        <span class="n">diff</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="n">membership</span>
+        <span class="n">diff</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="n">diff</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>
+        <span class="n">diff</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">diff</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">diff</span></div>
+
+
+<div class="viewcode-block" id="BpvSet.xor">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.xor">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">xor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Returns X^Y = (X-Y)|(Y-X) or (X|Y)-(X&amp;Y)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="n">TernaryLogic</span><span class="p">))</span><span class="o">.</span><span class="n">union</span><span class="p">(</span>
+                <span class="n">other</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="n">TernaryLogic</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="BpvSet.ovee">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.ovee">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ovee</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="o">/</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Returns the disjunctive fusion of self and other</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">bipolarValuedSets</span><span class="w"> </span><span class="kn">import</span> <span class="n">BpvSet</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">digraphsTools</span><span class="w"> </span><span class="kn">import</span> <span class="n">bpmax</span><span class="p">,</span> <span class="n">bpmin</span>
+        <span class="n">newSelf</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">newSelf</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">newOther</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="n">newOther</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">fusion</span> <span class="o">=</span> <span class="n">BpvSet</span><span class="p">()</span>
+        <span class="n">fusion</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;Oplus&#39;</span><span class="o">+</span><span class="n">other</span><span class="o">.</span><span class="n">name</span>
+
+        <span class="c1"># union of the supports</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">it</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fusion</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+                <span class="n">fusion</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+<span class="c1">##                if Debug:</span>
+<span class="c1">##                    print(it,&#39;added&#39;)</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">it</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fusion</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+                <span class="n">fusion</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+<span class="c1">##                if Debug:</span>
+<span class="c1">##                    print(it,&#39;added&#39;)</span>
+
+        <span class="n">membership</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">Min</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">]</span>
+        <span class="n">Med</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="n">Max</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span>
+
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">fusion</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">Med</span> <span class="ow">and</span> <span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">Med</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">bpmax</span><span class="p">(</span><span class="n">Med</span><span class="p">,[</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span><span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]])</span>
+                <span class="k">elif</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">Med</span> <span class="ow">and</span> <span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">Med</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">bpmin</span><span class="p">(</span><span class="n">Med</span><span class="p">,[</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span><span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Med</span>                  
+            <span class="k">except</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+                <span class="k">except</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Min</span>
+
+        <span class="n">fusion</span><span class="o">.</span><span class="n">ndigits</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">newSelf</span><span class="o">.</span><span class="n">ndigits</span><span class="p">,</span> <span class="n">newOther</span><span class="o">.</span><span class="n">ndigits</span><span class="p">)</span>
+        <span class="n">precision</span> <span class="o">=</span> <span class="s1">&#39;0.&#39;</span> <span class="o">+</span> <span class="p">((</span><span class="n">fusion</span><span class="o">.</span><span class="n">ndigits</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="s1">&#39;0&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;1&#39;</span>
+        <span class="n">fusion</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;precision&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">precision</span><span class="p">)</span>
+        <span class="n">fusion</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="n">membership</span>
+        <span class="n">fusion</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>
+        <span class="n">fusion</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">fusion</span></div>
+
+
+<div class="viewcode-block" id="BpvSet.owedge">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.owedge">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">owedge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="o">/</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Returns the weak conjunctive fusion of self and other</span>
+<span class="sd">        by ignoring the indeterminate terms</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">bipolarValuedSets</span><span class="w"> </span><span class="kn">import</span> <span class="n">BpvSet</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">digraphsTools</span><span class="w"> </span><span class="kn">import</span> <span class="n">bpmax</span><span class="p">,</span> <span class="n">bpmin</span>
+        <span class="n">newSelf</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">newSelf</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">newOther</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="n">newOther</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">()</span>
+        <span class="n">fusion</span> <span class="o">=</span> <span class="n">BpvSet</span><span class="p">()</span>
+        <span class="n">fusion</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;Oplus&#39;</span><span class="o">+</span><span class="n">other</span><span class="o">.</span><span class="n">name</span>
+
+        <span class="c1"># union of the supports</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="c1">#print(it)</span>
+            <span class="k">if</span> <span class="n">it</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fusion</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+                <span class="n">fusion</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="c1">#print(it)</span>
+            <span class="k">if</span> <span class="n">it</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fusion</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+                <span class="n">fusion</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newOther</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+
+        <span class="n">membership</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">Min</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">]</span>
+        <span class="n">Med</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="n">Max</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">fusion</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">Med</span> <span class="ow">and</span> <span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">Med</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">bpmax</span><span class="p">(</span><span class="n">Med</span><span class="p">,[</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span><span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]])</span>
+                <span class="k">elif</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">Med</span> <span class="ow">and</span> <span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">Med</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">bpmin</span><span class="p">(</span><span class="n">Med</span><span class="p">,[</span><span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">],</span><span class="n">newOther</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]])</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Med</span>                  
+            <span class="k">except</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">newSelf</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+                <span class="k">except</span><span class="p">:</span>
+                    <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Min</span>
+        <span class="n">fusion</span><span class="o">.</span><span class="n">ndigits</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">newSelf</span><span class="o">.</span><span class="n">ndigits</span><span class="p">,</span> <span class="n">newOther</span><span class="o">.</span><span class="n">ndigits</span><span class="p">)</span>
+        <span class="n">precision</span> <span class="o">=</span> <span class="s1">&#39;0.&#39;</span> <span class="o">+</span> <span class="p">((</span><span class="n">fusion</span><span class="o">.</span><span class="n">ndigits</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="s1">&#39;0&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;1&#39;</span>
+        <span class="n">fusion</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;precision&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">precision</span><span class="p">)</span>
+        <span class="n">fusion</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="n">membership</span>
+        <span class="n">fusion</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>
+        <span class="n">fusion</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">fusion</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__neg__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">/</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return -self</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dual</span><span class="p">()</span>
+
+<div class="viewcode-block" id="BpvSet.dual">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.dual">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dual</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">/</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the complement or dual of self wrt self.support</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">bipolarValuedSets</span><span class="w"> </span><span class="kn">import</span> <span class="n">BpvSet</span>
+        <span class="c1">#newSelf = deepcopy(self)</span>
+        <span class="c1">#newSelf.recodeValuation()</span>
+        <span class="n">comp</span> <span class="o">=</span> <span class="n">BpvSet</span><span class="p">()</span>
+        <span class="n">comp</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;comp&#39;</span>
+        <span class="n">comp</span><span class="o">.</span><span class="n">support</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">support</span>
+        <span class="n">comp</span><span class="o">.</span><span class="n">valuationDomain</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span>
+        <span class="n">membership</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">comp</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+        <span class="n">comp</span><span class="o">.</span><span class="n">ndigits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ndigits</span>
+        <span class="n">comp</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="n">membership</span>
+        <span class="n">comp</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="n">comp</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>
+        <span class="n">comp</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">comp</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">comp</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__xor__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return symmetric difference self^other</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span> <span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="n">TernaryLogic</span> <span class="p">)</span> <span class="p">)</span><span class="o">.</span><span class="n">union</span><span class="p">(</span>
+                              <span class="p">(</span> <span class="n">other</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span> <span class="bp">self</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="n">TernaryLogic</span> <span class="p">)</span> <span class="p">)</span> <span class="p">)</span>
+
+<div class="viewcode-block" id="BpvSet.update">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.update">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the union of X and Y</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="n">TernaryLogic</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BpvSet.strip">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.strip">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">strip</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">cutLevel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">Strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">InSite</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Strip the support at *cutLevel*.</span>
+<span class="sd">        If None, *cutLevel* is set to the valuation minimum and *Strict* is forced to True.</span>
+<span class="sd">        If Strict is True, cutLevel is stripped !</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">cutLevel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">cutLevel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">]</span>
+            <span class="n">Strict</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="n">BpvSet</span><span class="p">()</span>
+        <span class="n">new</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">new</span><span class="o">.</span><span class="n">valuationDomain</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span>
+        <span class="n">support</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">support</span>
+        <span class="n">membership</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">membership</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">support</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">Strict</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">cutLevel</span><span class="p">:</span>
+                    <span class="n">new</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+                    <span class="n">new</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">cutLevel</span><span class="p">:</span>
+                    <span class="n">new</span><span class="o">.</span><span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">support</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+                    <span class="n">new</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span>
+        <span class="n">new</span><span class="o">.</span><span class="n">ndigits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ndigits</span>
+        <span class="k">if</span> <span class="n">InSite</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">support</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">support</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">membership</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>
+            <span class="k">return</span> <span class="bp">self</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">new</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+            <span class="n">new</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">new</span></div>
+
+                
+<div class="viewcode-block" id="BpvSet.polarise">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.polarise">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">polarise</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">cutLevel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">Strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">MinimalValues</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">InSite</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Polarize self at cutLevel. If None, cutLevel is 0.0.</span>
+<span class="sd">        If Strict is True, all valuations &gt; cutLevel are set to +1.0 and</span>
+<span class="sd">        all valuations &lt; -cutLevel are set to -1.0.</span>
+<span class="sd">        All valuation in the range [cutLevel;-cutLevel] are set to 0.0 !</span>
+<span class="sd">        If cutLevel = 0.0, the polarisation is always strict ! </span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">cutLevel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">cutLevel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+            <span class="n">Strict</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="n">BpvSet</span><span class="p">()</span>
+        <span class="n">new</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">new</span><span class="o">.</span><span class="n">valuationDomain</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span>
+        <span class="k">if</span> <span class="n">MinimalValues</span><span class="p">:</span>
+            <span class="n">Min</span> <span class="o">=</span> <span class="o">-</span><span class="n">new</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;precision&#39;</span><span class="p">]</span>
+            <span class="n">Med</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+            <span class="n">Max</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;precision&#39;</span><span class="p">]</span>
+            <span class="n">new</span><span class="o">.</span><span class="n">support</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">support</span>
+            <span class="n">membership</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">membership</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">Min</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">]</span>
+            <span class="n">Med</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+            <span class="n">Max</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span>
+            <span class="n">new</span><span class="o">.</span><span class="n">support</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">support</span>
+            <span class="n">membership</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">membership</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">new</span><span class="o">.</span><span class="n">support</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">Strict</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">cutLevel</span><span class="p">:</span>
+                    <span class="n">new</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Max</span>
+                <span class="k">elif</span> <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">cutLevel</span><span class="p">:</span>
+                    <span class="n">new</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Min</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">new</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Med</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">cutLevel</span><span class="p">:</span>
+                    <span class="n">new</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Max</span>
+                <span class="k">elif</span> <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="n">cutLevel</span><span class="p">:</span>
+                    <span class="n">new</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Min</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">new</span><span class="o">.</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Med</span>
+        <span class="n">new</span><span class="o">.</span><span class="n">ndigits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ndigits</span>
+        <span class="k">if</span> <span class="n">InSite</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">membership</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>
+            <span class="k">return</span> <span class="bp">self</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">new</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">computeCardinality</span><span class="p">()</span>
+            <span class="n">new</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">new</span></div>
+</div>
+
+                    
+<span class="c1">#-----------------                                        </span>
+
+<div class="viewcode-block" id="RandomBpvSet">
+<a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.RandomBpvSet">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RandomBpvSet</span><span class="p">(</span><span class="n">BpvSet</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    *indeterminateness* parameter (in float % [0.0,1.0], default=0.1)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">numberOfElements</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                 <span class="n">elementNamePrefix</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span>
+                 <span class="n">indeterminateness</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+                 <span class="n">valuationRange</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span>
+                 <span class="n">ndigits</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+                 <span class="c1">#precision = &#39;0.0001&#39;,</span>
+                 <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">Debug</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="c1"># store arguments</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">numberOfElements</span> 
+        <span class="bp">self</span><span class="o">.</span><span class="n">elementNamePrefix</span> <span class="o">=</span> <span class="s1">&#39;elementNamePrefix&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">randomSeed</span> <span class="o">=</span> <span class="n">seed</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ndigits</span> <span class="o">=</span> <span class="n">ndigits</span>
+        <span class="c1"># set random seed (none by default)</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+        <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="c1"># setting object name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;randomBpvSet&#39;</span>
+        <span class="c1"># generate random items</span>
+        <span class="n">nd</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">numberOfElements</span><span class="p">))</span>
+        <span class="n">support</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">numberOfElements</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">elementKey</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;</span><span class="si">%s%%</span><span class="s1">0</span><span class="si">%d</span><span class="s1">d&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">elementNamePrefix</span><span class="p">,</span><span class="n">nd</span><span class="p">))</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">)</span>
+            <span class="n">support</span><span class="p">[</span><span class="n">elementKey</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;shortName&#39;</span><span class="p">:</span><span class="n">elementKey</span><span class="p">,</span>
+                              <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;potential element #</span><span class="si">%d</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">i</span><span class="p">,</span>
+                              <span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;RandomBpvset() generated.&#39;</span> <span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">support</span> <span class="o">=</span> <span class="n">support</span>
+        <span class="c1"># setting valuation domain</span>
+        <span class="n">precision</span> <span class="o">=</span> <span class="s1">&#39;0.&#39;</span> <span class="o">+</span> <span class="p">((</span><span class="n">ndigits</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="s1">&#39;0&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;1&#39;</span>
+        <span class="n">valuationDomain</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;min&#39;</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">valuationRange</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span>
+                           <span class="s1">&#39;med&#39;</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+                           <span class="s1">&#39;max&#39;</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">valuationRange</span><span class="p">[</span><span class="mi">1</span><span class="p">])),</span>
+                           <span class="s1">&#39;precision&#39;</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">precision</span><span class="p">)}</span>
+        <span class="n">Max</span> <span class="o">=</span> <span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span>
+        <span class="n">Med</span> <span class="o">=</span> <span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="n">Min</span> <span class="o">=</span> <span class="n">valuationDomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">valuationDomain</span> <span class="o">=</span> <span class="n">valuationDomain</span>
+        <span class="c1"># setting characetistc values</span>
+        <span class="n">membership</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="n">formatString</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%%</span><span class="s1">.</span><span class="si">%d</span><span class="s1">f&#39;</span> <span class="o">%</span> <span class="n">ndigits</span>
+        <span class="c1">#print(formatString)</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">support</span><span class="p">:</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">*</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.0</span> 
+            <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">formatString</span> <span class="o">%</span> <span class="n">u</span><span class="p">)</span> <span class="o">*</span> <span class="n">Max</span>
+            <span class="k">if</span> <span class="n">Debug</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">it</span><span class="p">,</span><span class="n">u</span><span class="p">,</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">u</span> <span class="o">&gt;</span> <span class="o">-</span><span class="n">indeterminateness</span> <span class="ow">and</span> <span class="n">u</span> <span class="o">&lt;</span> <span class="n">indeterminateness</span><span class="p">:</span>
+                <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">=</span> <span class="n">Med</span>
+                <span class="k">if</span> <span class="n">Debug</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="n">it</span><span class="p">,</span><span class="n">u</span><span class="p">,</span><span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">membership</span> <span class="o">=</span> <span class="n">membership</span>
+        <span class="c1"># setting bpvSet dimension</span>
+        <span class="n">cardinality</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">determinateness</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">support</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">membership</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">Med</span><span class="p">:</span>
+                <span class="n">cardinality</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cardinality</span> <span class="o">=</span> <span class="n">cardinality</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">determinateness</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">()</span>       </div>
+
+        
+<span class="c1">#############################################</span>
+<span class="c1"># scratch space for testing ongoing developments</span>
+<span class="c1">#----------test the module ----------------</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;*****************************************************&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;* bipolarValuedSets.py module                       *&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;* $Revision: Python3.13$                            *&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;* Copyright (C) 2025 Raymond Bisdorff               *&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;* The module comes with ABSOLUTELY NO WARRANTY      *&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;* to the extent permitted by the applicable law.    *&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;* This is free software, and you are welcome to     *&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;* redistribute it if it remains free software.      *&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;*****************************************************&#39;</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;*-------- Testing classes and methods -------&#39;</span><span class="p">)</span>
+
+    <span class="n">X</span> <span class="o">=</span> <span class="n">RandomBpvSet</span><span class="p">(</span><span class="n">numberOfElements</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">elementNamePrefix</span><span class="o">=</span><span class="s1">&#39;s&#39;</span><span class="p">,</span>
+                      <span class="n">indeterminateness</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+                      <span class="n">valuationRange</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="n">ndigits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+                      <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                      <span class="n">Debug</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    
+    <span class="c1">#X.showMembershipCharacteristics(Normalized=False)</span>
+    <span class="n">X</span><span class="o">.</span><span class="n">showMembershipCharacteristics</span><span class="p">(</span><span class="n">Sorted</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">RandomBpvSet</span><span class="p">(</span><span class="n">numberOfElements</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">elementNamePrefix</span><span class="o">=</span><span class="s1">&#39;s&#39;</span><span class="p">,</span>
+                      <span class="n">indeterminateness</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+                      <span class="n">valuationRange</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span>
+                      <span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">ndigits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+                      <span class="n">Debug</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    
+    <span class="c1">#Y.showMembershipCharacteristics(Normalized=False)</span>
+    <span class="n">Y</span><span class="o">.</span><span class="n">showMembershipCharacteristics</span><span class="p">(</span><span class="n">Sorted</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">bipolarValuedSets</span><span class="w"> </span><span class="kn">import</span> <span class="n">averageEpistemicFusion</span>
+    <span class="n">mu</span> <span class="o">=</span> <span class="n">averageEpistemicFusion</span><span class="p">([</span><span class="n">X</span><span class="p">,</span><span class="n">Y</span><span class="p">])</span>
+    <span class="n">mu</span><span class="o">.</span><span class="n">showMembershipCharacteristics</span><span class="p">(</span><span class="n">Sorted</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    
+<span class="c1">##    D = Y - X</span>
+<span class="c1">##    D.showMembershipCharacteristics(Sorted=False)</span>
+<span class="c1">##    E = D.strip(InSite=False)</span>
+<span class="c1">##    E.showMembershipCharacteristics(Sorted=True)</span>
+<span class="c1">##    D.strip()</span>
+<span class="c1">##    D.showMembershipCharacteristics(Sorted=False)</span>
+<span class="c1">##    </span>
+<span class="c1">##    Op = X.ovee(Y)</span>
+<span class="c1">##    Op.showMembershipCharacteristics(Sorted=False)</span>
+<span class="c1">##    Om = X.owedge(Y)</span>
+<span class="c1">##    Om.showMembershipCharacteristics(Sorted=False)</span>
+<span class="c1">##    M = RandomBpvSet(indeterminateness=1.0,elementNamePrefix=&#39;s&#39;)</span>
+<span class="c1">##    Oxmp = X.ovee(M)</span>
+<span class="c1">##    Oxmp.showMembershipCharacteristics(Sorted=False)</span>
+<span class="c1">##    Oxmm = X.owedge(M)</span>
+<span class="c1">##    Oxmm.showMembershipCharacteristics(Sorted=False)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">bipolarValuedSets</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomBpvSet</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">RandomBpvSet</span><span class="p">(</span><span class="n">numberOfElements</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">elementNamePrefix</span><span class="o">=</span><span class="s1">&#39;s&#39;</span><span class="p">,</span>
+        <span class="n">indeterminateness</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span><span class="n">valuationRange</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span><span class="n">ndigits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">X</span><span class="o">.</span><span class="n">showMembershipCharacteristics</span><span class="p">(</span><span class="n">Sorted</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">RandomBpvSet</span><span class="p">(</span><span class="n">numberOfElements</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">elementNamePrefix</span><span class="o">=</span><span class="s1">&#39;s&#39;</span><span class="p">,</span>
+       <span class="n">indeterminateness</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span><span class="n">valuationRange</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span><span class="n">ndigits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">Y</span><span class="o">.</span><span class="n">showMembershipCharacteristics</span><span class="p">(</span><span class="n">Sorted</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">I</span> <span class="o">=</span> <span class="n">RandomBpvSet</span><span class="p">(</span><span class="n">numberOfElements</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">elementNamePrefix</span><span class="o">=</span><span class="s1">&#39;s&#39;</span><span class="p">,</span>
+                     <span class="n">ndigits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="n">indeterminateness</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">I</span><span class="o">.</span><span class="n">showMembershipCharacteristics</span><span class="p">(</span><span class="n">Sorted</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">X</span><span class="o">-</span><span class="n">Y</span><span class="p">)</span><span class="o">.</span><span class="n">showMembershipCharacteristics</span><span class="p">(</span><span class="n">Sorted</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">Y</span><span class="o">-</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">showMembershipCharacteristics</span><span class="p">(</span><span class="n">Sorted</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">Y</span><span class="o">^</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">showMembershipCharacteristics</span><span class="p">(</span><span class="n">Sorted</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2012-2026, Raymond Bisdorff.
+      <span class="lastupdated">Last updated on Dec 21, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

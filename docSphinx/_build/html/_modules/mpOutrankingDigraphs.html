@@ -1,0 +1,602 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mpOutrankingDigraphs &mdash; Digraph3 3.15.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a2d971ba"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=15d7cbb8"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Digraph3
+              <img src="../_static/htmlLogo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">1. Digraph3 Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../techDoc.html">2. Technical Reference of the Digraph3 modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pearls.html">3. Pearls of bipolar-valued epistemic logic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../adtLectures.html">4. Algorithmic Decision Theory Lectures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compStatLectures.html">5. Computational Statistics Lectures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../digraph3Archives.html">6. Digraph3 Archives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../errataList.html">7. Digraph3 Book Errata List</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Digraph3</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Module code</a></li>
+      <li class="breadcrumb-item active">mpOutrankingDigraphs</li>
+
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for mpOutrankingDigraphs</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">Digraph3 collection of python3 modules for Algorithmic Decision Theory applications.</span>
+
+<span class="sd">New Python3.12+ compatible multiprocessing implementation of bipolar-valued outranking digraphs for Linux and MacOS. The potentially unsafe default *fork* multiprocessing start-method may be either set to &#39;spawn&#39; (default) or to &#39;forkserver&#39;. </span>
+<span class="sd">Copyright (C) 2023-2026  Raymond Bisdorff</span>
+
+<span class="sd">    This program is free software; you can redistribute it and/or modify</span>
+<span class="sd">    it under the terms of the GNU General Public License as published by</span>
+<span class="sd">    the Free Software Foundation; either version 3 of the License, or</span>
+<span class="sd">    (at your option) any later version.</span>
+
+<span class="sd">    This program is distributed in the hope that it will be useful,</span>
+<span class="sd">    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="sd">    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="sd">    GNU General Public License for more details.</span>
+
+<span class="sd">    You should have received a copy of the GNU General Public License along</span>
+<span class="sd">    with this program; if not, write to the Free Software Foundation, Inc.,</span>
+<span class="sd">    51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.</span>
+
+<span class="sd">&quot;&quot;&quot;</span>
+
+
+<span class="n">__version__</span> <span class="o">=</span> <span class="s2">&quot;Revision: Py3.13.13&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">digraphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">qtilingIndexList</span>
+
+<span class="c1">##def worker_func2(args,Debug=False):</span>
+<span class="c1">##    #in variables</span>
+<span class="c1">##    splitIndex = args[0]</span>
+<span class="c1">##    if Debug:</span>
+<span class="c1">##        print(&#39;splitIndex&#39;, splitIndex)</span>
+<span class="c1">##    oldrelation = args[1][0]</span>
+<span class="c1">##    oldMax = args[1][1]</span>
+<span class="c1">##    oldMed = args[1][2]</span>
+<span class="c1">##    oldMin = args[1][3]</span>
+<span class="c1">##    #oldPrecision = argd[5]</span>
+<span class="c1">##    oldAmplitude = oldMax - oldMin</span>
+<span class="c1">##    if Debug:</span>
+<span class="c1">##        print(oldMin, oldMed, oldMax, oldAmplitude)</span>
+<span class="c1">##    newMax = args[1][4]</span>
+<span class="c1">##    newMed = args[1][5]</span>
+<span class="c1">##    newMin = args[1][6]</span>
+<span class="c1">##    #newPrecision = args[9]</span>
+<span class="c1">##    newAmplitude = newMax - newMin</span>
+<span class="c1">##    if Debug:</span>
+<span class="c1">##        print(newMin, newMed, newMax, newAmplitude)</span>
+<span class="c1">##        #print(&#39;old and new precison&#39;, oldPrecision, newPrecision) </span>
+<span class="c1">##    </span>
+<span class="c1">##    actionsList = args[1][7]</span>
+<span class="c1">##    formatString = args[1][8]</span>
+<span class="c1">##    Comments = args[2]</span>
+<span class="c1">##    if Comments:</span>
+<span class="c1">##        print(&#39;starting splitIndex&#39;, splitIndex)</span>
+<span class="c1">##    newrelation = {}</span>
+<span class="c1">##    for i in range(splitIndex[0],splitIndex[1]):</span>
+<span class="c1">##        x = actionsList[i]</span>
+<span class="c1">##        #for x in actions:</span>
+<span class="c1">##        newrelation[x] = {}</span>
+<span class="c1">##        nrx = newrelation[x]</span>
+<span class="c1">##        orx = oldrelation[x]</span>
+<span class="c1">##        for y in actionsList:</span>
+<span class="c1">##            if orx[y] == oldMax:</span>
+<span class="c1">##                nrx[y] = newMax</span>
+<span class="c1">##            elif orx[y] == oldMin:</span>
+<span class="c1">##                nrx[y] = newMin</span>
+<span class="c1">##            elif orx[y] == oldMed:</span>
+<span class="c1">##                nrx[y] = newMed</span>
+<span class="c1">##            else:</span>
+<span class="c1">##                newValue = newMin + ((orx[y] - oldMin)/oldAmplitude)*newAmplitude</span>
+<span class="c1">##                nrx[y] = Decimal(formatString % newValue)</span>
+<span class="c1">##                #nrx[y] = newMin + ((orx[y] - oldMin)/oldAmplitude)*newAmplitude</span>
+<span class="c1">##                if Debug:</span>
+<span class="c1">##                    print(x,y,orx[y],nrx[y])</span>
+<span class="c1">##</span>
+<span class="c1">##    return newrelation</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">worker_func1</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
+    <span class="c1"># computing the genuine bipolar-valued outranking situations</span>
+    <span class="c1"># with considerable performance differences counts between</span>
+    <span class="c1"># the given *actionKey* performance record and the complete set of</span>
+    <span class="c1"># performance records</span>
+    <span class="c1"># in: args=(actionKey,perfTab);</span>
+    <span class="c1"># out: relation, considerableDiffs</span>
+
+    <span class="c1"># in variables</span>
+    <span class="n">splitIndex</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">perfTab</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">actions</span> <span class="o">=</span> <span class="n">perfTab</span><span class="o">.</span><span class="n">actions</span>
+    <span class="n">actionsList</span> <span class="o">=</span> <span class="p">[</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">actions</span><span class="p">]</span>
+    <span class="n">criteria</span> <span class="o">=</span> <span class="n">perfTab</span><span class="o">.</span><span class="n">criteria</span>
+    <span class="n">evaluation</span> <span class="o">=</span> <span class="n">perfTab</span><span class="o">.</span><span class="n">evaluation</span>
+    <span class="n">NA</span> <span class="o">=</span> <span class="n">perfTab</span><span class="o">.</span><span class="n">NA</span>
+    <span class="n">Comments</span><span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    
+    <span class="c1"># init the variables to be returned</span>
+    <span class="k">if</span> <span class="n">Comments</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;starting splitIndex:&#39;</span><span class="p">,</span><span class="n">splitIndex</span><span class="p">)</span>
+    <span class="n">relation</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">considerableDiffs</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">splitIndex</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">splitIndex</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">actionsList</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">actions</span><span class="p">:</span>
+            <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">y</span> <span class="p">:</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">)})</span>
+            <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">y</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;positive&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;negative&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">}})</span>
+        <span class="n">sumWeights</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">criteria</span><span class="p">:</span>
+            <span class="n">sumWeights</span> <span class="o">+=</span> <span class="n">criteria</span><span class="p">[</span><span class="n">g</span><span class="p">][</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">ind</span> <span class="o">=</span> <span class="n">criteria</span><span class="p">[</span><span class="n">g</span><span class="p">][</span><span class="s1">&#39;thresholds&#39;</span><span class="p">][</span><span class="s1">&#39;ind&#39;</span><span class="p">]</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="n">ind</span> <span class="o">=</span> <span class="n">NA</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">pref</span> <span class="o">=</span> <span class="n">criteria</span><span class="p">[</span><span class="n">g</span><span class="p">][</span><span class="s1">&#39;thresholds&#39;</span><span class="p">][</span><span class="s1">&#39;pref&#39;</span><span class="p">]</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="n">pref</span> <span class="o">=</span> <span class="n">NA</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">veto</span> <span class="o">=</span> <span class="n">criteria</span><span class="p">[</span><span class="n">g</span><span class="p">][</span><span class="s1">&#39;thresholds&#39;</span><span class="p">][</span><span class="s1">&#39;veto&#39;</span><span class="p">]</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="n">veto</span> <span class="o">=</span> <span class="n">NA</span>
+            <span class="n">xval</span> <span class="o">=</span> <span class="n">evaluation</span><span class="p">[</span><span class="n">g</span><span class="p">][</span><span class="n">x</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">xval</span> <span class="o">!=</span> <span class="n">NA</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">actions</span><span class="p">:</span>
+                    <span class="n">yval</span> <span class="o">=</span> <span class="n">evaluation</span><span class="p">[</span><span class="n">g</span><span class="p">][</span><span class="n">y</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="n">yval</span> <span class="o">!=</span> <span class="n">NA</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">ind</span> <span class="o">!=</span> <span class="n">NA</span> <span class="ow">and</span> <span class="n">pref</span> <span class="o">!=</span> <span class="n">NA</span><span class="p">:</span>
+                            <span class="k">if</span> <span class="p">(</span><span class="n">xval</span> <span class="o">-</span> <span class="n">yval</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="p">(</span><span class="n">ind</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">xval</span><span class="o">*</span><span class="n">ind</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+                                <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">+=</span> <span class="n">criteria</span><span class="p">[</span><span class="n">g</span><span class="p">][</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
+                            <span class="k">elif</span> <span class="p">(</span><span class="n">xval</span> <span class="o">-</span> <span class="n">yval</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="p">(</span><span class="n">pref</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">xval</span><span class="o">*</span><span class="n">pref</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+                                <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">-=</span> <span class="n">criteria</span><span class="p">[</span><span class="n">g</span><span class="p">][</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">if</span> <span class="p">(</span><span class="n">xval</span> <span class="o">-</span> <span class="n">yval</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">):</span>
+                                <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">+=</span> <span class="n">criteria</span><span class="p">[</span><span class="n">g</span><span class="p">][</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
+                            <span class="k">elif</span> <span class="p">(</span><span class="n">xval</span> <span class="o">-</span> <span class="n">yval</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">):</span>
+                                <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">-=</span> <span class="n">criteria</span><span class="p">[</span><span class="n">g</span><span class="p">][</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
+                        <span class="k">if</span> <span class="n">veto</span> <span class="o">!=</span> <span class="n">NA</span><span class="p">:</span>
+                            <span class="k">if</span> <span class="p">(</span><span class="n">xval</span> <span class="o">-</span> <span class="n">yval</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="n">veto</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">max</span><span class="p">(</span><span class="n">xval</span><span class="o">*</span><span class="n">veto</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">yval</span><span class="o">*</span><span class="n">veto</span><span class="p">[</span><span class="mi">1</span><span class="p">])):</span>
+                                <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;positive&#39;</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+                            <span class="k">elif</span> <span class="p">(</span><span class="n">xval</span> <span class="o">-</span> <span class="n">yval</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="p">(</span><span class="n">veto</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">max</span><span class="p">(</span><span class="n">xval</span><span class="o">*</span><span class="n">veto</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">yval</span><span class="o">*</span><span class="n">veto</span><span class="p">[</span><span class="mi">1</span><span class="p">])):</span>
+                                <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;negative&#39;</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
+                        <span class="c1"># # for debugging</span>
+                        <span class="c1"># print(g,criteria[g][&#39;weight&#39;],x,y,xval,yval,(xval-yval),relation[x][y])</span>
+                    
+        <span class="c1"># polarising the case given the outranking situation</span>
+        <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">actions</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;positive&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;negative&#39;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;positive&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">=</span> <span class="n">sumWeights</span>
+                <span class="k">elif</span> <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;negative&#39;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;positive&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;negative&#39;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">sumWeights</span>
+            <span class="k">elif</span> <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">==</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;positive&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">=</span> <span class="n">sumWeights</span>
+                <span class="k">elif</span> <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;negative&#39;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">sumWeights</span>
+
+    <span class="k">return</span> <span class="p">[</span><span class="n">relation</span><span class="p">,</span> <span class="n">considerableDiffs</span><span class="p">]</span>
+
+<span class="c1">#-----------------</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">outrankingDigraphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">BipolarOutrankingDigraph</span>
+<div class="viewcode-block" id="MPBipolarOutrankingDigraph">
+<a class="viewcode-back" href="../techDoc.html#mpOutrankingDigraphs.MPBipolarOutrankingDigraph">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MPBipolarOutrankingDigraph</span><span class="p">(</span><span class="n">BipolarOutrankingDigraph</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    New variable start-method based MP implementation of the BipolarOutrankingDigraph class.</span>
+
+<span class="sd">    *Parameters*:</span>
+<span class="sd">        * *argPerfTab*: may be eithet the name of a PerformanceTableau object or the file name without extension of a previously saved PerformanceTableau instance </span>
+<span class="sd">        * *Normalized*: the valuation domain is set by default to the sum of the criteria weights. If *True*, the valuation domain is recoded to [-1.0,+1.0].</span>
+<span class="sd">        * *ndigits*: number of decimal digits of the characteristic valuation, by default set to 4.</span>
+<span class="sd">        * *nbrCores*: controls the maximal number of cores that will be used in the multiprocessing phases. If *None* is given, the *os.cpu_count()* method is used in order to determine the number of available cores on the SMP machine.</span>
+<span class="sd">        * *startMethod*: &#39;spawn&#39; (default) | &#39;forkserver&#39; | &#39;fork&#39;; if *None* the default is used.</span>
+<span class="sd">        * *MultipleInterpreters*: False (default) | True; as of Python3.14+ when True isolated multiple interpreters may be run in parallel.</span>
+
+<span class="sd">    *Usage example*</span>
+
+<span class="sd">    (11th Gen Intel® Core™ i5-11400 × 12, 64.0 GiB memory, Ubuntu 24.04.3 LTS, Python3.14.0):</span>
+
+<span class="sd">    &gt;&gt;&gt; from randomPerfTabs import RandomCBPerformanceTableau</span>
+<span class="sd">    &gt;&gt;&gt; pt = RandomCBPerformanceTableau(</span>
+<span class="sd">    ...         numberOfActions=1000,numberOfCriteria=13,</span>
+<span class="sd">    ...         seed=10)</span>
+<span class="sd">    &gt;&gt;&gt; from mpOutrankingDigraphs import MPBipolarOutrankingDigraph</span>
+<span class="sd">    &gt;&gt;&gt; bg = MPBipolarOutrankingDigraph(pt,Normalized=True,ndigits=2,</span>
+<span class="sd">    ...                                 nbrCores=8,startMethod=&#39;spawn&#39;,</span>
+<span class="sd">    ...                                 MultipleInterpreters=True)</span>
+<span class="sd">    &gt;&gt;&gt; bg</span>
+<span class="sd">     *------- Object instance description ------*</span>
+<span class="sd">     Instance class       : MPBipolarOutrankingDigraph</span>
+<span class="sd">     Instance name        : rel_sharedPerfTab</span>
+<span class="sd">     Actions              : 1000</span>
+<span class="sd">     Criteria             : 13</span>
+<span class="sd">     Size                 : 517128</span>
+<span class="sd">     Determinateness (%)  : 66.83</span>
+<span class="sd">     Valuation domain     : [-1.00;1.00]</span>
+<span class="sd">     Attributes           : [&#39;name&#39;, &#39;actions&#39;, &#39;order&#39;, &#39;criteria&#39;,</span>
+<span class="sd">                     &#39;objectives&#39;, &#39;NA&#39;, &#39;evaluation&#39;, &#39;nbrThreads&#39;,</span>
+<span class="sd">                     &#39;relation&#39;, &#39;largePerformanceDifferencesCount&#39;,</span>
+<span class="sd">                     &#39;valuationdomain&#39;, &#39;gamma&#39;, &#39;notGamma&#39;,</span>
+<span class="sd">                     &#39;runTimes&#39;, &#39;startMethod&#39;]</span>
+<span class="sd">     ----  Constructor run times (in sec.) ----</span>
+<span class="sd">     Threads            : 8</span>
+<span class="sd">     Start method       : &#39;spawn&#39;</span>
+<span class="sd">     multiInterpreters  : &#39;True&#39;</span>
+<span class="sd">     Total time         : 6.45354</span>
+<span class="sd">     Data input         : 0.00000</span>
+<span class="sd">     Compute relation   : 4.74019</span>
+<span class="sd">     Normalize relation : 1.18409</span>
+<span class="sd">     Gamma sets         : 0.52920</span>
+<span class="sd">    </span>
+
+<span class="sd">.. warning:: When using the *forkserver* or the *spawn* multiprocessing start-methods</span>
+<span class="sd">    in a python script file, mind that both start-methods re-import</span>
+<span class="sd">    into every multiprocessing thread the submitted program file.</span>
+<span class="sd">    In order to avoid hence the program script from being recursively</span>
+<span class="sd">    executed and producing loads of zombie threads before being killed by the OS,</span>
+<span class="sd">    it is compulsory necessary to always explicitely protect the entry point</span>
+<span class="sd">    of the main program code with the *if __name__ == &#39;__main__&#39;:* test.</span>
+<span class="sd">    This is not necessary when using instead the classical Unix *fork*</span>
+<span class="sd">    start-method where multiprocessing threads continue in fact</span>
+<span class="sd">    the main program code from the point on where they were launched.      </span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Default presentation method for MPBipolarOutrankingDigraph instance.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">reprString</span> <span class="o">=</span> <span class="s1">&#39;*------- Object instance description ------*</span><span class="se">\n</span><span class="s1">&#39;</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Instance class       : </span><span class="si">%s</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Instance name        : </span><span class="si">%s</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Actions              : </span><span class="si">%d</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">order</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Criteria             : </span><span class="si">%d</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">criteria</span><span class="p">)</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Size                 : </span><span class="si">%d</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">computeSize</span><span class="p">()</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Determinateness (</span><span class="si">%%</span><span class="s1">)  : </span><span class="si">%.2f</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span>\
+                      <span class="bp">self</span><span class="o">.</span><span class="n">computeDeterminateness</span><span class="p">(</span><span class="n">InPercents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Valuation domain     : [</span><span class="si">%.2f</span><span class="s1">;</span><span class="si">%.2f</span><span class="s1">]</span><span class="se">\n</span><span class="s1">&#39;</span> \
+            <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">valuationdomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">],</span><span class="bp">self</span><span class="o">.</span><span class="n">valuationdomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">])</span>
+        <span class="c1">#reprString += &#39;Valuation domain : %s\n&#39; % str(self.valuationdomain)</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Attributes           : </span><span class="si">%s</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="c1">#try:</span>
+        <span class="n">val1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;totalTime&#39;</span><span class="p">]</span>
+        <span class="n">val2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;dataInput&#39;</span><span class="p">]</span>
+        <span class="n">val3</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;computeRelation&#39;</span><span class="p">]</span>
+        <span class="n">val4</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;gammaSets&#39;</span><span class="p">]</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;----  Constructor run times (in sec.) ----</span><span class="se">\n</span><span class="s1">&#39;</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Threads            : </span><span class="si">%d</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">nbrThreads</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">nbrThreads</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Threads            : </span><span class="si">%d</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">nbrThreads</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">reprString</span> <span class="o">+=</span> <span class="s2">&quot;Start method       : </span><span class="se">\&#39;</span><span class="si">%s</span><span class="se">\&#39;\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">startMethod</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">reprString</span> <span class="o">+=</span> <span class="s2">&quot;multiInterpreters  : </span><span class="se">\&#39;</span><span class="si">%s</span><span class="se">\&#39;\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;multiInterpreters&#39;</span><span class="p">])</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="k">pass</span>
+        
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Total time         : </span><span class="si">%.5f</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">val1</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Data input         : </span><span class="si">%.5f</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">val2</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Compute relation   : </span><span class="si">%.5f</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">val3</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">val3n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;normalizeRelation&#39;</span><span class="p">]</span>
+            <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Normalize relation : </span><span class="si">%.5f</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">val3n</span>
+        <span class="k">except</span><span class="p">:</span>
+             <span class="k">pass</span>
+        <span class="n">reprString</span> <span class="o">+=</span> <span class="s1">&#39;Gamma sets         : </span><span class="si">%.5f</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">val4</span>
+        <span class="k">return</span> <span class="n">reprString</span>
+
+
+    <span class="c1"># --------- main class</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">argPerfTab</span><span class="p">,</span><span class="n">WithGammaSets</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                 <span class="n">Normalized</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">ndigits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+                 <span class="n">startMethod</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">MultipleInterpreters</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                 <span class="n">nbrCores</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">Comments</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">time</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">sys</span><span class="w"> </span><span class="kn">import</span> <span class="n">version_info</span>
+        <span class="n">runTimes</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">argPerfTab</span><span class="p">)</span> <span class="o">==</span> <span class="nb">str</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">perfTabs</span><span class="w"> </span><span class="kn">import</span> <span class="n">PerformanceTableau</span>
+            <span class="n">perfTab</span> <span class="o">=</span> <span class="n">PerformanceTableau</span><span class="p">(</span><span class="n">argPerfTab</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">perfTab</span> <span class="o">=</span> <span class="n">argPerfTab</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;rel_mpPerfTab&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">actions</span> <span class="o">=</span> <span class="n">perfTab</span><span class="o">.</span><span class="n">actions</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">order</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">actions</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">criteria</span> <span class="o">=</span> <span class="n">perfTab</span><span class="o">.</span><span class="n">criteria</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">objectives</span> <span class="o">=</span> <span class="n">perfTab</span><span class="o">.</span><span class="n">objectives</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">objectives</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">NA</span> <span class="o">=</span> <span class="n">perfTab</span><span class="o">.</span><span class="n">NA</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">evaluation</span> <span class="o">=</span> <span class="n">perfTab</span><span class="o">.</span><span class="n">evaluation</span>
+        <span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;dataInput&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
+
+        <span class="c1"># compute relation</span>
+        <span class="n">actions</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">actions</span>
+        <span class="n">actionsList</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">actions</span><span class="p">]</span>
+        <span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">startMethod</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">startMethod</span> <span class="o">=</span> <span class="s1">&#39;spawn&#39;</span>
+        <span class="n">ctx_in_main</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">get_context</span><span class="p">(</span><span class="n">startMethod</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">startMethod</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">ctx_in_main</span><span class="o">.</span><span class="n">get_start_method</span><span class="p">()</span>
+        <span class="n">relation</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">considerableDiffs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">actions</span><span class="p">:</span>
+            <span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">considerableDiffs</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">nbrCores</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">nbrCores</span> <span class="o">=</span> <span class="n">ctx_in_main</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nbrThreads</span> <span class="o">=</span> <span class="n">nbrCores</span>
+        <span class="c1">#from digraphsTools import qtilingIndexList</span>
+        <span class="n">splitIndex</span> <span class="o">=</span> <span class="n">qtilingIndexList</span><span class="p">(</span><span class="n">actionsList</span><span class="p">,</span><span class="n">nbrCores</span><span class="p">,</span><span class="n">Debug</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">Comments</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">splitIndex</span><span class="p">)</span>
+        <span class="n">tasks</span> <span class="o">=</span> <span class="p">[(</span><span class="n">splitIndex</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">perfTab</span><span class="p">,</span><span class="n">Comments</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nbrCores</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">MultipleInterpreters</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">version_info</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">14</span> <span class="p">:</span>
+                <span class="kn">import</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cf</span>
+                <span class="c1">#with cf.ProcessPoolExecutor(mp_context=ctx_in_main) as pool:</span>
+                <span class="k">with</span> <span class="n">cf</span><span class="o">.</span><span class="n">InterpreterPoolExecutor</span><span class="p">()</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">worker_func1</span><span class="p">,</span> <span class="n">tasks</span><span class="p">):</span>
+                        <span class="c1">#print(result[0])</span>
+                        <span class="n">relation</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                        <span class="n">considerableDiffs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+                <span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;multiInterpreters&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;For multiple interpreters Python3.14+ is required!&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">ctx_in_main</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">processes</span><span class="o">=</span><span class="n">nbrCores</span><span class="p">)</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+                <span class="c1">#print(tasks)</span>
+                <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">worker_func1</span><span class="p">,</span> <span class="n">tasks</span><span class="p">):</span>
+                    <span class="c1">#print(result[0])</span>
+                    <span class="n">relation</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="n">considerableDiffs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;computeRelation&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">relation</span> <span class="o">=</span> <span class="n">relation</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">largePerformanceDifferencesCount</span> <span class="o">=</span> <span class="n">considerableDiffs</span>
+        <span class="c1"># valuationdamain</span>
+        <span class="n">sumWeights</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">criteria</span><span class="p">:</span>
+            <span class="n">sumWeights</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">criteria</span><span class="p">[</span><span class="n">g</span><span class="p">][</span><span class="s1">&#39;weight&#39;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">valuationdomain</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;min&#39;</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="o">-</span><span class="n">sumWeights</span><span class="p">)),</span>
+                                <span class="s1">&#39;med&#39;</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">),</span>
+                                <span class="s1">&#39;max&#39;</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">sumWeights</span><span class="p">))}</span>
+        <span class="k">if</span> <span class="n">Normalized</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">digraphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">Digraph</span>
+            <span class="k">if</span> <span class="n">Comments</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Normalizing the relation characteristics&#39;</span><span class="p">)</span>
+            <span class="n">tn</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+            <span class="n">Digraph</span><span class="o">.</span><span class="n">recodeValuation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ndigits</span><span class="o">=</span><span class="n">ndigits</span><span class="p">)</span>
+            <span class="c1"># the multiprocessing version below does not deliver</span>
+            <span class="c1"># convincing run times; further tests are needed !!!</span>
+            <span class="c1"># self.recodeValuation(ndigits=ndigits,Comments=Comments)</span>
+            <span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;normalizeRelation&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">tn</span>
+        <span class="n">t2</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">WithGammaSets</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">Comments</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Adding the gamma sets&#39;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gammaSets</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">notGamma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">notGammaSets</span><span class="p">()</span>
+        <span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;gammaSets&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t2</span>
+        <span class="n">runTimes</span><span class="p">[</span><span class="s1">&#39;totalTime&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">runTimes</span> <span class="o">=</span> <span class="n">runTimes</span>
+
+<div class="viewcode-block" id="MPBipolarOutrankingDigraph.showPolarisations">
+<a class="viewcode-back" href="../techDoc.html#mpOutrankingDigraphs.MPBipolarOutrankingDigraph.showPolarisations">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">showPolarisations</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>       
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Prints out all negative and positive polarised outranking situations observed in the *MPBipolarOutrankingDigraph* instance.</span>
+
+<span class="sd">        A specific method for MPBipolarOutrankingDigraph instances is required</span>
+<span class="sd">        because *vetos* and *negativeVetos* attributes are not included here.</span>
+<span class="sd">        </span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">Max</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationdomain</span><span class="p">[</span><span class="s1">&#39;max&#39;</span><span class="p">]</span>
+        <span class="n">Med</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationdomain</span><span class="p">[</span><span class="s1">&#39;med&#39;</span><span class="p">]</span>
+        <span class="n">Min</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">valuationdomain</span><span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">]</span>
+        <span class="n">lpdCount</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">largePerformanceDifferencesCount</span>
+        <span class="n">relation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">relation</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">vetos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">vetos</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="n">vetos</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;*----  Polarisations ----*&#39;</span><span class="p">)</span>
+        <span class="n">actionKeys</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">actions</span><span class="p">]</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">actionKeys</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Considerable positive and negative performance differences&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Outranking situationa polarised to indeterminate&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39; -----------------------------------------------&#39;</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">actionKeys</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="p">):</span>
+                <span class="n">y</span> <span class="o">=</span> <span class="n">actionKeys</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">lpdCount</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;positive&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> \
+                   <span class="n">lpdCount</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;negative&#39;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="nb">print</span><span class="p">(</span> <span class="s1">&#39;relation[</span><span class="si">%s</span><span class="s1">][</span><span class="si">%s</span><span class="s1">] = </span><span class="si">%.2f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]),</span>
+                           <span class="n">end</span><span class="o">=</span> <span class="s1">&#39;; &#39;</span> <span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span> <span class="s1">&#39;relation[</span><span class="si">%s</span><span class="s1">][</span><span class="si">%s</span><span class="s1">] = </span><span class="si">%.2f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">relation</span><span class="p">[</span><span class="n">y</span><span class="p">][</span><span class="n">x</span><span class="p">])</span> <span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%d</span><span class="s1"> polarisations</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">count</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Considerable positive performance differences&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Outranking situationa polarised&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;*----------------------------------------------------*&#39;</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">actionKeys</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="p">):</span>
+                <span class="n">y</span> <span class="o">=</span> <span class="n">actionKeys</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">lpdCount</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;positive&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> \
+                   <span class="n">lpdCount</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;negative&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="nb">print</span><span class="p">(</span> <span class="s1">&#39;relation[</span><span class="si">%s</span><span class="s1">][</span><span class="si">%s</span><span class="s1">] = </span><span class="si">%.2f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]),</span>
+                           <span class="n">end</span><span class="o">=</span> <span class="s1">&#39;; &#39;</span> <span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span> <span class="s1">&#39;relation[</span><span class="si">%s</span><span class="s1">][</span><span class="si">%s</span><span class="s1">] = </span><span class="si">%.2f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">relation</span><span class="p">[</span><span class="n">y</span><span class="p">][</span><span class="n">x</span><span class="p">])</span> <span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%d</span><span class="s1"> polarisations</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">count</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Considerable negative performance differences&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Outranking situations polarised&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;*----------------------------------------------------*&#39;</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">actionKeys</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="p">):</span>
+                <span class="n">y</span> <span class="o">=</span> <span class="n">actionKeys</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">lpdCount</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;positive&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> \
+                   <span class="n">lpdCount</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">][</span><span class="s1">&#39;negative&#39;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="nb">print</span><span class="p">(</span> <span class="s1">&#39;relation[</span><span class="si">%s</span><span class="s1">][</span><span class="si">%s</span><span class="s1">] = </span><span class="si">%.2f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">relation</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]),</span>
+                           <span class="n">end</span><span class="o">=</span><span class="s1">&#39;; &#39;</span> <span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span> <span class="s1">&#39;relation[</span><span class="si">%s</span><span class="s1">][</span><span class="si">%s</span><span class="s1">] = </span><span class="si">%.2f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">relation</span><span class="p">[</span><span class="n">y</span><span class="p">][</span><span class="n">x</span><span class="p">])</span> <span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%d</span><span class="s1"> polarisations</span><span class="se">\n</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">count</span><span class="p">)</span></div>
+</div>
+
+        
+<span class="c1">#-----------------</span>
+
+<span class="c1">###################################</span>
+<span class="c1"># testing the module</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">randomPerfTabs</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random3ObjectivesPerformanceTableau</span>
+    <span class="n">pt</span> <span class="o">=</span> <span class="n">Random3ObjectivesPerformanceTableau</span><span class="p">(</span>
+                              <span class="n">numberOfActions</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span><span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">commonScale</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="mf">1000.0</span><span class="p">))</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">time</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+    <span class="n">bg</span> <span class="o">=</span> <span class="n">MPBipolarOutrankingDigraph</span><span class="p">(</span><span class="n">argPerfTab</span><span class="o">=</span><span class="n">pt</span><span class="p">,</span><span class="n">Normalized</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                                    <span class="n">startMethod</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                                    <span class="n">nbrCores</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">Comments</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">bg</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Run time: </span><span class="si">%.4f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span> <span class="p">)</span>
+    <span class="c1"># concurrent.futures multiple interpreters Python3.14+</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">14</span><span class="p">:</span>
+        <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+        <span class="n">bg</span> <span class="o">=</span> <span class="n">MPBipolarOutrankingDigraph</span><span class="p">(</span><span class="n">argPerfTab</span><span class="o">=</span><span class="n">pt</span><span class="p">,</span><span class="n">Normalized</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                                    <span class="n">startMethod</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                                    <span class="n">MultipleInterpreters</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                                    <span class="n">nbrCores</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">Comments</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">bg</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Run time: </span><span class="si">%.4f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span> <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;*------------------*&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;If you see this line all tests were passed successfully :-)&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Enjoy !&#39;</span><span class="p">)</span>
+        
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;*************************************&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;* R.B.                              *&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;* $Revision: Python3.13 $           *&#39;</span><span class="p">)</span>                   
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;*************************************&#39;</span><span class="p">)</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2012-2026, Raymond Bisdorff.
+      <span class="lastupdated">Last updated on Dec 21, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
