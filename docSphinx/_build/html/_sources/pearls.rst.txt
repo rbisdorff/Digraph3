@@ -4465,12 +4465,13 @@ We may distinguish four special bpv-sets: the **dual** or *negated* bpv-set *-X*
 
 Mind that for any potential element *z* not included in the support set :math:`E_X`, we consider its potential *X* membership characteristic :math:`r(z \in X)` to be -1.0. The **absolute empty** bpv-set :math:`\emptyset` consists hence of an empty support set :math:`E_{\emptyset} \,=\, \emptyset`. And, for any element *x* it follows that :math:`r(x \in \emptyset) \,=\, -1.0`.
 
-| In order to tackle non compensatory superposition on such bipolar-valued characteristic values, we define two binary operations denoted **bpmin** and **bpmax** as follows. For two characteristic values *r* and *r'* in [-1.0;+1.0],
-| *pbmax* (*r*, *r’*), resp. *bpmin* (*r*, *r’*) =
-|     max (*r*, *r’*), resp. min (*r*, *r’*), when both *r* and *r’* are not indeterminate,
-|     *r* when *r’* is indeterminate or
-|     *r’* when *r* is indeterminate,
-|     indeterminate otherwise. [35]_
+| In order to tackle non compensatory superposition on such bipolar-valued characteristic values, we define two binary operations denoted **bpmin** and **bpmax** as follows.
+| For two characteristic values *r* and *r'* in [-1.0;+1.0],
+|     **pbmax** (*r*, *r’*), resp. **bpmin** (*r*, *r’*) =
+|           **max** (*r*, *r’*), resp. **min** (*r*, *r’*), when both *r* and *r’* are not indeterminate,
+|           *r* when *r’* is **indeterminate** or,
+|           *r’* when *r* is **indeterminate**,
+|           **indeterminate** otherwise. [35]_
 
 | Let *X* and *Y* be two bpv-sets. The support for logical bpv-set operations is the union of the support of the arguments. We define the classical **set union** :math:`\cup` and **intersection** :math:`\cap` as follows.
 | For all :math:`z \in E_{X \cup Y}`,
@@ -4528,11 +4529,11 @@ In :numref:`bipolarValuedSets3` below we illustrate similarly the bpv-set **diff
    :linenos:
    :emphasize-lines: 2,4,7
  
-   >>> (X.differenece(Y,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
+   >>> (X.difference(Y,TernaryLogic=True)).showMembershipCharacteristics(Sorted=False)
     s1:-0.7313, s2:+0.6949, s3:+0.5275, s4:-0.4899, s5:+0.0000   
-   >>> (Y.difference(X,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
+   >>> (Y.difference(X,TernaryLogic=True)).showMembershipCharacteristics(Sorted=False)
     s1:+0.9121, s2:+0.8957, s3:-0.8869, s4:-1.0000, s5:-1.0000
-   >>> (Y.xor(X,TernaryLogic=True).showMembershipCharacteristics(Sorted=False) 
+   >>> (Y.xor(X,TernaryLogic=True)).showMembershipCharacteristics(Sorted=False) 
     # X^Y = (X-Y)|(Y-X) or (X|Y)-(X&Y)
     s1:+0.9121, s2:+0.8957, s3:+0.5275, s4:-0.4899, s5:+-1.0000
 
