@@ -654,7 +654,7 @@ class BpvSet(object):
         Returns X^Y = (X-Y)|(Y-X) or (X|Y)-(X&Y)
         """
         return (self.difference(other,TernaryLogic=TernaryLogic)).union(
-                other.difference(self,TernaryLogic=TernaryLogic))
+                other.difference(self,TernaryLogic=TernaryLogic),TernaryLogic=TernaryLogic)
 
     def ovee(self,other,/):
         """
@@ -786,12 +786,11 @@ class BpvSet(object):
         comp.cardinality = comp.computeCardinality()
         return comp
 
-    def __xor__(self,other,TernaryLogic=False):
+    def __xor__(self,other,/):
         """
         Return symmetric difference self^other
         """
-        return (self.difference( other,TernaryLogic=TernaryLogic ) ).union(
-                              ( other.difference( self,TernaryLogic=TernaryLogic ) ) )
+        return (self.xor(other))
 
     def update(self,other,TernaryLogic=False):
         """

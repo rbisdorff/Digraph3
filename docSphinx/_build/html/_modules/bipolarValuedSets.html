@@ -777,7 +777,7 @@
 <span class="sd">        Returns X^Y = (X-Y)|(Y-X) or (X|Y)-(X&amp;Y)</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="n">TernaryLogic</span><span class="p">))</span><span class="o">.</span><span class="n">union</span><span class="p">(</span>
-                <span class="n">other</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="n">TernaryLogic</span><span class="p">))</span></div>
+                <span class="n">other</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="n">TernaryLogic</span><span class="p">),</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="n">TernaryLogic</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="BpvSet.ovee">
@@ -919,12 +919,11 @@
         <span class="k">return</span> <span class="n">comp</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__xor__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__xor__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="o">/</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Return symmetric difference self^other</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span> <span class="n">other</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="n">TernaryLogic</span> <span class="p">)</span> <span class="p">)</span><span class="o">.</span><span class="n">union</span><span class="p">(</span>
-                              <span class="p">(</span> <span class="n">other</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span> <span class="bp">self</span><span class="p">,</span><span class="n">TernaryLogic</span><span class="o">=</span><span class="n">TernaryLogic</span> <span class="p">)</span> <span class="p">)</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">xor</span><span class="p">(</span><span class="n">other</span><span class="p">))</span>
 
 <div class="viewcode-block" id="BpvSet.update">
 <a class="viewcode-back" href="../techDoc.html#bipolarValuedSets.BpvSet.update">[docs]</a>
