@@ -1840,6 +1840,16 @@ is by convention 0.0 at determination level 0.0 .</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="digraphs.Digraph.computeOrdinalCorrelationMP">
+<span class="sig-name descname"><span class="pre">computeOrdinalCorrelationMP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">MedianCut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Threading</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nbrOfCPUs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">startMethod</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Comments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/digraphs.html#Digraph.computeOrdinalCorrelationMP"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#digraphs.Digraph.computeOrdinalCorrelationMP" title="Link to this definition"></a></dt>
+<dd><p>Multi processing version of the digraphs.computeOrdinalCorrelation() method.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The relation filtering and the MedinaCut option are not implemented in the MP version.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="digraphs.Digraph.computePairwiseClusterComparison">
 <span class="sig-name descname"><span class="pre">computePairwiseClusterComparison</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">K1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/digraphs.html#Digraph.computePairwiseClusterComparison"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#digraphs.Digraph.computePairwiseClusterComparison" title="Link to this definition"></a></dt>
 <dd><p>Computes the pairwise cluster comparison credibility vector
@@ -3445,7 +3455,7 @@ temporary empty graphs of given order in {-1,0,1}.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="digraphs.EquivalenceDigraph">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">digraphs.</span></span><span class="sig-name descname"><span class="pre">EquivalenceDigraph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TernaryLogic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/digraphs.html#EquivalenceDigraph"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#digraphs.EquivalenceDigraph" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">digraphs.</span></span><span class="sig-name descname"><span class="pre">EquivalenceDigraph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/digraphs.html#EquivalenceDigraph"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#digraphs.EquivalenceDigraph" title="Link to this definition"></a></dt>
 <dd><p>Instantiates the logical equivalence digraph of two bipolar
 digraphs d1 and d2 of same order. Returns None if d1 and d2 are of different order</p>
 <dl class="py method">
@@ -5386,7 +5396,7 @@ by the <a class="reference internal" href="#outrankingDigraphs.BipolarOutranking
 <span class="sig-name descname"><span class="pre">computeCriterionCorrelation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">criterion</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Threading</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nbrOfCPUs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Comments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/outrankingDigraphs.html#OutrankingDigraph.computeCriterionCorrelation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#outrankingDigraphs.OutrankingDigraph.computeCriterionCorrelation" title="Link to this definition"></a></dt>
 <dd><p>Renders the ordinal correlation coefficient between
 the global outranking and the marginal criterion relation.</p>
-<p>Uses the digraphs.computeOrdinalCorrelation().</p>
+<p>Uses the digraphs.computeOrdinalCorrelationMP().</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Renders a dictionary with the key ‘correlation’ containing the actual bipolar correlation index and the key ‘determination’ containing the minimal determination level D of the self outranking and the marginal criterion relation.</p>
@@ -12319,6 +12329,12 @@ If Strict is True, cutLevel is stripped !</p>
 <dt class="sig sig-object py" id="bipolarValuedSets.BpvSet.update">
 <span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TernaryLogic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bipolarValuedSets.html#BpvSet.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bipolarValuedSets.BpvSet.update" title="Link to this definition"></a></dt>
 <dd><p>Return the union of X and Y</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bipolarValuedSets.BpvSet.xor">
+<span class="sig-name descname"><span class="pre">xor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TernaryLogic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/bipolarValuedSets.html#BpvSet.xor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#bipolarValuedSets.BpvSet.xor" title="Link to this definition"></a></dt>
+<dd><p>Returns X^Y = (X-Y)|(Y-X) or (X|Y)-(X&amp;Y)</p>
 </dd></dl>
 
 </dd></dl>

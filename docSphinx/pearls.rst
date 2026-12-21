@@ -4512,13 +4512,13 @@ In :numref:`bipolarValuedSets2` below we illustrate the bpv-set **union** and **
    :linenos:
    :emphasize-lines: 1,2,4,6,8
 
-   >>> (X.union(Y,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
+   >>> (X.union(Y,TernaryLogic=True)).showMembershipCharacteristics(Sorted=False)
     s1:+0.9121, s2:+0.8957, s3:+0.5275, s4:-0.4899, s5:+0.0000, 
-   >>> (X.intersection(Y,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
+   >>> (X.intersection(Y,TernaryLogic=True)).showMembershipCharacteristics(Sorted=False)
     s1:-0.7313, s2:+0.6949, s3:-0.8869, s4:-1.0000, s5:-1.0000
-   >>> (X.union(I,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
+   >>> (X.union(I,TernaryLogic=True)).showMembershipCharacteristics(Sorted=False)
     s1:-0.7313, s2:+0.6949, s3:+0.5275, s4:-0.4899, s5:+0.0000
-   >>> (X.intersection(I,TernaryLogic=True).showMembershipCharacteristics(Sorted=False)
+   >>> (X.intersection(I,TernaryLogic=True)).showMembershipCharacteristics(Sorted=False)
     s1:-0.7313, s2:+0.6949, s3:+0.5275, s4:-0.4899, s5:+0.0000
 
 In :numref:`bipolarValuedSets3` below we illustrate similarly the bpv-set **difference** and **symmetric difference**. 

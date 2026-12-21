@@ -649,6 +649,13 @@ class BpvSet(object):
         diff.cardinality = diff.computeCardinality()
         return diff
 
+    def xor(self,other,TernaryLogic=False):
+        """
+        Returns X^Y = (X-Y)|(Y-X) or (X|Y)-(X&Y)
+        """
+        return (self.difference(other,TernaryLogic=TernaryLogic)).union(
+                other.difference(self,TernaryLogic=TernaryLogic))
+
     def ovee(self,other,/):
         """
         Returns the disjunctive fusion of self and other
