@@ -4504,7 +4504,7 @@ The :py:mod:`bipolarValuedSets` Digraph3 module provides, with the :py:class:`~b
    >>> I.showMembershipCharacteristics(Sorted=False)
     s1:+0.0000, s2:+0.0000, s3:+0.0000, s4:+0.0000, s5:+0.0000
 
-In :numref:`bipolarValuedSets2` below we illustrate the bpv-set **union** and **intersection**. To replace the classic *max* and *min* operators with their *bpmax* and *bpmin* version, the :py:class:`~bipolarValuedSets.BpvSet` class provides a **TernaryLogic** parameter.
+In :numref:`bipolarValuedSets2` below we illustrate the bpv-set **union** and **intersection**. To replace the classical *max* and *min* operators with their *bpmax* and *bpmin* version, the :py:class:`~bipolarValuedSets.BpvSet` class provides a **TernaryLogic** parameter.
 
 .. code-block:: pycon
    :caption: Set union and intersection of bpv-sets
