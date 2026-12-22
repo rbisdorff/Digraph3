@@ -49,7 +49,7 @@ Wecome! This is the documentation for the **Digraph3** *Python* programming reso
 Parts of the documentation
 ..........................
 :New:
-   * Two pearls of bipolar-valued epistemic logic: - :ref:`a new efficient choice recommender algorithm <Bipolar-Valued-Condorcet-Winners>` and, - :ref:`computational bipolar-valued set theory <Bipolar-Valued-Sets-Tutorial-label>`
+   * Two pearls of bipolar-valued epistemic logic: - :ref:`computational bipolar-valued set theory <Bipolar-Valued-Sets-Tutorial-label>`, and - :ref:`a new efficient choice recommender algorithm <Bipolar-Valued-Condorcet-Winners>`
    * Two case studies: - :ref:`fairly matching students and internships <InternshipsMatching-Tutorial-label>` and, - :ref:`fairly matching classmates into partner pairs <RoommatesMatching-Tutorial-label>`
    * :ref:`Applications of bipolar-valued base 3 encoded Bachet numbers <Bachet-Tutorial-label>`
    * :ref:`Working with big outranking digraphs <BigDigraphs-Tutorial-label>` and :ref:`using the Digraph3 HPC resources <HPC-Ranking-Tutorial-label>`
