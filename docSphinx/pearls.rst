@@ -4563,7 +4563,7 @@ Finally, a :py:meth:`~bipolarValuedSets.BpvSet.polarise` method is provided for 
    >>> D3.showMembershipCharacteristics()
     s1:+0.0001, s2:-0.0001, s3:-0.0001
 
-In the limit case of no non compensatory indeterminate membership characteristics, we recover this way standard crisp sets and the previous set operations implement in fact a classical Boolean algebra [BIS-2004_3p]_. 
+In the limit case of no non compensatory indeterminate membership characteristics, we recover this way (*TernaryLogic=False*) standard crisp and partially determined sets and the previous set operations implement in fact a classical Boolean algebra [BIS-2004_3p]_. 
 
 The partially ordered commutative epistemic fusion algebra
 ..........................................................
