@@ -109,10 +109,10 @@ class OutrankingDigraph(Digraph,PerformanceTableau):
                                           Threading=Threading,
                                           nbrCores=nbrOfCPUs,
                                           Comments=Comments)
-##        corr = gc.computeOrdinalCorrelationMP(relation,
-##                                              Threading=Threading,
-##                                              nbrOfCPUs=nbrOfCPUs)
-        corr = self.computeOrdinalCorrelation(gc)
+        corr = gc.computeOrdinalCorrelationMP(relation,
+                                              Threading=Threading,
+                                              nbrOfCPUs=nbrOfCPUs)
+##        corr = self.computeOrdinalCorrelation(gc)
         if Debug:
             print(corr)
         return corr

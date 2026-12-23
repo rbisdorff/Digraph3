@@ -2789,6 +2789,7 @@ We may verify these relations with help of the corresponding equivalence digraph
    :name: ordInd1
 
    >>> eq = EquivalenceDigraph(R1,R2)
+   >>> from decimal import Decimal
    >>> M = Decimal('0'); D = Decimal('0')
    >>> n2 = eq.order*(eq.order - 1)
    >>> for x in eq.actions:

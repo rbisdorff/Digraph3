@@ -2250,7 +2250,6 @@ class Digraph(object):
                     'determination': determination}
         
     def computeOrdinalCorrelation(self, other, MedianCut=False,
-                                  TernaryLogic=False,
                                   filterRelation=None, Debug=False):
         """
         Renders the bipolar correlation K of a
@@ -2332,10 +2331,7 @@ class Digraph(object):
                     if x != y:
                         corr = min( max(-grx[y],orx[y]), max(grx[y],-orx[y]) )
                         correlation += corr
-                        if TernaryLogic:
-                            determination += bpmin( Med, [ abs(grx[y]),abs(orx[y]) ] )
-                        else:
-                            determination += min( abs(grx[y]),abs(orx[y]) )
+                        determination += min( abs(grx[y]),abs(orx[y]) )
                         if Debug:
                             print(x,y,grx[y],orx[y],correlation,determination)
         else:
