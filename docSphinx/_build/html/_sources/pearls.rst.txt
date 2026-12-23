@@ -2678,7 +2678,7 @@ Let *R1* and *R2* be two random crisp relations defined on a same set of 5 alter
    :name: relEqui1
    :emphasize-lines: 10-14,17
 	 
-   >>> from randomDigraphs import *
+   >>> from randomDigraphs import RandomDigraph
    >>> R1 = RandomDigraph(order=5,Bipolar=True)
    >>> R2 = RandomDigraph(order=5,Bipolar=True)
    >>> from digraphs import EquivalenceDigraph
@@ -2709,8 +2709,9 @@ Let us now consider two randomly bipolar-valued digraphs *R1* and *R2* of order 
    :linenos:
    :caption: Two Random Bipolar-valued Digraphs 
    :name: twoRand
-   :emphasize-lines: 6,8,17,19
+   :emphasize-lines: 7,9,18,20
 
+   >>> from randomDigraphs import RandomValuationDigraph
    >>> R1 = RandomValuationDigraph(order=5,seed=1)
    >>> R1.showRelationTable(ReflexiveTerms=False)
     * ---- Relation Table -----
@@ -2734,13 +2735,14 @@ Let us now consider two randomly bipolar-valued digraphs *R1* and *R2* of order 
      'a5' |   0.10	  0.62	  0.00	  0.84	   - 	 
     Valuation domain: [-1.00;1.00]
 
-We may notice in the relation tables shown above that 9 pairs, like *(a1,a2)* or *(a3,a2)* for instance, appear equivalently oriented (see :numref:`twoRand` Lines 6,17 or 8,19). The :py:class:`~digraphs.EquivalenceDigraph` class implements this *relational equivalence* relation between digraphs *R1* and *R2* (see :numref:`twoEqui2`).
+We may notice in the relation tables shown above that 9 pairs, like *(a1,a2)* or *(a3,a2)* for instance, appear equivalently oriented (see :numref:`twoRand` Lines 7,18 or 9,20). The :py:class:`~digraphs.EquivalenceDigraph` class implements this *relational equivalence* relation between digraphs *R1* and *R2* (see :numref:`twoEqui2`).
 
 .. code-block:: pycon
    :linenos:
    :caption: Bipolar-valued Equivalence Digraph
    :name: twoEqui2
 
+   >>> from digraphs import EquivalenceDigraph
    >>> eq = EquivalenceDigraph(R1,R2)
    >>> eq.showRelationTable(ReflexiveTerms=False)
     * ---- Relation Table -----

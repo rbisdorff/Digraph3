@@ -2730,7 +2730,7 @@ heat map above (see <a class="reference internal" href="#graffiti07-2"><span cla
 <p>Let <em>R1</em> and <em>R2</em> be two random crisp relations defined on a same set of 5 alternatives. We may compute Kendall’s <em>tau</em> index as follows.</p>
 <div class="literal-block-wrapper docutils container" id="relequi1">
 <div class="code-block-caption"><span class="caption-number">Listing 3.34 </span><span class="caption-text">Crisp Relational Equivalence Digraph</span><a class="headerlink" href="#relequi1" title="Link to this code"></a></div>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">randomDigraphs</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">randomDigraphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomDigraph</span>
 <span class="linenos"> 2</span><span class="gp">&gt;&gt;&gt; </span><span class="n">R1</span> <span class="o">=</span> <span class="n">RandomDigraph</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">Bipolar</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="linenos"> 3</span><span class="gp">&gt;&gt;&gt; </span><span class="n">R2</span> <span class="o">=</span> <span class="n">RandomDigraph</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">Bipolar</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="linenos"> 4</span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">digraphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">EquivalenceDigraph</span>
@@ -2758,45 +2758,47 @@ heat map above (see <a class="reference internal" href="#graffiti07-2"><span cla
 <p>Let us now consider two randomly bipolar-valued digraphs <em>R1</em> and <em>R2</em> of order five.</p>
 <div class="literal-block-wrapper docutils container" id="tworand">
 <div class="code-block-caption"><span class="caption-number">Listing 3.35 </span><span class="caption-text">Two Random Bipolar-valued Digraphs</span><a class="headerlink" href="#tworand" title="Link to this code"></a></div>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="gp">&gt;&gt;&gt; </span><span class="n">R1</span> <span class="o">=</span> <span class="n">RandomValuationDigraph</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="linenos"> 2</span><span class="gp">&gt;&gt;&gt; </span><span class="n">R1</span><span class="o">.</span><span class="n">showRelationTable</span><span class="p">(</span><span class="n">ReflexiveTerms</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="linenos"> 3</span><span class="go"> * ---- Relation Table -----</span>
-<span class="linenos"> 4</span><span class="go">  r(R1)|   &#39;a1&#39;        &#39;a2&#39;    &#39;a3&#39;    &#39;a4&#39;    &#39;a5&#39;</span>
-<span class="linenos"> 5</span><span class="go"> ------|-------------------------------------------</span>
-<span class="hll"><span class="linenos"> 6</span><span class="go">  &#39;a1&#39; |    -         -0.66    0.44    0.94   -0.84</span>
-</span><span class="linenos"> 7</span><span class="go">  &#39;a2&#39; |  -0.36         -     -0.70    0.26    0.94</span>
-<span class="hll"><span class="linenos"> 8</span><span class="go">  &#39;a3&#39; |   0.14        0.20     -      0.66   -0.04</span>
-</span><span class="linenos"> 9</span><span class="go">  &#39;a4&#39; |  -0.48       -0.76    0.24     -     -0.94</span>
-<span class="linenos">10</span><span class="go">  &#39;a5&#39; |  -0.02        0.10    0.54    0.94     -</span>
-<span class="linenos">11</span><span class="go"> Valuation domain: [-1.00;1.00]</span>
-<span class="linenos">12</span><span class="gp">&gt;&gt;&gt; </span><span class="n">R2</span> <span class="o">=</span> <span class="n">RandomValuationDigraph</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-<span class="linenos">13</span><span class="gp">&gt;&gt;&gt; </span><span class="n">R2</span><span class="o">.</span><span class="n">showRelationTable</span><span class="p">(</span><span class="n">ReflexiveTerms</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="linenos">14</span><span class="go"> * ---- Relation Table -----</span>
-<span class="linenos">15</span><span class="go">  r(R2)|   &#39;a1&#39;        &#39;a2&#39;    &#39;a3&#39;    &#39;a4&#39;    &#39;a5&#39;</span>
-<span class="linenos">16</span><span class="go"> ------|-------------------------------------------</span>
-<span class="hll"><span class="linenos">17</span><span class="go">  &#39;a1&#39; |    -         -0.86   -0.78   -0.80   -0.08</span>
-</span><span class="linenos">18</span><span class="go">  &#39;a2&#39; |  -0.58         -      0.88    0.70   -0.22</span>
-<span class="hll"><span class="linenos">19</span><span class="go">  &#39;a3&#39; |  -0.36        0.54     -     -0.46    0.54</span>
-</span><span class="linenos">20</span><span class="go">  &#39;a4&#39; |  -0.92        0.48    0.74     -     -0.60</span>
-<span class="linenos">21</span><span class="go">  &#39;a5&#39; |   0.10        0.62    0.00    0.84     -</span>
-<span class="linenos">22</span><span class="go"> Valuation domain: [-1.00;1.00]</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">randomDigraphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomValuationDigraph</span>
+<span class="linenos"> 2</span><span class="gp">&gt;&gt;&gt; </span><span class="n">R1</span> <span class="o">=</span> <span class="n">RandomValuationDigraph</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos"> 3</span><span class="gp">&gt;&gt;&gt; </span><span class="n">R1</span><span class="o">.</span><span class="n">showRelationTable</span><span class="p">(</span><span class="n">ReflexiveTerms</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos"> 4</span><span class="go"> * ---- Relation Table -----</span>
+<span class="linenos"> 5</span><span class="go">  r(R1)|   &#39;a1&#39;        &#39;a2&#39;    &#39;a3&#39;    &#39;a4&#39;    &#39;a5&#39;</span>
+<span class="linenos"> 6</span><span class="go"> ------|-------------------------------------------</span>
+<span class="hll"><span class="linenos"> 7</span><span class="go">  &#39;a1&#39; |    -         -0.66    0.44    0.94   -0.84</span>
+</span><span class="linenos"> 8</span><span class="go">  &#39;a2&#39; |  -0.36         -     -0.70    0.26    0.94</span>
+<span class="hll"><span class="linenos"> 9</span><span class="go">  &#39;a3&#39; |   0.14        0.20     -      0.66   -0.04</span>
+</span><span class="linenos">10</span><span class="go">  &#39;a4&#39; |  -0.48       -0.76    0.24     -     -0.94</span>
+<span class="linenos">11</span><span class="go">  &#39;a5&#39; |  -0.02        0.10    0.54    0.94     -</span>
+<span class="linenos">12</span><span class="go"> Valuation domain: [-1.00;1.00]</span>
+<span class="linenos">13</span><span class="gp">&gt;&gt;&gt; </span><span class="n">R2</span> <span class="o">=</span> <span class="n">RandomValuationDigraph</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">14</span><span class="gp">&gt;&gt;&gt; </span><span class="n">R2</span><span class="o">.</span><span class="n">showRelationTable</span><span class="p">(</span><span class="n">ReflexiveTerms</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos">15</span><span class="go"> * ---- Relation Table -----</span>
+<span class="linenos">16</span><span class="go">  r(R2)|   &#39;a1&#39;        &#39;a2&#39;    &#39;a3&#39;    &#39;a4&#39;    &#39;a5&#39;</span>
+<span class="linenos">17</span><span class="go"> ------|-------------------------------------------</span>
+<span class="hll"><span class="linenos">18</span><span class="go">  &#39;a1&#39; |    -         -0.86   -0.78   -0.80   -0.08</span>
+</span><span class="linenos">19</span><span class="go">  &#39;a2&#39; |  -0.58         -      0.88    0.70   -0.22</span>
+<span class="hll"><span class="linenos">20</span><span class="go">  &#39;a3&#39; |  -0.36        0.54     -     -0.46    0.54</span>
+</span><span class="linenos">21</span><span class="go">  &#39;a4&#39; |  -0.92        0.48    0.74     -     -0.60</span>
+<span class="linenos">22</span><span class="go">  &#39;a5&#39; |   0.10        0.62    0.00    0.84     -</span>
+<span class="linenos">23</span><span class="go"> Valuation domain: [-1.00;1.00]</span>
 </pre></div>
 </div>
 </div>
-<p>We may notice in the relation tables shown above that 9 pairs, like <em>(a1,a2)</em> or <em>(a3,a2)</em> for instance, appear equivalently oriented (see <a class="reference internal" href="#tworand"><span class="std std-numref">Listing 3.35</span></a> Lines 6,17 or 8,19). The <a class="reference internal" href="techDoc.html#digraphs.EquivalenceDigraph" title="digraphs.EquivalenceDigraph"><code class="xref py py-class docutils literal notranslate"><span class="pre">EquivalenceDigraph</span></code></a> class implements this <em>relational equivalence</em> relation between digraphs <em>R1</em> and <em>R2</em> (see <a class="reference internal" href="#twoequi2"><span class="std std-numref">Listing 3.36</span></a>).</p>
+<p>We may notice in the relation tables shown above that 9 pairs, like <em>(a1,a2)</em> or <em>(a3,a2)</em> for instance, appear equivalently oriented (see <a class="reference internal" href="#tworand"><span class="std std-numref">Listing 3.35</span></a> Lines 7,18 or 9,20). The <a class="reference internal" href="techDoc.html#digraphs.EquivalenceDigraph" title="digraphs.EquivalenceDigraph"><code class="xref py py-class docutils literal notranslate"><span class="pre">EquivalenceDigraph</span></code></a> class implements this <em>relational equivalence</em> relation between digraphs <em>R1</em> and <em>R2</em> (see <a class="reference internal" href="#twoequi2"><span class="std std-numref">Listing 3.36</span></a>).</p>
 <div class="literal-block-wrapper docutils container" id="twoequi2">
 <div class="code-block-caption"><span class="caption-number">Listing 3.36 </span><span class="caption-text">Bipolar-valued Equivalence Digraph</span><a class="headerlink" href="#twoequi2" title="Link to this code"></a></div>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="gp">&gt;&gt;&gt; </span><span class="n">eq</span> <span class="o">=</span> <span class="n">EquivalenceDigraph</span><span class="p">(</span><span class="n">R1</span><span class="p">,</span><span class="n">R2</span><span class="p">)</span>
-<span class="linenos"> 2</span><span class="gp">&gt;&gt;&gt; </span><span class="n">eq</span><span class="o">.</span><span class="n">showRelationTable</span><span class="p">(</span><span class="n">ReflexiveTerms</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="linenos"> 3</span><span class="go"> * ---- Relation Table -----</span>
-<span class="linenos"> 4</span><span class="go"> r(&lt;=&gt;)|  &#39;a1&#39;         &#39;a2&#39;    &#39;a3&#39;    &#39;a4&#39;    &#39;a5&#39;</span>
-<span class="linenos"> 5</span><span class="go"> ------|-------------------------------------------</span>
-<span class="linenos"> 6</span><span class="go">  &#39;a1&#39; |   -          0.66    -0.44   -0.80    0.08</span>
-<span class="linenos"> 7</span><span class="go">  &#39;a2&#39; |  0.36         -      -0.70    0.26   -0.22</span>
-<span class="linenos"> 8</span><span class="go">  &#39;a3&#39; | -0.14        0.20      -     -0.46   -0.04</span>
-<span class="linenos"> 9</span><span class="go">  &#39;a4&#39; |  0.48       -0.48     0.24     -      0.60</span>
-<span class="linenos">10</span><span class="go">  &#39;a5&#39; | -0.02        0.10     0.00    0.84     -</span>
-<span class="linenos">11</span><span class="go"> Valuation domain: [-1.00;1.00]</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">digraphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">EquivalenceDigraph</span>
+<span class="linenos"> 2</span><span class="gp">&gt;&gt;&gt; </span><span class="n">eq</span> <span class="o">=</span> <span class="n">EquivalenceDigraph</span><span class="p">(</span><span class="n">R1</span><span class="p">,</span><span class="n">R2</span><span class="p">)</span>
+<span class="linenos"> 3</span><span class="gp">&gt;&gt;&gt; </span><span class="n">eq</span><span class="o">.</span><span class="n">showRelationTable</span><span class="p">(</span><span class="n">ReflexiveTerms</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos"> 4</span><span class="go"> * ---- Relation Table -----</span>
+<span class="linenos"> 5</span><span class="go"> r(&lt;=&gt;)|  &#39;a1&#39;         &#39;a2&#39;    &#39;a3&#39;    &#39;a4&#39;    &#39;a5&#39;</span>
+<span class="linenos"> 6</span><span class="go"> ------|-------------------------------------------</span>
+<span class="linenos"> 7</span><span class="go">  &#39;a1&#39; |   -          0.66    -0.44   -0.80    0.08</span>
+<span class="linenos"> 8</span><span class="go">  &#39;a2&#39; |  0.36         -      -0.70    0.26   -0.22</span>
+<span class="linenos"> 9</span><span class="go">  &#39;a3&#39; | -0.14        0.20      -     -0.46   -0.04</span>
+<span class="linenos">10</span><span class="go">  &#39;a4&#39; |  0.48       -0.48     0.24     -      0.60</span>
+<span class="linenos">11</span><span class="go">  &#39;a5&#39; | -0.02        0.10     0.00    0.84     -</span>
+<span class="linenos">12</span><span class="go"> Valuation domain: [-1.00;1.00]</span>
 </pre></div>
 </div>
 </div>
