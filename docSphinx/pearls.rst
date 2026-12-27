@@ -4483,7 +4483,9 @@ Mind that for any potential element *z* not included in the support set :math:`E
 
 It is worthwhile noticing that replacing above the classical *max* and *min* operators with their corresponding *bpmax* and *bpmin* versions makes the indeterminate bpv-set a **neutral** element for the bpv-set **union** and **intersection**.
 
-The **set difference** between two bpv-sets *X* and *Y*, denoted *X-Y*, is the bpv-set of all members of *X* that are not members of *Y*. For all :math:`z \in E_{X \cup Y}`, the membership characteristic :math:`r\big(\,z \in (X - Y)\, \big)\; = \; (X \,\cap\, -Y) \; = \; bpmin\big(\,r(z \in X),-r(z \in Y)\,\big)`. 
+| The **set difference** between two bpv-sets *X* and *Y*, denoted *X-Y*, is the bpv-set of all members of *X* that are not members of *Y*.
+| For all :math:`z \in E_{X \cup Y}`, the membership characteristic :math:`r\big(\,z \in (X - Y)\, \big)\; =`
+|        :math:`r\big(\,z \in (X \,\cap\, -Y)\,\big)\; = \; bpmin\big(\,r(z \in X),-r(z \in Y)\,\big)`. 
 
 The :py:mod:`bipolarValuedSets` Digraph3 module provides, with the :py:class:`~bipolarValuedSets.BpvSet` class, a Python implementation of such bpv-sets. In :numref:`bipolarValuedSets1` we use the :py:class:`~bipolarValuedSets.RandomBpvSet` class for generating two random bpv-sets *X* and *Y* with a common support of three elements *s1*, *s2* and *s3*. 
 
